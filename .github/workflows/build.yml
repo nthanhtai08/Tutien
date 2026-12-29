@@ -13,8 +13,12 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-java@v4
         with:
@@ -52,9 +56,70 @@ jobs:
 
       - name: Gửi thông báo & File JAR sang Discord
         if: env.DISCORD_WEBHOOK != ''
-        run: |
-          curl -s -X POST "$DISCORD_WEBHOOK" \
-            -F "payload_json={\"content\":\"@everyone 🚀 **BẢN CẬP NHẬT MỚI: TuTienPlugin v${{ steps.ver.outputs.v }}**\\n🔗 **Commit:** https://github.com/${{ github.repository }}/commit/${{ github.sha }}\\n📝 **Nội dung:** ${{ github.event.head_commit.message }}\\n📦 **Tải JAR tại GitHub Release:** https://github.com/${{ github.repository }}/releases/tag/v${{ steps.ver.outputs.v }}\",\"embeds\":[{\"title\":\"⚔️ TuTienPlugin v${{ steps.ver.outputs.v }} (Free)\",\"description\":\"Bản cập nhật TuTienPlugin tự động biên dịch từ mã nguồn mới nhất!\",\"color\":3447003,\"fields\":[{\"name\":\"🔗 Commit\",\"value\":\"[${{ github.sha }}](https://github.com/${{ github.repository }}/commit/${{ github.sha }})\",\"inline\":true},{\"name\":\"📦 Tải Release\",\"value\":\"[GitHub Release](https://github.com/${{ github.repository }}/releases/tag/v${{ steps.ver.outputs.v }})\",\"inline\":true}],\"footer\":{\"text\":\"TuTien Plugin • Hệ thống Tu Tiên Minecraft\"}}]}" \
-            -F "files[0]=@target/TuTienPlugin-free-${{ steps.ver.outputs.v }}.jar"
         env:
-          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          VERSION: ${{ steps.ver.outputs.v }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess, time, urllib.request
+
+          hook = os.environ["DISCORD_WEBHOOK"]
+          ver = os.environ["VERSION"]
+          sha = os.environ["GITHUB_SHA"]
+          repo = f'{os.environ["GITHUB_SERVER_URL"]}/{os.environ["GITHUB_REPOSITORY"]}'
+
+          def git(*args):
+              r = subprocess.run(["git", *args], capture_output=True, text=True)
+              return r.stdout.strip() if r.returncode == 0 else ""
+
+          # Commit: từ lần push trước; nếu không có thì từ tag trước
+          before = os.environ.get("BEFORE", "")
+          if os.environ.get("GITHUB_REF", "").startswith("refs/tags/") or not before.strip("0") or not git("cat-file", "-t", before):
+              before = git("describe", "--tags", "--abbrev=0", f"{sha}^")
+          rng = [f"{before}..{sha}"] if before else ["-20", sha]
+          commits = []
+          for line in git("log", "--pretty=%H%x09%an%x09%s", *rng).splitlines():
+              full, author, subject = line.split("\t", 2)
+              subject = subject.replace("[", "(").replace("]", ")")
+              commits.append(f"- [`{full[:7]}`]({repo}/commit/{full}) {subject} — {author}")
+
+          # Changelog: từ đầu file đến hết mục của phiên bản hiện tại
+          changelog, seen = [], False
+          try:
+              with open("CHANGELOG.md", encoding="utf-8") as f:
+                  for line in f.read().splitlines():
+                      if re.match(r"# ", line):
+                          if seen:
+                              break
+                          seen = re.search(rf"v{re.escape(ver)}(?![\d.])", line) is not None
+                      changelog.append(line)
+          except FileNotFoundError:
+              changelog = ["Không tìm thấy CHANGELOG.md"]
+
+          # Chia theo dòng vì Discord giới hạn 4096 ký tự mỗi embed
+          def chunks(lines, limit=4000):
+              buf = ""
+              for line in lines:
+                  line = line[:limit]
+                  if buf and len(buf) + len(line) + 1 > limit:
+                      yield buf
+                      buf = ""
+                  buf += line + "\n"
+              if buf.strip():
+                  yield buf
+
+          def send(payload):
+              payload.setdefault("allowed_mentions", {"parse": []})
+              req = urllib.request.Request(hook, data=json.dumps(payload).encode(),
+                  headers={"Content-Type": "application/json", "User-Agent": "TuTienBuild/1.0"})
+              urllib.request.urlopen(req, timeout=30).read()
+              time.sleep(1.5)
+
+          send({"content": f"🚀 **BẢN CẬP NHẬT MỚI: TuTienPlugin v{ver}**\n"
+                           f"📦 [Tải JAR]({repo}/releases/tag/v{ver}) • 🔗 [Commit {sha[:7]}]({repo}/commit/{sha})"})
+          for title, lines, color in [("📝 Changelog", changelog, 3447003), ("🔧 Commits", commits or ["Không có commit mới"], 5763719)]:
+              for n, part in enumerate(chunks(lines)):
+                  send({"embeds": [{"title": title + (" (tiếp)" if n else ""), "description": part, "color": color}]})
+          PY
+          curl -sS --fail-with-body -X POST "$DISCORD_WEBHOOK" \
+            -F "files[0]=@target/TuTienPlugin-free-${VERSION}.jar"
