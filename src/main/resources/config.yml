@@ -21,11 +21,10 @@ messages:
 # 2. TU LUYỆN & THIÊN KIẾP (Cultivation & Breakthrough)
 # ------------------------------------------------------------------------------
 cultivation:
-<<<<<<< HEAD
+
   # Hệ số giảm tốc tu luyện toàn cục (0.40 = chậm hơn 60%, dựa vào Tư Chất & Linh Căn để tăng tốc)
-=======
+
   # Hệ số giảm tốc tu luyện toàn cục (0.02 = 2% tốc độ gốc, dựa vào Tư Chất & Linh Căn để tăng tốc)
->>>>>>> a876f42 (sex)
   global-lk-rate-multiplier: 0.02
   linh-khi-per-mob: 35
   linh-khi-per-player-kill: 250
