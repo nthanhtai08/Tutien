@@ -112,7 +112,7 @@ public class FlightListener implements Listener {
                 PotionEffectType.getByKey(org.bukkit.NamespacedKey.minecraft("night_vision")),
                 Integer.MAX_VALUE, 0, true, false, false));
         }
-        if (stage.isTopStage()) {
+        if (ord >= com.tutien.data.CultivationStage.VO_THUONG_CHI_TON.ordinal()) {
             player.addPotionEffect(new PotionEffect(
                 PotionEffectType.getByKey(org.bukkit.NamespacedKey.minecraft("strength")),
                 Integer.MAX_VALUE, 1, true, false, false));

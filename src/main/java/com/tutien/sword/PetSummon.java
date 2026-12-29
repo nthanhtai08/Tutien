@@ -221,8 +221,8 @@ public class PetSummon implements Listener {
             sittable.setSitting(false);
         }
 
-        if (pet.getAttribute(Attribute.GENERIC_MAX_HEALTH) != null) {
-            pet.getAttribute(Attribute.GENERIC_MAX_HEALTH).setBaseValue(9999);
+        if (pet.getAttribute(com.tutien.compat.Compat.MAX_HEALTH) != null) {
+            pet.getAttribute(com.tutien.compat.Compat.MAX_HEALTH).setBaseValue(9999);
             pet.setHealth(9999);
         }
 

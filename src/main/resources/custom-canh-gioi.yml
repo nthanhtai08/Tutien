@@ -1,10 +1,10 @@
-# TuTien FREE - tuỳ biến 25 slot cảnh giới có sẵn.
+# TuTien FREE - tuỳ biến 35 slot cảnh giới có sẵn.
 # Chỉnh các trường bên dưới rồi dùng /ttadmin reload (hoặc khởi động lại server).
 # ID (LUYEN_KHI, TRUC_CO, ...) là khoá nội bộ cố định; không tự thêm ID mới.
-# Hiện tại file cho phép đổi tên/màu/cấp tu luyện/ngưỡng LK của 25 slot,
+# Hiện tại file cho phép đổi tên/màu/cấp tu luyện/ngưỡng LK của 35 slot,
 # chưa hỗ trợ thêm số slot cảnh giới mới vì lõi gameplay lưu stage bằng enum.
 # Màu dùng mã legacy Minecraft: &f, &a, &6, &l...
-# max-rank: từ 1 đến 6. breakthrough-difficulty tuỳ chọn, giá trị > 0 và <= 1.
+# max-rank: từ 1 đến 9. breakthrough-difficulty tuỳ chọn, giá trị > 0 và <= 1.
 # can-fly / can-use-all-skills tuỳ chọn; bỏ dòng để dùng quy tắc mặc định.
 
 stages:
@@ -207,3 +207,83 @@ stages:
     max-rank: 1
     realm: "Thiên Giới"
     realm-color: "&6&l"
+
+  THAN_NHAN:
+    name: "Thần Nhân"
+    color: "&e&l"
+    base-linh-khi: 2305843009213693951
+    max-rank: 9
+    realm: "Thần Giới"
+    realm-color: "&e"
+
+  CHAN_THAN:
+    name: "Chân Thần"
+    color: "&a&l"
+    base-linh-khi: 2305843009213693951
+    max-rank: 9
+    realm: "Thần Giới"
+    realm-color: "&e"
+
+  THAN_VUONG:
+    name: "Thần Vương"
+    color: "&b&l"
+    base-linh-khi: 2305843009213693951
+    max-rank: 9
+    realm: "Thần Giới"
+    realm-color: "&e"
+
+  THAN_HOANG:
+    name: "Thần Hoàng"
+    color: "&d&l"
+    base-linh-khi: 2305843009213693951
+    max-rank: 9
+    realm: "Thần Giới"
+    realm-color: "&e"
+
+  THAN_DE:
+    name: "Thần Đế"
+    color: "&c&l"
+    base-linh-khi: 2305843009213693951
+    max-rank: 9
+    realm: "Thần Giới"
+    realm-color: "&e"
+
+  HON_DON_THAN:
+    name: "Hỗn Độn Thần"
+    color: "&5&l"
+    base-linh-khi: 2305843009213693951
+    max-rank: 9
+    realm: "Hỗn Độn Giới"
+    realm-color: "&5"
+
+  SANG_THE_THAN:
+    name: "Sáng Thế Thần"
+    color: "&6&l"
+    base-linh-khi: 2305843009213693951
+    max-rank: 9
+    realm: "Hỗn Độn Giới"
+    realm-color: "&5"
+
+  VINH_HANG_THAN:
+    name: "Vĩnh Hằng Thần"
+    color: "&b&l"
+    base-linh-khi: 2305843009213693951
+    max-rank: 9
+    realm: "Hỗn Độn Giới"
+    realm-color: "&5"
+
+  SIEU_THOAT:
+    name: "Siêu Thoát"
+    color: "&f&l"
+    base-linh-khi: 2305843009213693951
+    max-rank: 9
+    realm: "Hỗn Độn Giới"
+    realm-color: "&5"
+
+  VO_CUC:
+    name: "Vô Cực"
+    color: "&4&l"
+    base-linh-khi: 2305843009213693951
+    max-rank: 9
+    realm: "Hỗn Độn Giới"
+    realm-color: "&5"

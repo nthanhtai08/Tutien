@@ -1457,7 +1457,7 @@ public class PhaBaoManager {
                     yield false;
                 }
                 data.setExtraInt("thaiatphu_used", used + 1);
-                var attrHp = player.getAttribute(org.bukkit.attribute.Attribute.GENERIC_MAX_HEALTH);
+                var attrHp = player.getAttribute(com.tutien.compat.Compat.MAX_HEALTH);
                 if (attrHp != null) attrHp.setBaseValue(attrHp.getBaseValue() + 5.0);
                 player.getWorld().playSound(player.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 1f, 1.5f);
                 player.sendMessage(plugin.prefix() + "§6📜 Thái Ất Phù! §a+5 Max HP vĩnh viễn! §7(" + (used + 1) + "/10)");

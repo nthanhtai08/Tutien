@@ -99,11 +99,11 @@ public class PlayerData {
     /** Tốc độ tu luyện tổng hợp dựa trên nerf toàn cục, cảnh giới, tư chất, linh căn, tộc, tông môn, công pháp... */
     public double calculateCultivationSpeedMultiplier() {
         TuTienPlugin plugin = TuTienPlugin.getInstance();
-        double globalNerf = plugin != null ? plugin.getConfig().getDouble("cultivation.global-lk-rate-multiplier", 0.40) : 0.40;
+        double globalNerf = plugin != null ? plugin.getConfig().getDouble("cultivation.global-lk-rate-multiplier", 0.02) : 0.02;
         double stageNerfBase = plugin != null ? plugin.getConfig().getDouble("cultivation.stage-lk-rate-nerf", 0.94) : 0.94;
         double stageNerf = stage != null ? Math.max(0.15, Math.pow(stageNerfBase, stage.ordinal())) : 1.0;
 
-        double m = Math.max(0.05, globalNerf) * stageNerf;
+        double m = Math.max(0.001, globalNerf) * stageNerf;
         m *= getTuChatMultiplier();
         if (classType == ClassType.PHAP_TU) m *= 1.25;
         if (!linhCan.isEmpty()) {
@@ -126,7 +126,7 @@ public class PlayerData {
         com.tutien.season.SeasonManager sm = season();
         if (sm != null) m *= sm.getClassCultivationMultiplier(classType);
         m *= (1.0 + getExtraDouble("tg_lk", 0));
-        return Math.max(0.02, m);
+        return Math.max(0.001, m);
     }
 
     public void addLinhKhi(long amount) {

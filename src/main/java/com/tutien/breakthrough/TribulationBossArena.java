@@ -305,11 +305,11 @@ public class TribulationBossArena implements Listener {
         try {
             WitherSkeleton ws = (WitherSkeleton) world.spawnEntity(loc, EntityType.WITHER_SKELETON);
             double hp = 400.0 + level * 120.0;
-            ws.getAttribute(Attribute.GENERIC_MAX_HEALTH).setBaseValue(hp);
+            ws.getAttribute(com.tutien.compat.Compat.MAX_HEALTH).setBaseValue(hp);
             ws.setHealth(hp);
-            ws.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE).setBaseValue(12.0 + level * 6.0);
-            ws.getAttribute(Attribute.GENERIC_MOVEMENT_SPEED).setBaseValue(0.38);
-            ws.getAttribute(Attribute.GENERIC_ARMOR).setBaseValue(5.0 + level * 2.0);
+            ws.getAttribute(com.tutien.compat.Compat.ATTACK_DAMAGE).setBaseValue(12.0 + level * 6.0);
+            ws.getAttribute(com.tutien.compat.Compat.MOVEMENT_SPEED).setBaseValue(0.38);
+            ws.getAttribute(com.tutien.compat.Compat.ARMOR).setBaseValue(5.0 + level * 2.0);
             ws.setCustomName("§c§lKIẾP NẠN VỆ BINH §e[" + stageName + "] §8[" + (int)hp + "❤]");
             ws.setCustomNameVisible(true);
             ws.setRemoveWhenFarAway(false);
@@ -323,7 +323,7 @@ public class TribulationBossArena implements Listener {
         try {
             Wither w = (Wither) world.spawnEntity(loc, EntityType.WITHER);
             double hp = 800.0 + level * 200.0;
-            w.getAttribute(Attribute.GENERIC_MAX_HEALTH).setBaseValue(hp);
+            w.getAttribute(com.tutien.compat.Compat.MAX_HEALTH).setBaseValue(hp);
             w.setHealth(hp);
             w.setCustomName("§4§lTHIÊN KIẾP CHI LINH §e[" + stageName + "] §8[" + (int)hp + "❤]");
             w.setCustomNameVisible(true);
@@ -345,11 +345,11 @@ public class TribulationBossArena implements Listener {
                 return;
             }
             double hp = 1200.0 + level * 350.0;
-            if (warden.getAttribute(Attribute.GENERIC_MAX_HEALTH) != null)
-                warden.getAttribute(Attribute.GENERIC_MAX_HEALTH).setBaseValue(hp);
+            if (warden.getAttribute(com.tutien.compat.Compat.MAX_HEALTH) != null)
+                warden.getAttribute(com.tutien.compat.Compat.MAX_HEALTH).setBaseValue(hp);
             warden.setHealth(Math.min(hp, warden.getMaxHealth()));
-            if (warden.getAttribute(Attribute.GENERIC_ARMOR) != null)
-                warden.getAttribute(Attribute.GENERIC_ARMOR).setBaseValue(8.0 + level * 2.0);
+            if (warden.getAttribute(com.tutien.compat.Compat.ARMOR) != null)
+                warden.getAttribute(com.tutien.compat.Compat.ARMOR).setBaseValue(8.0 + level * 2.0);
             String title = idx > 1 ? "§4§lVỆ THẦN " + toRoman(idx) : "§4§lVỆ THẦN";
             warden.setCustomName(title + " §e[" + stageName + "] §8[" + (int)hp + "❤]");
             warden.setCustomNameVisible(true);
@@ -365,13 +365,13 @@ public class TribulationBossArena implements Listener {
             LivingEntity warden = trySpawnWarden(world, loc);
             if (warden == null) { spawnWither(world, loc, info, stageName, level, 1); return; }
             double hp = 3500.0 + (level - 12) * 800.0;
-            if (warden.getAttribute(Attribute.GENERIC_MAX_HEALTH) != null)
-                warden.getAttribute(Attribute.GENERIC_MAX_HEALTH).setBaseValue(hp);
+            if (warden.getAttribute(com.tutien.compat.Compat.MAX_HEALTH) != null)
+                warden.getAttribute(com.tutien.compat.Compat.MAX_HEALTH).setBaseValue(hp);
             warden.setHealth(Math.min(hp, warden.getMaxHealth()));
-            if (warden.getAttribute(Attribute.GENERIC_ARMOR) != null)
-                warden.getAttribute(Attribute.GENERIC_ARMOR).setBaseValue(15.0 + (level - 12) * 3.0);
-            if (warden.getAttribute(Attribute.GENERIC_MOVEMENT_SPEED) != null)
-                warden.getAttribute(Attribute.GENERIC_MOVEMENT_SPEED).setBaseValue(0.32 + (level - 12) * 0.02);
+            if (warden.getAttribute(com.tutien.compat.Compat.ARMOR) != null)
+                warden.getAttribute(com.tutien.compat.Compat.ARMOR).setBaseValue(15.0 + (level - 12) * 3.0);
+            if (warden.getAttribute(com.tutien.compat.Compat.MOVEMENT_SPEED) != null)
+                warden.getAttribute(com.tutien.compat.Compat.MOVEMENT_SPEED).setBaseValue(0.32 + (level - 12) * 0.02);
             warden.setCustomName("§4§l§nKIẾP VỆ THẦN ✦ §e[" + stageName + "] §8[" + (int)hp + "❤]");
             warden.setCustomNameVisible(true);
             warden.setRemoveWhenFarAway(false);
@@ -387,15 +387,15 @@ public class TribulationBossArena implements Listener {
             LivingEntity warden = trySpawnWarden(world, loc);
             if (warden == null) { spawnWither(world, loc, info, stageName, level, 1); return; }
             double hp = 8000.0 + (level - 15) * 3000.0; // 8000 / 11000 / 14000
-            if (warden.getAttribute(Attribute.GENERIC_MAX_HEALTH) != null)
-                warden.getAttribute(Attribute.GENERIC_MAX_HEALTH).setBaseValue(hp);
+            if (warden.getAttribute(com.tutien.compat.Compat.MAX_HEALTH) != null)
+                warden.getAttribute(com.tutien.compat.Compat.MAX_HEALTH).setBaseValue(hp);
             warden.setHealth(Math.min(hp, warden.getMaxHealth()));
-            if (warden.getAttribute(Attribute.GENERIC_ARMOR) != null)
-                warden.getAttribute(Attribute.GENERIC_ARMOR).setBaseValue(20.0);
-            if (warden.getAttribute(Attribute.GENERIC_ARMOR_TOUGHNESS) != null)
-                warden.getAttribute(Attribute.GENERIC_ARMOR_TOUGHNESS).setBaseValue(8.0);
-            if (warden.getAttribute(Attribute.GENERIC_MOVEMENT_SPEED) != null)
-                warden.getAttribute(Attribute.GENERIC_MOVEMENT_SPEED).setBaseValue(0.40);
+            if (warden.getAttribute(com.tutien.compat.Compat.ARMOR) != null)
+                warden.getAttribute(com.tutien.compat.Compat.ARMOR).setBaseValue(20.0);
+            if (warden.getAttribute(com.tutien.compat.Compat.ARMOR_TOUGHNESS) != null)
+                warden.getAttribute(com.tutien.compat.Compat.ARMOR_TOUGHNESS).setBaseValue(8.0);
+            if (warden.getAttribute(com.tutien.compat.Compat.MOVEMENT_SPEED) != null)
+                warden.getAttribute(com.tutien.compat.Compat.MOVEMENT_SPEED).setBaseValue(0.40);
             String title = level == 18 ? "§c§l§n☠ TUYỆT ĐỈNH VÔ THƯỢNG CHI THẦN ☠"
                          : level == 17 ? "§4§l☠ HÓA THẦN TÔN VỆ THẦN"
                                        : "§4§l☠ VÔ BIÊN KIẾP THẦN";
@@ -431,19 +431,19 @@ public class TribulationBossArena implements Listener {
 
             // HP scale: level 19=20000, tang 1500/cap, max level 48=63500
             double hp = 20000.0 + (level - 19) * 1500.0;
-            if (warden.getAttribute(Attribute.GENERIC_MAX_HEALTH) != null)
-                warden.getAttribute(Attribute.GENERIC_MAX_HEALTH).setBaseValue(hp);
+            if (warden.getAttribute(com.tutien.compat.Compat.MAX_HEALTH) != null)
+                warden.getAttribute(com.tutien.compat.Compat.MAX_HEALTH).setBaseValue(hp);
             warden.setHealth(Math.min(hp, warden.getMaxHealth()));
-            if (warden.getAttribute(Attribute.GENERIC_ARMOR) != null)
-                warden.getAttribute(Attribute.GENERIC_ARMOR).setBaseValue(25.0);
-            if (warden.getAttribute(Attribute.GENERIC_ARMOR_TOUGHNESS) != null)
-                warden.getAttribute(Attribute.GENERIC_ARMOR_TOUGHNESS).setBaseValue(12.0);
-            if (warden.getAttribute(Attribute.GENERIC_MOVEMENT_SPEED) != null)
-                warden.getAttribute(Attribute.GENERIC_MOVEMENT_SPEED).setBaseValue(0.45 + (level - 19) * 0.002);
-            if (warden.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE) != null)
-                warden.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE).setBaseValue(30.0 + (level - 19) * 1.5);
-            if (warden.getAttribute(Attribute.GENERIC_KNOCKBACK_RESISTANCE) != null)
-                warden.getAttribute(Attribute.GENERIC_KNOCKBACK_RESISTANCE).setBaseValue(1.0);
+            if (warden.getAttribute(com.tutien.compat.Compat.ARMOR) != null)
+                warden.getAttribute(com.tutien.compat.Compat.ARMOR).setBaseValue(25.0);
+            if (warden.getAttribute(com.tutien.compat.Compat.ARMOR_TOUGHNESS) != null)
+                warden.getAttribute(com.tutien.compat.Compat.ARMOR_TOUGHNESS).setBaseValue(12.0);
+            if (warden.getAttribute(com.tutien.compat.Compat.MOVEMENT_SPEED) != null)
+                warden.getAttribute(com.tutien.compat.Compat.MOVEMENT_SPEED).setBaseValue(0.45 + (level - 19) * 0.002);
+            if (warden.getAttribute(com.tutien.compat.Compat.ATTACK_DAMAGE) != null)
+                warden.getAttribute(com.tutien.compat.Compat.ATTACK_DAMAGE).setBaseValue(30.0 + (level - 19) * 1.5);
+            if (warden.getAttribute(com.tutien.compat.Compat.KNOCKBACK_RESISTANCE) != null)
+                warden.getAttribute(com.tutien.compat.Compat.KNOCKBACK_RESISTANCE).setBaseValue(1.0);
 
             String prefix = level >= 43 ? "§c§l§n⚔ TỨ TUYỆT ĐỈnh " : level >= 37 ? "§4§l⚔ TAM OMEGA "
                           : level >= 31 ? "§5§l⚔ SONG OMEGA " : "§4§l⚔ OMEGA";

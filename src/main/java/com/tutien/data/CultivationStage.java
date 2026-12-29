@@ -59,10 +59,27 @@ public enum CultivationStage {
     HON_NGUYEN("Hỗn Nguyên", "\u00a7c\u00a7l", Long.MAX_VALUE / 3,       6, "Thiên Giới", "\u00a7c"),
 
     // ===== VO THUONG CHI TON - CANH GIOI CUOI CUNG, DINH CAO TUYET DOI =====
-    VO_THUONG_CHI_TON("Vô Thượng Chí Tôn", "\u00a76\u00a7l", Long.MAX_VALUE, 1, "Thiên Giới", "\u00a76\u00a7l");
+    VO_THUONG_CHI_TON("Vô Thượng Chí Tôn", "\u00a76\u00a7l", Long.MAX_VALUE, 1, "Thiên Giới", "\u00a76\u00a7l"),
+
+    // ===== THAN GIOI & HON DON GIOI (9 ky/canh gioi) =====
+    // Them o CUOI enum de khong lam lech ordinal cua 25 canh gioi cu.
+    THAN_NHAN      ("Thần Nhân", "\u00a7e\u00a7l", Long.MAX_VALUE / 4, 9, "Thần Giới", "\u00a7e"),
+    CHAN_THAN      ("Chân Thần", "\u00a7a\u00a7l", Long.MAX_VALUE / 4, 9, "Thần Giới", "\u00a7e"),
+    THAN_VUONG     ("Thần Vương", "\u00a7b\u00a7l", Long.MAX_VALUE / 4, 9, "Thần Giới", "\u00a7e"),
+    THAN_HOANG     ("Thần Hoàng", "\u00a7d\u00a7l", Long.MAX_VALUE / 4, 9, "Thần Giới", "\u00a7e"),
+    THAN_DE        ("Thần Đế", "\u00a7c\u00a7l", Long.MAX_VALUE / 4, 9, "Thần Giới", "\u00a7e"),
+    HON_DON_THAN   ("Hỗn Độn Thần", "\u00a75\u00a7l", Long.MAX_VALUE / 4, 9, "Hỗn Độn Giới", "\u00a75"),
+    SANG_THE_THAN  ("Sáng Thế Thần", "\u00a76\u00a7l", Long.MAX_VALUE / 4, 9, "Hỗn Độn Giới", "\u00a75"),
+    VINH_HANG_THAN ("Vĩnh Hằng Thần", "\u00a7b\u00a7l", Long.MAX_VALUE / 4, 9, "Hỗn Độn Giới", "\u00a75"),
+    SIEU_THOAT     ("Siêu Thoát", "\u00a7f\u00a7l", Long.MAX_VALUE / 4, 9, "Hỗn Độn Giới", "\u00a75"),
+    VO_CUC         ("Vô Cực", "\u00a74\u00a7l", Long.MAX_VALUE / 4, 9, "Hỗn Độn Giới", "\u00a75");
+
+    /** Tran Linh Khi moi buoc: tranh tran so long khi cong don. */
+    private static final long MAX_REQUIREMENT = Long.MAX_VALUE / 4;
 
     private static final String[] KY_NAMES = {
-        "Sơ Kỳ", "Trung Kỳ", "Hậu Kỳ", "Đỉnh Phong", "Viên Mãn", "Cực Hạn"
+        "Sơ Kỳ", "Trung Kỳ", "Hậu Kỳ", "Đỉnh Phong", "Viên Mãn", "Cực Hạn",
+        "Đại Viên Mãn", "Bán Bộ", "Chí Cực"
     };
 
     /**
@@ -174,10 +191,10 @@ public enum CultivationStage {
         StageOverride override = custom();
         long result = override != null && override.baseLinhKhi != null ? override.baseLinhKhi : baseLinhKhi;
         for (int i = 1; i < rank; i++) {
-            if (result > Long.MAX_VALUE / 2) { result = Long.MAX_VALUE; break; }
+            if (result > MAX_REQUIREMENT / 2) { result = MAX_REQUIREMENT; break; }
             result *= 2;
         }
-        return result;
+        return Math.min(result, MAX_REQUIREMENT);
     }
 
     public boolean hasNextRank(int rank)    { return rank < getMaxRank(); }
@@ -254,7 +271,7 @@ public enum CultivationStage {
         if (getMaxRank() == 1) return getColor() + getDisplayName();
         return getColor() + getDisplayName() + " \u00a7f" + getRankName(rank);
     }
-    public boolean isTopStage() { return this == VO_THUONG_CHI_TON; }
+    public boolean isTopStage() { return this == VO_CUC; }
     public boolean canUseAllSkills() {
         StageOverride override = custom();
         return override != null && override.canUseAllSkills != null

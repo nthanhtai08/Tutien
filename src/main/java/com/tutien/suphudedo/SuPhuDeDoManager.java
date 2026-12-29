@@ -636,10 +636,10 @@ public class SuPhuDeDoManager implements CommandExecutor, TabCompleter, Listener
         double attack = Math.max(1.0, Math.min(200.0, (2.0 + d.stage.ordinal() * 0.55 + d.rank * 0.4) * aptitude * bodyAttack * rootAttack));
         double armor = Math.max(0.0, Math.min(30.0, (d.stage.ordinal() * 0.35 + d.rank * 0.25) * rootArmor));
         double speed = Math.max(0.08, Math.min(0.35, 0.09 + d.tuChat / 2000.0 + rootSpeed));
-        setBaseAttribute(npc, Attribute.GENERIC_MAX_HEALTH, maxHealth);
-        setBaseAttribute(npc, Attribute.GENERIC_ATTACK_DAMAGE, attack);
-        setBaseAttribute(npc, Attribute.GENERIC_ARMOR, armor);
-        setBaseAttribute(npc, Attribute.GENERIC_MOVEMENT_SPEED, speed);
+        setBaseAttribute(npc, com.tutien.compat.Compat.MAX_HEALTH, maxHealth);
+        setBaseAttribute(npc, com.tutien.compat.Compat.ATTACK_DAMAGE, attack);
+        setBaseAttribute(npc, com.tutien.compat.Compat.ARMOR, armor);
+        setBaseAttribute(npc, com.tutien.compat.Compat.MOVEMENT_SPEED, speed);
         double effectiveMaxHealth = Math.max(1.0, npc.getMaxHealth());
         if (newEntity) npc.setHealth(effectiveMaxHealth);
         else if (npc.getHealth() > effectiveMaxHealth) npc.setHealth(effectiveMaxHealth);

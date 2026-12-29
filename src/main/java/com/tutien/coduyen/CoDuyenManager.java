@@ -231,7 +231,7 @@ public final class CoDuyenManager implements Listener, CommandExecutor, TabCompl
         }
         double heal = Math.max(0.0, config.getDouble(rewardPath + ".heal", 0.0));
         if (heal > 0) {
-            double max = player.getAttribute(Attribute.GENERIC_MAX_HEALTH) == null ? 20.0 : player.getAttribute(Attribute.GENERIC_MAX_HEALTH).getValue();
+            double max = player.getAttribute(com.tutien.compat.Compat.MAX_HEALTH) == null ? 20.0 : player.getAttribute(com.tutien.compat.Compat.MAX_HEALTH).getValue();
             player.setHealth(Math.min(max, player.getHealth() + heal));
         }
         int buffSeconds = Math.max(0, config.getInt(rewardPath + ".buff-seconds", 0));
@@ -294,7 +294,7 @@ public final class CoDuyenManager implements Listener, CommandExecutor, TabCompl
                     player.sendMessage(color("&bHệ Thống: &aĐổi " + cost + " điểm thành " + (perPoint * cost) + " Linh Khí."));
                 }
                 case "hoiphuc" -> {
-                    double max = player.getAttribute(Attribute.GENERIC_MAX_HEALTH) == null ? 20.0 : player.getAttribute(Attribute.GENERIC_MAX_HEALTH).getValue();
+                    double max = player.getAttribute(com.tutien.compat.Compat.MAX_HEALTH) == null ? 20.0 : player.getAttribute(com.tutien.compat.Compat.MAX_HEALTH).getValue();
                     player.setHealth(max);
                     player.setFoodLevel(20); player.setSaturation(10.0f);
                     for (PotionEffectType bad : Arrays.asList(PotionEffectType.POISON, PotionEffectType.WITHER, PotionEffectType.WEAKNESS, PotionEffectType.SLOWNESS, PotionEffectType.BLINDNESS, PotionEffectType.HUNGER)) player.removePotionEffect(bad);

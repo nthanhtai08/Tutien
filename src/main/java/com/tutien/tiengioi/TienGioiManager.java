@@ -140,7 +140,7 @@ public class TienGioiManager {
     }
 
     private void apDungMau(Player p, PlayerData d) {
-        AttributeInstance attr = p.getAttribute(Attribute.GENERIC_MAX_HEALTH);
+        AttributeInstance attr = p.getAttribute(com.tutien.compat.Compat.MAX_HEALTH);
         if (attr != null && d.hasClass()) attr.setBaseValue(d.calculateMaxHealth());
     }
 

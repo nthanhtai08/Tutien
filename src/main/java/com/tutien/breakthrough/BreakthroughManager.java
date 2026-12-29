@@ -349,7 +349,8 @@ public class BreakthroughManager implements Listener {
             dmgBase = cfg.getDouble("cultivation.breakthrough.trial.dmg-base.thien-start", 0.50)
                     + (ord - 20) * cfg.getDouble("cultivation.breakthrough.trial.dmg-base.thien-step", 0.13);
         } else {
-            dmgBase = cfg.getDouble("cultivation.breakthrough.trial.dmg-base.vo-thuong", 0.95);
+            // Vo Thuong tro len: khong con la canh gioi cuoi nen phai vuot qua duoc
+            dmgBase = cfg.getDouble("cultivation.breakthrough.trial.dmg-base.than", 0.24);
         }
 
         // Hoi phuc sau moi song: doc tu config, mac dinh THAP HON ban cu (0.26 -> 0.12)
@@ -573,7 +574,7 @@ public class BreakthroughManager implements Listener {
         if (ord <= 14) return 13 + (ord - 10);              // Thanh: 13-17
         if (ord <= 19) return 20 + (ord - 15) * 2;          // Tien: 20-28
         if (ord <= 23) return 35 + (ord - 20) * 7;          // Thien: 35-56
-        return 100;                                          // Vo Thuong Chi Ton
+        return 60 + (ord - 24) * 4;                          // Vo Thuong tro len: 60-100
     }
 
     private String fmt(long n) {

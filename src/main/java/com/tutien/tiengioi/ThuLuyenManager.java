@@ -93,7 +93,7 @@ public class ThuLuyenManager {
         le.setPersistent(false);
         le.setRemoveWhenFarAway(false);
         le.setCanPickupItems(false);
-        AttributeInstance attr = le.getAttribute(Attribute.GENERIC_MAX_HEALTH);
+        AttributeInstance attr = le.getAttribute(com.tutien.compat.Compat.MAX_HEALTH);
         if (attr != null) {
             double hp = Math.min(1024, attr.getBaseValue() * (1 + ph.loai.heSo * 0.5) * (1 + (ph.tang - 1) * 0.15));
             attr.setBaseValue(hp);

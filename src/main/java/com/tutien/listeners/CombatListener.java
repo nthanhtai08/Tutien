@@ -325,7 +325,7 @@ public class CombatListener implements Listener {
     public void updatePlayerStats(Player player, PlayerData data) {
         try {
             double hp = data.calculateMaxHealth();
-            var attr = player.getAttribute(Attribute.GENERIC_MAX_HEALTH);
+            var attr = player.getAttribute(com.tutien.compat.Compat.MAX_HEALTH);
             if (attr != null) {
                 attr.setBaseValue(hp);
                 if (player.getHealth() > hp) player.setHealth(hp);

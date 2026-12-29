@@ -63,7 +63,17 @@ public class LuckPermsHook {
             "tutien.thiendao",
             "tutien.thiende",
             "tutien.honnguyen",
-            "tutien.vothuongchiton"
+            "tutien.vothuongchiton",
+            "tutien.thannhan",
+            "tutien.chanthan",
+            "tutien.thanvuong",
+            "tutien.thanhoang",
+            "tutien.thande",
+            "tutien.hondonthan",
+            "tutien.sangthethan",
+            "tutien.vinhhangthan",
+            "tutien.sieuthoat",
+            "tutien.vocuc"
     );
 
     public LuckPermsHook(TuTienPlugin plugin) {

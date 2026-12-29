@@ -21,7 +21,11 @@ messages:
 # 2. TU LUYỆN & THIÊN KIẾP (Cultivation & Breakthrough)
 # ------------------------------------------------------------------------------
 cultivation:
+<<<<<<< HEAD
   # Hệ số giảm tốc tu luyện toàn cục (0.40 = chậm hơn 60%, dựa vào Tư Chất & Linh Căn để tăng tốc)
+=======
+  # Hệ số giảm tốc tu luyện toàn cục (0.02 = 2% tốc độ gốc, dựa vào Tư Chất & Linh Căn để tăng tốc)
+>>>>>>> a876f42 (sex)
   global-lk-rate-multiplier: 0.02
   linh-khi-per-mob: 35
   linh-khi-per-player-kill: 250
@@ -63,6 +67,7 @@ cultivation:
         thien-start: 0.50     # Thiên Giới (ordinal 20-23)
         thien-step: 0.13
         vo-thuong: 0.95       # Vô Thượng Chi Tôn (ordinal 24)
+        than: 0.24            # Thần Giới & Hỗn Độn Giới (ordinal 25-34)
       heal-per-wave: 0.12
       heal-cap-percent: 0.75
       low-hp-fail-chance-multiplier: 0.65

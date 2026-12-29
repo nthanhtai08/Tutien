@@ -130,7 +130,7 @@ public class TienGioi implements Listener, TabExecutor {
         m.set(12, Material.ELYTRA, "§6Phi Thăng", () -> core.phiThang(p), "§7Hóa Thần + 500");
         m.set(13, Material.END_CRYSTAL, "§5Luân Hồi", () -> core.luanHoi(p, false), "§7Từ Đế Tu");
         m.set(14, Material.MAP, "§aNhiệm Vụ Thế Giới", () -> nhiemVuNgay(p), "§7Mỗi ngày một lần");
-        m.set(15, Material.CHAIN, "§aNhiệm Vụ Tông Môn", () -> nhiemVuTongMon(p), "§7Chuỗi 3 bước");
+        m.set(15, com.tutien.compat.Compat.CHAIN, "§aNhiệm Vụ Tông Môn", () -> nhiemVuTongMon(p), "§7Chuỗi 3 bước");
         m.set(16, Material.ENDER_CHEST, "§5Kho Tiên Giới", () -> core.moKho(p));
         m.set(26, Material.ARROW, "§7Quay lại", () -> openMenu(p));
         p.openInventory(m.getInventory());

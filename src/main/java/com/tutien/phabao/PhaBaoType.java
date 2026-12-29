@@ -323,7 +323,7 @@ public enum PhaBaoType {
                     "Tập vạn hoa: trói buộc kẻ thù bằng dây linh khí",
                     "vanhoatap",    "Trói buộc kẻ thù gần nhất: bị treo lên cao 3m trong 4 giây"),
 
-    THIET_HOA_LIEN ("Thiết Hoa Liên","\u00a7c",Material.CHAIN,
+    THIET_HOA_LIEN ("Thiết Hoa Liên","\u00a7c",com.tutien.compat.Compat.CHAIN,
                     "Liên thiết hoa: xích sắt liên kết kẻ thù, ảnh hưởng đồng loạt",
                     "thiethoa",     "Kết nối 3 kẻ thù gần nhất: mọi damage 1 kẻ truyền 50% cho 2 kẻ kia"),
 
