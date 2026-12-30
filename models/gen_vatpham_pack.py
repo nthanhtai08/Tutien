@@ -81,13 +81,19 @@ def bong(n):
 bt=bong(15); bt2=Image.new("RGBA",(16,16)); bt2.paste(bt,(0,0))
 bt2.save(root+"/assets/tutien/textures/item/bang_tam.png")
 ghi(root+"/assets/tutien/models/item/bang_tam.json",{"parent":"minecraft:item/generated","textures":{"layer0":"tutien:item/bang_tam"}})
+an=Image.new("RGBA",(16,16)); ad=ImageDraw.Draw(an)
+ad.polygon([(5,1),(10,1),(11,3),(10,14),(5,14),(4,3)],fill=(226,207,151,255),outline=(63,40,28,255))
+ad.line([(6,4),(9,4),(7,6),(9,8),(6,10),(9,12)],fill=(174,35,43,255),width=1)
+ad.line([(4,3),(11,3)],fill=(191,47,44,255),width=1)
+an.save(root+"/assets/tutien/textures/item/an_phu.png")
+ghi(root+"/assets/tutien/models/item/an_phu.json",{"parent":"minecraft:item/generated","textures":{"layer0":"tutien:item/an_phu"}})
 os.makedirs(root+"/assets/tutien/textures/font")
 bong(9).save(root+"/assets/tutien/textures/font/bang.png")
 ghi(root+"/assets/minecraft/font/default.json",{"providers":[{"type":"bitmap","file":"tutien:font/bang.png","ascent":8,"height":9,"chars":["\ue000"]}]})
 so["bang_tam"]=920001
 # 1.21.1 - 1.21.3
 m=lambda x:{"type":"minecraft:model","model":x}
-muc=[(so[i],f"tutien:item/{i}") for i in ids]+[(het,"minecraft:item/paper"),(920001,"tutien:item/bang_tam"),(920002,"minecraft:item/paper")]
+muc=[(so[i],f"tutien:item/{i}") for i in ids]+[(het,"minecraft:item/paper"),(920001,"tutien:item/bang_tam"),(920002,"minecraft:item/paper"),(920010,"tutien:item/an_phu")]
 ghi(root+"/assets/minecraft/models/item/paper.json",{"parent":"minecraft:item/generated","textures":{"layer0":"minecraft:item/paper"},
   "overrides":[{"predicate":{"custom_model_data":n},"model":x} for n,x in muc]})
 # 1.21.4+

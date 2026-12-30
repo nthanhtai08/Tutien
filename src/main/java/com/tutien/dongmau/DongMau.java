@@ -11,9 +11,13 @@ import org.bukkit.entity.*;
 import org.bukkit.event.*;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryDragEvent;
+import org.bukkit.event.player.PlayerDropItemEvent;
+import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
+import org.bukkit.event.player.PlayerRespawnEvent;
 import org.bukkit.event.player.PlayerSwapHandItemsEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
@@ -38,6 +42,8 @@ public class DongMau implements Listener, CommandExecutor {
 
     private final TuTienPlugin plugin;
     private final NamespacedKey key;
+    private final NamespacedKey skillItemKey;
+    private final NamespacedKey unlockedSkillsKey;
     private final Map<String, Long> hoiChieu = new HashMap<>();
     private final Map<UUID, Long> giap = new HashMap<>();
     private boolean dangDanh, trung;
@@ -45,6 +51,8 @@ public class DongMau implements Listener, CommandExecutor {
     public DongMau(TuTienPlugin plugin) {
         this.plugin = plugin;
         this.key = new NamespacedKey(plugin, "dongmau");
+        this.skillItemKey = new NamespacedKey(plugin, "dongmau_skill_item");
+        this.unlockedSkillsKey = new NamespacedKey(plugin, "dongmau_unlocked_skills");
     }
 
     private boolean coBang(Player p) {
@@ -65,13 +73,15 @@ public class DongMau implements Listener, CommandExecutor {
     }
 
     private void moMenu(Player p) {
+        int missing = restoreSkillItems(p);
+        if (missing > 0) p.sendMessage("§eThanh đồ đầy, hãy dọn chỗ trống rồi mở lại /menudongmau để nhận kỹ năng còn thiếu.");
         Menu m = new Menu();
         m.inv = Bukkit.createInventory(m, 27, "§8Huyết Mạch Băng Giá");
         String an = coBang(p) ? "§aĐã thức tỉnh" : "§cChưa thức tỉnh: /thuctinhdongmau";
-        dat(m, 1, Material.ICE, "§b[1] " + TEN[0], "Bắn tia băng 24 ô, 6 sát thương, làm chậm 3s", "Hồi 5s", an);
-        dat(m, 3, Material.SNOWBALL, "§b[2] " + TEN[1], "Nổ sương quanh 5 ô, 5 sát thương, chậm nặng 3s", "Hồi 12s", an);
-        dat(m, 5, Material.DIAMOND_CHESTPLATE, "§b[3] " + TEN[2], "8s giảm sát thương, máu ảo; kẻ đánh bạn bị chậm", "Hồi 25s", an);
-        dat(m, 7, Material.BLUE_ICE, "§b[4] " + TEN[3], "Đóng băng quanh 8 ô trong 3s, 10 sát thương", "Hồi 60s", an);
+        dat(m, 1, Material.ICE, "§b[1] " + TEN[0], "Bấm để nhận vật phẩm; bắn tia băng 24 ô, 6 sát thương, làm chậm 3s", "Hồi 5s", an);
+        dat(m, 3, Material.SNOWBALL, "§b[2] " + TEN[1], "Bấm để nhận vật phẩm; nổ sương quanh 5 ô, 5 sát thương, chậm nặng 3s", "Hồi 12s", an);
+        dat(m, 5, Material.DIAMOND_CHESTPLATE, "§b[3] " + TEN[2], "Bấm để nhận vật phẩm; 8s giảm sát thương, máu ảo; kẻ đánh bạn bị chậm", "Hồi 25s", an);
+        dat(m, 7, Material.BLUE_ICE, "§b[4] " + TEN[3], "Bấm để nhận vật phẩm; đóng băng quanh 8 ô trong 3s, 10 sát thương", "Hồi 60s", an);
         dat(m, 19, Material.PACKED_ICE, "§3Hàn Thể", "Miễn nhiễm tê cóng, giảm 50% sát thương lửa", "Bị động", an);
         dat(m, 21, Material.PRISMARINE_SHARD, "§3Băng Kích", "Đánh gần có 25% làm chậm địch 2s", "Bị động", an);
         dat(m, 23, Material.HEART_OF_THE_SEA, "§3Băng Tâm", "Máu dưới 30%: hồi phục và kháng 5s, hồi 60s", "Bị động", an);
@@ -90,7 +100,28 @@ public class DongMau implements Listener, CommandExecutor {
 
     @EventHandler
     public void onClick(InventoryClickEvent e) {
-        if (e.getView().getTopInventory().getHolder() instanceof Menu) e.setCancelled(true);
+        if (!(e.getView().getTopInventory().getHolder() instanceof Menu)) return;
+        e.setCancelled(true);
+        if (!(e.getWhoClicked() instanceof Player p)) return;
+        int skill = switch (e.getRawSlot()) {
+            case 1 -> 0;
+            case 3 -> 1;
+            case 5 -> 2;
+            case 7 -> 3;
+            default -> -1;
+        };
+        if (skill < 0) return;
+        if (!coBang(p)) {
+            p.sendMessage("§cBạn cần thức tỉnh huyết mạch trước khi nhận kỹ năng.");
+            return;
+        }
+        unlockSkill(p, skill);
+        if (!giveSkillItem(p, skill)) {
+            p.sendMessage("§cThanh đồ và túi đồ đầy. Kỹ năng đã được mở; dọn chỗ rồi dùng /menudongmau để lấy.");
+            return;
+        }
+        p.playSound(p.getLocation(), Sound.ENTITY_ITEM_PICKUP, 0.7f, 1.4f);
+        p.sendMessage("§bĐã nhận vật phẩm kỹ năng §f" + TEN[skill] + "§b. Chuột phải để sử dụng.");
     }
 
     @EventHandler
@@ -98,7 +129,105 @@ public class DongMau implements Listener, CommandExecutor {
         if (e.getView().getTopInventory().getHolder() instanceof Menu) e.setCancelled(true);
     }
 
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onSkillItemDrop(PlayerDropItemEvent e) {
+        if (getSkillItemIndex(e.getItemDrop().getItemStack()) != null) e.setCancelled(true);
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onSkillItemDeath(PlayerDeathEvent e) {
+        Player p = e.getEntity();
+        int unlocked = p.getPersistentDataContainer().getOrDefault(unlockedSkillsKey, PersistentDataType.INTEGER, 0);
+        Iterator<ItemStack> drops = e.getDrops().iterator();
+        while (drops.hasNext()) {
+            Integer skill = getSkillItemIndex(drops.next());
+            if (skill == null) continue;
+            unlocked |= 1 << skill;
+            drops.remove();
+        }
+        if (unlocked != 0) p.getPersistentDataContainer().set(unlockedSkillsKey, PersistentDataType.INTEGER, unlocked);
+    }
+
+    @EventHandler
+    public void onSkillItemRespawn(PlayerRespawnEvent e) {
+        Player p = e.getPlayer();
+        Bukkit.getScheduler().runTask(plugin, () -> {
+            if (!p.isOnline()) return;
+            if (restoreSkillItems(p) > 0) {
+                p.sendMessage("§eKhông đủ chỗ để khôi phục kỹ năng. Dùng /menudongmau sau khi dọn túi đồ.");
+            }
+        });
+    }
+
     // ================= CHỦ ĐỘNG =================
+
+    private ItemStack skillItem(int skill) {
+        ItemStack item = new ItemStack(Material.PAPER);
+        ItemMeta meta = item.getItemMeta();
+        meta.setDisplayName("§b❄ " + TEN[skill]);
+        meta.setLore(List.of("§7Kỹ năng chủ động Dòng Máu Băng Giá", "§eChuột phải để thi triển", "§7Hồi chiêu: " + HOI[skill] + " giây"));
+        meta.setCustomModelData(920001);
+        meta.getPersistentDataContainer().set(skillItemKey, PersistentDataType.INTEGER, skill);
+        item.setItemMeta(meta);
+        return item;
+    }
+
+    private Integer getSkillItemIndex(ItemStack item) {
+        if (item == null || !item.hasItemMeta()) return null;
+        Integer skill = item.getItemMeta().getPersistentDataContainer().get(skillItemKey, PersistentDataType.INTEGER);
+        return skill != null && skill >= 0 && skill < TEN.length ? skill : null;
+    }
+
+    private void unlockSkill(Player p, int skill) {
+        int unlocked = p.getPersistentDataContainer().getOrDefault(unlockedSkillsKey, PersistentDataType.INTEGER, 0);
+        p.getPersistentDataContainer().set(unlockedSkillsKey, PersistentDataType.INTEGER, unlocked | (1 << skill));
+    }
+
+    private boolean hasSkillItem(Player p, int skill) {
+        for (ItemStack item : p.getInventory().getStorageContents()) {
+            if (Objects.equals(getSkillItemIndex(item), skill)) return true;
+        }
+        return false;
+    }
+
+    private boolean giveSkillItem(Player p, int skill) {
+        if (hasSkillItem(p, skill)) return true;
+        ItemStack item = skillItem(skill);
+        if (p.getInventory().getItem(skill) == null || p.getInventory().getItem(skill).getType().isAir()) {
+            p.getInventory().setItem(skill, item);
+            return true;
+        }
+        for (int slot = 0; slot < 9; slot++) {
+            ItemStack current = p.getInventory().getItem(slot);
+            if (current == null || current.getType().isAir()) {
+                p.getInventory().setItem(slot, item);
+                return true;
+            }
+        }
+        return p.getInventory().addItem(item).isEmpty();
+    }
+
+    private int restoreSkillItems(Player p) {
+        int unlocked = p.getPersistentDataContainer().getOrDefault(unlockedSkillsKey, PersistentDataType.INTEGER, 0);
+        int missing = 0;
+        for (int skill = 0; skill < TEN.length; skill++) {
+            if ((unlocked & (1 << skill)) != 0 && !giveSkillItem(p, skill)) missing++;
+        }
+        return missing;
+    }
+
+    @EventHandler
+    public void onUseSkillItem(PlayerInteractEvent e) {
+        if (e.getHand() != org.bukkit.inventory.EquipmentSlot.HAND
+                || (e.getAction() != org.bukkit.event.block.Action.RIGHT_CLICK_AIR
+                && e.getAction() != org.bukkit.event.block.Action.RIGHT_CLICK_BLOCK)) return;
+        ItemStack item = e.getItem();
+        if (item == null || !item.hasItemMeta()) return;
+        Integer skill = getSkillItemIndex(item);
+        if (skill == null) return;
+        e.setCancelled(true);
+        thiTrien(e.getPlayer(), skill);
+    }
 
     @EventHandler(priority = EventPriority.LOWEST)
     public void onSwap(PlayerSwapHandItemsEvent e) {
@@ -106,6 +235,14 @@ public class DongMau implements Listener, CommandExecutor {
         int o = p.getInventory().getHeldItemSlot();
         if (!p.isSneaking() || o > 3 || p.getGameMode() == GameMode.SPECTATOR || !coBang(p)) return;
         e.setCancelled(true);
+        thiTrien(p, o);
+    }
+
+    private void thiTrien(Player p, int o) {
+        if (!coBang(p)) {
+            p.sendMessage("§cBạn chưa thức tỉnh huyết mạch Băng Giá.");
+            return;
+        }
         if (!san(p, "c" + o, HOI[o])) return;
         switch (o) {
             case 0 -> bangTien(p);
