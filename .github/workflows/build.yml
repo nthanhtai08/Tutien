@@ -26,6 +26,51 @@ jobs:
           server-id: github
           settings-path: ${{ github.workspace }}
 
+      - name: Xác định phiên bản release
+        id: ver
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          import subprocess
+          import xml.etree.ElementTree as ET
+
+          ref = os.environ["GITHUB_REF"]
+          if ref.startswith("refs/tags/v"):
+              version = ref.removeprefix("refs/tags/v")
+          else:
+              tags = subprocess.check_output(
+                  ["git", "tag", "--list", "v[0-9]*"], text=True
+              ).splitlines()
+              versions = []
+              for tag in tags:
+                  match = re.fullmatch(r"v(\d+)\.(\d+)\.(\d+)", tag)
+                  if match:
+                      versions.append(tuple(map(int, match.groups())))
+              if versions:
+                  major, minor, patch = max(versions)
+              else:
+                  pom = ET.parse("pom.xml").getroot()
+                  namespace = {"m": "http://maven.apache.org/POM/4.0.0"}
+                  current = pom.findtext("m:version", namespaces=namespace)
+                  major, minor, patch = map(int, current.split("."))
+              if (major, minor, patch) == (7, 20, 0):
+                  major, minor, patch = 8, 0, 0
+              else:
+                  patch += 1
+              version = f"{major}.{minor}.{patch}"
+
+          if not re.fullmatch(r"\d+\.\d+\.\d+", version):
+              raise ValueError(f"Invalid release version: {version}")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"v={version}\n")
+          PY
+
+      - name: Cập nhật version Maven cho build
+        run: mvn -B org.codehaus.mojo:versions-maven-plugin:2.17.1:set -DnewVersion="$VERSION" -DgenerateBackupPoms=false
+        env:
+          VERSION: ${{ steps.ver.outputs.v }}
+
       - name: Build
         run: mvn -B clean package
 
@@ -33,10 +78,6 @@ jobs:
         with:
           name: TuTienPlugin
           path: target/TuTienPlugin-*.jar
-
-      - name: Lấy version từ pom.xml
-        id: ver
-        run: echo "v=$(mvn -q -DforceStdout help:evaluate -Dexpression=project.version)" >> "$GITHUB_OUTPUT"
 
       - name: Tạo changelog từ commit mới
         id: changelog
@@ -93,12 +134,12 @@ jobs:
               commit_url = f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/commit/{sha}"
               entries.append(f"- **{subject}** (`{sha[:7]}`) — {commit_url}\n  Files: {shown}")
 
-          changelog = ""
-          if entries:
-              changelog = (
-                  f"# Commit mới nhất — {datetime.now(timezone.utc).date()}\n\n"
-                  + "\n".join(entries)
-              )
+          changelog = (
+              f"### Commit mới nhất — {datetime.now(timezone.utc).date()}\n\n"
+              + "\n".join(entries)
+              if entries
+              else "# Không có commit ngoài README trong lần push này."
+          )
           with open("target/CHANGELOG-latest.md", "w", encoding="utf-8") as file:
               file.write(changelog)
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
@@ -107,7 +148,7 @@ jobs:
 
       - name: Release
         uses: softprops/action-gh-release@v2
-        if: steps.changelog.outputs.has_changes == 'true'
+        if: github.ref == 'refs/heads/main' || steps.changelog.outputs.has_changes == 'true'
         with:
           tag_name: v${{ steps.ver.outputs.v }}
           name: TuTienPlugin ${{ steps.ver.outputs.v }}
@@ -143,9 +184,12 @@ jobs:
               "flags": 32768,
               "components": [{
                   "type": 17,
+                  "accent_color": 0x38BDF8,
                   "components": [
                       {"type": 10, "content": f"## ⚔️ TuTienPlugin v{os.environ['VERSION']}"},
+                      {"type": 14, "divider": True, "spacing": 1},
                       {"type": 10, "content": changelog[:3900]},
+                      {"type": 14, "divider": True, "spacing": 1},
                       {"type": 1, "components": [
                           {"type": 2, "style": 5, "label": "Xem commit", "url": changes_url},
                           {"type": 2, "style": 5, "label": "Tải Release", "url": release_url}
