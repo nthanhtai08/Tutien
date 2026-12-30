@@ -2,6 +2,7 @@ package com.tutien.dongmau;
 
 import com.tutien.TuTienPlugin;
 import com.tutien.compat.Compat;
+import com.tutien.data.PlayerData;
 import org.bukkit.*;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.command.Command;
@@ -16,6 +17,7 @@ import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerRespawnEvent;
 import org.bukkit.event.player.PlayerSwapHandItemsEvent;
@@ -31,6 +33,7 @@ import java.util.*;
 
 /** Huyết mạch (dòng máu), hệ độc lập với tu tiên. Hiện có: Băng Giá. */
 public class DongMau implements Listener, CommandExecutor {
+    private static final String BLOODLINE_ID = "bang";
 
     private static final class Menu implements InventoryHolder {
         Inventory inv;
@@ -39,11 +42,27 @@ public class DongMau implements Listener, CommandExecutor {
 
     private static final String[] TEN = {"Băng Tiễn", "Sương Bộc", "Băng Giáp", "Tuyệt Đối Linh Độ"};
     private static final int[] HOI = {5, 12, 25, 60};
+    private static final int[] MO_KHOA_SU_DUNG = {0, 0, 50, 100, 150};
+    private static final String[] MO_TA = {
+            "Bắn tia băng xa 24 ô, gây sát thương, làm chậm và đóng băng mục tiêu.",
+            "Nổ sương bán kính 5 ô, gây sát thương, làm chậm mạnh và đóng băng kẻ địch.",
+            "Tạo giáp 8 giây; giảm sát thương và làm chậm kẻ tấn công.",
+            "Đóng băng kẻ địch trong bán kính 8 ô, gây sát thương và làm chậm mạnh."
+    };
+    private static final String[][] DANG_TIEN_HOA = {
+            {"Băng Tiễn", "Băng Liên Tiễn", "Hàn Nguyệt Tiễn", "Vĩnh Đông Tiễn"},
+            {"Sương Bộc", "Hàn Sương Bộc", "Bão Tuyết", "Cực Hàn Tinh Bạo"},
+            {"Băng Giáp", "Tinh Băng Giáp", "Hàn Tâm Kết Giáp", "Vĩnh Đông Thần Khải"},
+            {"Tuyệt Đối Linh Độ", "Băng Lao Tuyệt Đối", "Vĩnh Dạ Băng Phong", "Cực Hàn Diệt Thế"}
+    };
+    private static final int MAX_THONG_THAO = 300;
 
     private final TuTienPlugin plugin;
     private final NamespacedKey key;
     private final NamespacedKey skillItemKey;
+    private final NamespacedKey skillBloodlineKey;
     private final NamespacedKey unlockedSkillsKey;
+    private final NamespacedKey totalSkillUsesKey;
     private final Map<String, Long> hoiChieu = new HashMap<>();
     private final Map<UUID, Long> giap = new HashMap<>();
     private boolean dangDanh, trung;
@@ -52,19 +71,47 @@ public class DongMau implements Listener, CommandExecutor {
         this.plugin = plugin;
         this.key = new NamespacedKey(plugin, "dongmau");
         this.skillItemKey = new NamespacedKey(plugin, "dongmau_skill_item");
+        this.skillBloodlineKey = new NamespacedKey(plugin, "dongmau_skill_bloodline");
         this.unlockedSkillsKey = new NamespacedKey(plugin, "dongmau_unlocked_skills");
+        this.totalSkillUsesKey = new NamespacedKey(plugin, "dongmau_bang_total_uses");
     }
 
     private boolean coBang(Player p) {
-        return "bang".equals(p.getPersistentDataContainer().get(key, PersistentDataType.STRING));
+        boolean awakened = "bang".equals(p.getPersistentDataContainer().get(key, PersistentDataType.STRING));
+        PlayerData d = plugin.getDataManager().get(p);
+        if (d != null && d.getExtraBool("dm_bang", false)) awakened = true;
+        if (awakened) dongBoTrangThai(p);
+        return awakened;
+    }
+
+    private void dongBoTrangThai(Player p) {
+        p.getPersistentDataContainer().set(key, PersistentDataType.STRING, "bang");
+        PlayerData d = plugin.getDataManager().get(p);
+        if (d == null) return;
+        d.setExtraBool("dm_bang", true);
+        if (d.getExtraInt("dm_cap", 0) < 1) d.setExtraInt("dm_cap", 1);
+    }
+
+    @EventHandler
+    public void onJoin(PlayerJoinEvent e) {
+        if ("bang".equals(e.getPlayer().getPersistentDataContainer().get(key, PersistentDataType.STRING))) {
+            dongBoTrangThai(e.getPlayer());
+        }
     }
 
     @Override
     public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
+        if (cmd.getName().equalsIgnoreCase("dongmauadmin")) return lenhAdmin(sender, args);
         if (!(sender instanceof Player p)) { sender.sendMessage("Chỉ dùng trong game."); return true; }
         if (cmd.getName().equalsIgnoreCase("menudongmau")) { moMenu(p); return true; }
         if (coBang(p)) { p.sendMessage("§cBạn đã thức tỉnh huyết mạch rồi. Xem /menudongmau"); return true; }
         p.getPersistentDataContainer().set(key, PersistentDataType.STRING, "bang");
+        dongBoTrangThai(p);
+        PlayerData d = plugin.getDataManager().get(p);
+        if (d != null) {
+            d.setExtraInt("dm_cap", 1);
+            d.setExtraInt("dm_exp", 0);
+        }
         p.sendTitle("§b§lHUYẾT MẠCH BĂNG GIÁ", "§fMáu trong người bạn lạnh đi...", 10, 70, 20);
         p.getWorld().spawnParticle(Particle.SNOWFLAKE, p.getLocation().add(0, 1, 0), 150, 0.8, 1, 0.8, 0.05);
         p.playSound(p.getLocation(), Sound.BLOCK_GLASS_BREAK, 1f, 0.6f);
@@ -72,21 +119,92 @@ public class DongMau implements Listener, CommandExecutor {
         return true;
     }
 
+    private boolean lenhAdmin(CommandSender sender, String[] args) {
+        if (!sender.hasPermission("tutien.admin")) {
+            sender.sendMessage("§cBạn không có quyền dùng lệnh này.");
+            return true;
+        }
+        if (args.length != 2 || !args[0].equalsIgnoreCase("max")) {
+            sender.sendMessage("§eDùng: /dongmauadmin max <người chơi đang online>");
+            return true;
+        }
+        Player target = Bukkit.getPlayerExact(args[1]);
+        if (target == null) {
+            sender.sendMessage("§cKhông tìm thấy người chơi đang online: " + args[1]);
+            return true;
+        }
+        dongBoTrangThai(target);
+        PlayerData d = plugin.getDataManager().get(target);
+        if (d != null) {
+            d.setExtraInt("dm_cap", 10);
+            d.setExtraInt("dm_exp", 0);
+        }
+        target.getPersistentDataContainer().set(totalUsesKey(BLOODLINE_ID), PersistentDataType.INTEGER, 150);
+        target.getPersistentDataContainer().set(unlockedKey(BLOODLINE_ID), PersistentDataType.INTEGER, 0b1111);
+        for (int skill = 0; skill < TEN.length; skill++) {
+            target.getPersistentDataContainer().set(masteryKey("bang", skill), PersistentDataType.INTEGER, MAX_THONG_THAO);
+        }
+        int missing = restoreSkillItems(target);
+        sender.sendMessage("§aĐã tối đa hóa dòng máu và thông thạo kỹ năng của " + target.getName() + ".");
+        target.sendMessage("§bDòng máu Băng Giá, 4 kỹ năng và 3 dạng tiến hóa đã được tối đa hóa.");
+        if (missing > 0) target.sendMessage("§eTúi đầy; dùng /menudongmau sau khi dọn chỗ để nhận kỹ năng còn thiếu.");
+        return true;
+    }
+
     private void moMenu(Player p) {
+        boolean awakened = coBang(p);
         int missing = restoreSkillItems(p);
         if (missing > 0) p.sendMessage("§eThanh đồ đầy, hãy dọn chỗ trống rồi mở lại /menudongmau để nhận kỹ năng còn thiếu.");
         Menu m = new Menu();
         m.inv = Bukkit.createInventory(m, 27, "§8Huyết Mạch Băng Giá");
-        String an = coBang(p) ? "§aĐã thức tỉnh" : "§cChưa thức tỉnh: /thuctinhdongmau";
-        dat(m, 1, Material.ICE, "§b[1] " + TEN[0], "Bấm để nhận vật phẩm; bắn tia băng 24 ô, 6 sát thương, làm chậm 3s", "Hồi 5s", an);
-        dat(m, 3, Material.SNOWBALL, "§b[2] " + TEN[1], "Bấm để nhận vật phẩm; nổ sương quanh 5 ô, 5 sát thương, chậm nặng 3s", "Hồi 12s", an);
-        dat(m, 5, Material.DIAMOND_CHESTPLATE, "§b[3] " + TEN[2], "Bấm để nhận vật phẩm; 8s giảm sát thương, máu ảo; kẻ đánh bạn bị chậm", "Hồi 25s", an);
-        dat(m, 7, Material.BLUE_ICE, "§b[4] " + TEN[3], "Bấm để nhận vật phẩm; đóng băng quanh 8 ô trong 3s, 10 sát thương", "Hồi 60s", an);
+        int unlocked = unlockedSkillMask(p);
+        Material[] icons = {Material.ICE, Material.SNOWBALL, Material.DIAMOND_CHESTPLATE, Material.BLUE_ICE};
+        int[] slots = {1, 3, 5, 7};
+        for (int skill = 0; skill < TEN.length; skill++) {
+            boolean available = (unlocked & (1 << skill)) != 0;
+            int uses = thongThao(p, skill);
+            int form = dangTienHoa(uses);
+            List<String> lore = new ArrayList<>();
+            lore.add("§7" + MO_TA[skill]);
+            lore.add("§eHồi chiêu: " + HOI[skill] + " giây");
+            lore.add("§7Dạng: §b" + DANG_TIEN_HOA[skill][form]);
+            lore.add(form < 3
+                    ? "§7Thông thạo: §e" + uses + "/" + ((form + 1) * 100) + " §7→ tiến hóa"
+                    : "§7Thông thạo: §6" + MAX_THONG_THAO + "/" + MAX_THONG_THAO + " §7(tối đa)");
+            lore.add(!awakened
+                    ? "§cThức tỉnh trước: /thuctinhdongmau"
+                    : available
+                    ? "§aĐã mở — bấm để nhận vật phẩm"
+                    : "§cMở sau " + MO_KHOA_SU_DUNG[skill + 1] + " lượt dùng kỹ năng");
+            dat(m, slots[skill], available ? icons[skill] : Material.GRAY_DYE,
+                    "§b[" + (skill + 1) + "] " + DANG_TIEN_HOA[skill][form], lore);
+        }
+        int totalUses = tongLuotDung(p);
+        int nextSkill = -1;
+        for (int skill = 1; skill < TEN.length; skill++) {
+            if ((unlocked & (1 << skill)) == 0) { nextSkill = skill; break; }
+        }
+        String unlockProgress = nextSkill < 0
+                ? "§aĐã mở hết kỹ năng chủ động"
+                : "§eKỹ năng kế: " + TEN[nextSkill] + " §7(" + totalUses + "/" + MO_KHOA_SU_DUNG[nextSkill + 1] + ")";
+        dat(m, 13, Material.EXPERIENCE_BOTTLE, "§bTiến trình huyết mạch",
+                List.of("§7Tổng lượt dùng: §f" + totalUses, unlockProgress,
+                        "§7Kỹ năng 2/3/4 mở tại 50/100/150 lượt."));
+        String an = awakened ? "§aĐã thức tỉnh" : "§cChưa thức tỉnh: /thuctinhdongmau";
         dat(m, 19, Material.PACKED_ICE, "§3Hàn Thể", "Miễn nhiễm tê cóng, giảm 50% sát thương lửa", "Bị động", an);
         dat(m, 21, Material.PRISMARINE_SHARD, "§3Băng Kích", "Đánh gần có 25% làm chậm địch 2s", "Bị động", an);
-        dat(m, 23, Material.HEART_OF_THE_SEA, "§3Băng Tâm", "Máu dưới 30%: hồi phục và kháng 5s, hồi 60s", "Bị động", an);
+        dat(m, 23, Material.HEART_OF_THE_SEA, "§3Băng Tâm", "Máu dưới 30%: hồi phục, kháng, hấp thụ và làm chậm địch gần; hồi 60s", "Bị động", an);
         dat(m, 25, Material.LEATHER_BOOTS, "§3Tuyết Hành", "Chạy nhanh hơn trên tuyết và băng", "Bị động", an);
         p.openInventory(m.inv);
+    }
+
+    private void dat(Menu m, int slot, Material mat, String ten, List<String> lore) {
+        ItemStack it = new ItemStack(mat);
+        ItemMeta meta = it.getItemMeta();
+        meta.setDisplayName(ten);
+        meta.setLore(lore);
+        it.setItemMeta(meta);
+        m.inv.setItem(slot, it);
     }
 
     private void dat(Menu m, int slot, Material mat, String ten, String mota, String loai, String trangThai) {
@@ -115,13 +233,17 @@ public class DongMau implements Listener, CommandExecutor {
             p.sendMessage("§cBạn cần thức tỉnh huyết mạch trước khi nhận kỹ năng.");
             return;
         }
-        unlockSkill(p, skill);
+        if ((unlockedSkillMask(p) & (1 << skill)) == 0) {
+            p.sendMessage("§cCần dùng kỹ năng tổng cộng " + MO_KHOA_SU_DUNG[skill + 1] + " lần để mở kỹ năng này.");
+            return;
+        }
         if (!giveSkillItem(p, skill)) {
-            p.sendMessage("§cThanh đồ và túi đồ đầy. Kỹ năng đã được mở; dọn chỗ rồi dùng /menudongmau để lấy.");
+            p.sendMessage("§cThanh đồ và túi đồ đầy. Dọn chỗ rồi dùng /menudongmau để lấy kỹ năng.");
             return;
         }
         p.playSound(p.getLocation(), Sound.ENTITY_ITEM_PICKUP, 0.7f, 1.4f);
-        p.sendMessage("§bĐã nhận vật phẩm kỹ năng §f" + TEN[skill] + "§b. Chuột phải để sử dụng.");
+        p.sendMessage("§bĐã nhận vật phẩm kỹ năng §f" + DANG_TIEN_HOA[skill][dangTienHoa(thongThao(p, skill))]
+                + "§b. Chuột phải để sử dụng.");
     }
 
     @EventHandler
@@ -137,15 +259,12 @@ public class DongMau implements Listener, CommandExecutor {
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onSkillItemDeath(PlayerDeathEvent e) {
         Player p = e.getEntity();
-        int unlocked = p.getPersistentDataContainer().getOrDefault(unlockedSkillsKey, PersistentDataType.INTEGER, 0);
+        int unlocked = unlockedSkillMask(p);
         Iterator<ItemStack> drops = e.getDrops().iterator();
         while (drops.hasNext()) {
-            Integer skill = getSkillItemIndex(drops.next());
-            if (skill == null) continue;
-            unlocked |= 1 << skill;
-            drops.remove();
+            if (getSkillItemIndex(drops.next()) != null) drops.remove();
         }
-        if (unlocked != 0) p.getPersistentDataContainer().set(unlockedSkillsKey, PersistentDataType.INTEGER, unlocked);
+        if (unlocked != 0) p.getPersistentDataContainer().set(unlockedKey(BLOODLINE_ID), PersistentDataType.INTEGER, unlocked);
     }
 
     @EventHandler
@@ -161,38 +280,125 @@ public class DongMau implements Listener, CommandExecutor {
 
     // ================= CHỦ ĐỘNG =================
 
-    private ItemStack skillItem(int skill) {
+    private ItemStack skillItem(int skill, Player p) {
         ItemStack item = new ItemStack(Material.PAPER);
         ItemMeta meta = item.getItemMeta();
-        meta.setDisplayName("§b❄ " + TEN[skill]);
-        meta.setLore(List.of("§7Kỹ năng chủ động Dòng Máu Băng Giá", "§eChuột phải để thi triển", "§7Hồi chiêu: " + HOI[skill] + " giây"));
+        int uses = thongThao(p, skill);
+        int form = dangTienHoa(uses);
+        meta.setDisplayName("§b❄ " + DANG_TIEN_HOA[skill][form]);
+        meta.setLore(List.of(
+                "§7Kỹ năng chủ động Dòng Máu Băng Giá",
+                "§7" + MO_TA[skill],
+                "§7Dạng tiến hóa: §b" + form + "/3",
+                "§7Thông thạo: §e" + uses + "/" + MAX_THONG_THAO,
+                "§eChuột phải để thi triển",
+                "§7Hồi chiêu: " + HOI[skill] + " giây"));
         meta.setCustomModelData(920001);
         meta.getPersistentDataContainer().set(skillItemKey, PersistentDataType.INTEGER, skill);
+        meta.getPersistentDataContainer().set(skillBloodlineKey, PersistentDataType.STRING, BLOODLINE_ID);
         item.setItemMeta(meta);
         return item;
     }
 
     private Integer getSkillItemIndex(ItemStack item) {
         if (item == null || !item.hasItemMeta()) return null;
-        Integer skill = item.getItemMeta().getPersistentDataContainer().get(skillItemKey, PersistentDataType.INTEGER);
+        var pdc = item.getItemMeta().getPersistentDataContainer();
+        String bloodline = pdc.get(skillBloodlineKey, PersistentDataType.STRING);
+        if (bloodline != null && !BLOODLINE_ID.equals(bloodline)) return null;
+        Integer skill = pdc.get(skillItemKey, PersistentDataType.INTEGER);
         return skill != null && skill >= 0 && skill < TEN.length ? skill : null;
     }
 
-    private void unlockSkill(Player p, int skill) {
-        int unlocked = p.getPersistentDataContainer().getOrDefault(unlockedSkillsKey, PersistentDataType.INTEGER, 0);
-        p.getPersistentDataContainer().set(unlockedSkillsKey, PersistentDataType.INTEGER, unlocked | (1 << skill));
+    private NamespacedKey unlockedKey(String bloodlineId) {
+        return BLOODLINE_ID.equals(bloodlineId)
+                ? unlockedSkillsKey
+                : new NamespacedKey(plugin, "dm_" + bloodlineId + "_unlocked_skills");
     }
 
-    private boolean hasSkillItem(Player p, int skill) {
-        for (ItemStack item : p.getInventory().getStorageContents()) {
-            if (Objects.equals(getSkillItemIndex(item), skill)) return true;
+    private NamespacedKey totalUsesKey(String bloodlineId) {
+        return BLOODLINE_ID.equals(bloodlineId)
+                ? totalSkillUsesKey
+                : new NamespacedKey(plugin, "dm_" + bloodlineId + "_total_uses");
+    }
+
+    private NamespacedKey masteryKey(String bloodlineId, int skill) {
+        return new NamespacedKey(plugin, "dm_" + bloodlineId + "_skill_" + skill + "_uses");
+    }
+
+    private int tongLuotDung(Player p) {
+        return p.getPersistentDataContainer().getOrDefault(
+                totalUsesKey(BLOODLINE_ID), PersistentDataType.INTEGER, 0);
+    }
+
+    private int thongThao(Player p, int skill) {
+        return Math.max(0, Math.min(MAX_THONG_THAO,
+                p.getPersistentDataContainer().getOrDefault(masteryKey(BLOODLINE_ID, skill), PersistentDataType.INTEGER, 0)));
+    }
+
+    private int dangTienHoa(int uses) {
+        return Math.min(3, Math.max(0, uses / 100));
+    }
+
+    private int unlockedSkillMask(Player p) {
+        var pdc = p.getPersistentDataContainer();
+        int unlocked = coBang(p) ? 1 : 0;
+        int totalUses = tongLuotDung(p);
+        for (int skill = 1; skill < TEN.length; skill++) {
+            if (totalUses >= MO_KHOA_SU_DUNG[skill + 1]) unlocked |= 1 << skill;
         }
-        return false;
+        if (pdc.getOrDefault(unlockedKey(BLOODLINE_ID), PersistentDataType.INTEGER, 0) != unlocked) {
+            pdc.set(unlockedKey(BLOODLINE_ID), PersistentDataType.INTEGER, unlocked);
+        }
+        return unlocked;
+    }
+
+    public boolean daMoKhoa(Player p, int skill) {
+        return skill >= 0 && skill < TEN.length && (unlockedSkillMask(p) & (1 << skill)) != 0;
+    }
+
+    public void thiTrienTuVatPhamCu(Player p, int skill) {
+        if (skill >= 0 && skill < TEN.length) thiTrien(p, skill);
+    }
+
+    private void ghiNhanSuDung(Player p, int skill) {
+        var pdc = p.getPersistentDataContainer();
+        int unlocked = unlockedSkillMask(p);
+        int totalUses = tongLuotDung(p);
+        totalUses = totalUses == Integer.MAX_VALUE ? totalUses : totalUses + 1;
+        pdc.set(totalUsesKey(BLOODLINE_ID), PersistentDataType.INTEGER, totalUses);
+
+        int uses = thongThao(p, skill);
+        if (uses < MAX_THONG_THAO) {
+            uses++;
+            pdc.set(masteryKey(BLOODLINE_ID, skill), PersistentDataType.INTEGER, uses);
+            if (uses % 100 == 0) {
+                int form = dangTienHoa(uses);
+                p.sendMessage("§b✦ " + DANG_TIEN_HOA[skill][form] + " tiến hóa thành dạng " + form + "/3!");
+                p.getWorld().spawnParticle(Particle.SNOWFLAKE, p.getLocation().add(0, 1, 0), 100, 0.8, 1, 0.8, 0.06);
+                phatHieuUngTienHoa(p.getLocation().add(0, 1, 0), form);
+                p.playSound(p.getLocation(), Sound.BLOCK_AMETHYST_BLOCK_CHIME, 1f, 1.2f + form * 0.2f);
+            }
+        }
+
+        if (coBang(p)) unlocked |= 1;
+        for (int next = 1; next < TEN.length; next++) {
+            int requiredUses = MO_KHOA_SU_DUNG[next + 1];
+            if (totalUses < requiredUses || (unlocked & (1 << next)) != 0) continue;
+            unlocked |= 1 << next;
+            p.sendMessage("§b✦ Đã mở kỹ năng §f" + TEN[next] + "§b sau " + requiredUses + " lượt dùng!");
+            if (!giveSkillItem(p, next)) p.sendMessage("§eTúi đầy; dùng /menudongmau sau khi dọn chỗ để nhận kỹ năng.");
+        }
+        pdc.set(unlockedKey(BLOODLINE_ID), PersistentDataType.INTEGER, unlocked);
     }
 
     private boolean giveSkillItem(Player p, int skill) {
-        if (hasSkillItem(p, skill)) return true;
-        ItemStack item = skillItem(skill);
+        for (int slot = 0; slot < p.getInventory().getStorageContents().length; slot++) {
+            if (Objects.equals(getSkillItemIndex(p.getInventory().getItem(slot)), skill)) {
+                p.getInventory().setItem(slot, skillItem(skill, p));
+                return true;
+            }
+        }
+        ItemStack item = skillItem(skill, p);
         if (p.getInventory().getItem(skill) == null || p.getInventory().getItem(skill).getType().isAir()) {
             p.getInventory().setItem(skill, item);
             return true;
@@ -208,7 +414,7 @@ public class DongMau implements Listener, CommandExecutor {
     }
 
     private int restoreSkillItems(Player p) {
-        int unlocked = p.getPersistentDataContainer().getOrDefault(unlockedSkillsKey, PersistentDataType.INTEGER, 0);
+        int unlocked = unlockedSkillMask(p);
         int missing = 0;
         for (int skill = 0; skill < TEN.length; skill++) {
             if ((unlocked & (1 << skill)) != 0 && !giveSkillItem(p, skill)) missing++;
@@ -226,7 +432,10 @@ public class DongMau implements Listener, CommandExecutor {
         Integer skill = getSkillItemIndex(item);
         if (skill == null) return;
         e.setCancelled(true);
-        thiTrien(e.getPlayer(), skill);
+        Player p = e.getPlayer();
+        PlayerData d = plugin.getDataManager().get(p);
+        if (d != null) d.setExtraInt("dm_chon", skill);
+        thiTrien(p, skill);
     }
 
     @EventHandler(priority = EventPriority.LOWEST)
@@ -243,19 +452,35 @@ public class DongMau implements Listener, CommandExecutor {
             p.sendMessage("§cBạn chưa thức tỉnh huyết mạch Băng Giá.");
             return;
         }
-        if (!san(p, "c" + o, HOI[o])) return;
-        switch (o) {
-            case 0 -> bangTien(p);
-            case 1 -> { no(p, 5); for (LivingEntity t : quanh(p, 5)) danh(p, t, 5, 3, 3); }
-            case 2 -> {
-                giap.put(p.getUniqueId(), System.currentTimeMillis() + 8000);
-                hieuUng(p, "resistance", 1, 8);
-                hieuUng(p, "absorption", 1, 8);
-                no(p, 1);
-            }
-            case 3 -> { no(p, 8); for (LivingEntity t : quanh(p, 8)) danh(p, t, 10, 6, 3); }
+        if ((unlockedSkillMask(p) & (1 << o)) == 0) {
+            p.sendMessage("§cKỹ năng này chưa mở. Cần tổng cộng " + MO_KHOA_SU_DUNG[o + 1] + " lượt dùng kỹ năng.");
+            return;
         }
-        p.sendActionBar("§b" + TEN[o]);
+        if (!san(p, "c" + o, HOI[o])) return;
+        int form = dangTienHoa(thongThao(p, o));
+        switch (o) {
+            case 0 -> bangTien(p, form);
+            case 1 -> {
+                int radius = 5 + form;
+                no(p, radius, form);
+                for (LivingEntity t : quanh(p, radius)) danh(p, t, 5, 3, 3, form);
+            }
+            case 2 -> {
+                int seconds = 8 + form * 2;
+                giap.put(p.getUniqueId(), System.currentTimeMillis() + seconds * 1000L);
+                hieuUng(p, "resistance", 1 + form / 2, seconds);
+                hieuUng(p, "absorption", 1 + form, seconds);
+                no(p, 1 + form, form);
+            }
+            case 3 -> {
+                int radius = 8 + form;
+                no(p, radius, form);
+                for (LivingEntity t : quanh(p, radius)) danh(p, t, 10, 6, 3, form);
+            }
+        }
+        ghiNhanSuDung(p, o);
+        giveSkillItem(p, o);
+        p.sendActionBar("§b❄ " + DANG_TIEN_HOA[o][form]);
     }
 
     /** true nếu chiêu đã hồi xong, đồng thời bắt đầu tính hồi chiêu mới. */
@@ -270,7 +495,7 @@ public class DongMau implements Listener, CommandExecutor {
         return true;
     }
 
-    private void bangTien(Player p) {
+    private void bangTien(Player p, int form) {
         Location dau = p.getEyeLocation();
         var huong = dau.getDirection();
         p.getWorld().playSound(dau, Sound.BLOCK_GLASS_BREAK, 1f, 1.6f);
@@ -279,34 +504,54 @@ public class DongMau implements Listener, CommandExecutor {
             if (at.getBlock().getType().isSolid()) return;
             p.getWorld().spawnParticle(Particle.SNOWFLAKE, at, 2, 0.05, 0.05, 0.05, 0);
             for (Entity en : p.getWorld().getNearbyEntities(at, 0.6, 0.6, 0.6)) {
-                if (en != p && en instanceof LivingEntity t && hopLe(t)) { danh(p, t, 6, 1, 3); return; }
+                if (en != p && en instanceof LivingEntity t && hopLe(p, t)) {
+                    danh(p, t, 6, 1, 3, form);
+                    phatHieuUngTienHoa(t.getLocation().add(0, 1, 0), form);
+                    p.getWorld().playSound(t.getLocation(), Sound.BLOCK_GLASS_BREAK, 0.8f, 1.8f);
+                    return;
+                }
             }
         }
+        phatHieuUngTienHoa(dau.clone().add(huong.multiply(12)), form);
     }
 
-    private boolean hopLe(LivingEntity t) {
+    private void phatHieuUngTienHoa(Location at, int form) {
+        World world = at.getWorld();
+        if (world == null || form <= 0) return;
+        world.spawnParticle(Particle.END_ROD, at, 12 * form, 0.35 + form * 0.12, 0.45, 0.35 + form * 0.12, 0.01);
+        if (form >= 2) world.spawnParticle(Particle.GLOW, at, 18, 0.6, 0.7, 0.6, 0.02);
+        if (form >= 3) world.spawnParticle(Particle.SOUL_FIRE_FLAME, at, 24, 0.8, 0.8, 0.8, 0.015);
+    }
+
+    private boolean hopLe(Player p, LivingEntity t) {
+        if (t instanceof Player target && (!p.getWorld().getPVP()
+                || target.getGameMode() == GameMode.CREATIVE || target.getGameMode() == GameMode.SPECTATOR)) return false;
         return !(t instanceof ArmorStand) && !t.hasMetadata("NPC") && !t.isInvulnerable() && !t.isDead();
     }
 
     private List<LivingEntity> quanh(Player p, double r) {
         List<LivingEntity> ds = new ArrayList<>();
         for (Entity en : p.getNearbyEntities(r, r, r))
-            if (en instanceof LivingEntity t && hopLe(t) && !(t instanceof Tameable pet && p.equals(pet.getOwner()))) ds.add(t);
+            if (en instanceof LivingEntity t && hopLe(p, t) && !(t instanceof Tameable pet && p.equals(pet.getOwner()))) ds.add(t);
         return ds;
     }
 
     /** Chỉ làm chậm khi sát thương không bị plugin bảo vệ vùng/PvP huỷ. */
-    private void danh(Player p, LivingEntity t, double satThuong, int capCham, int giay) {
+    private void danh(Player p, LivingEntity t, double satThuong, int capCham, int giay, int form) {
         dangDanh = true;
         trung = false;
-        try { t.damage(satThuong, p); } finally { dangDanh = false; }
+        try { t.damage(satThuong * (1 + form * 0.15), p); } finally { dangDanh = false; }
         if (!trung) return;
-        hieuUng(t, "slowness", capCham, giay);
-        t.setFreezeTicks(Math.min(t.getMaxFreezeTicks(), giay * 20));
+        int seconds = giay + form;
+        hieuUng(t, "slowness", Math.min(6, capCham + form), seconds);
+        t.setFreezeTicks(Math.max(t.getFreezeTicks(), Math.min(t.getMaxFreezeTicks(), seconds * 20)));
+        t.getWorld().spawnParticle(Particle.SNOWFLAKE, t.getLocation().add(0, 1, 0), 35 + form * 20, 0.35, 0.55, 0.35, 0.03);
+        phatHieuUngTienHoa(t.getLocation().add(0, 1, 0), form);
     }
 
-    private void no(Player p, int r) {
+    private void no(Player p, int r, int form) {
         p.getWorld().spawnParticle(Particle.SNOWFLAKE, p.getLocation().add(0, 1, 0), 40 * r, r / 2.0, 0.6, r / 2.0, 0.02);
+        phatHieuUngTienHoa(p.getLocation().add(0, 1, 0), form);
         p.getWorld().playSound(p.getLocation(), Sound.BLOCK_GLASS_BREAK, 1f, 0.8f);
     }
 
@@ -320,11 +565,17 @@ public class DongMau implements Listener, CommandExecutor {
     @EventHandler(priority = EventPriority.MONITOR)
     public void onHit(EntityDamageByEntityEvent e) {
         if (dangDanh) { trung = !e.isCancelled(); return; }
-        if (e.isCancelled() || e.getCause() != EntityDamageEvent.DamageCause.ENTITY_ATTACK) return;
-        if (e.getDamager() instanceof Player p && e.getEntity() instanceof LivingEntity t
+        if (e.isCancelled()) return;
+        if (e.getCause() == EntityDamageEvent.DamageCause.ENTITY_ATTACK
+                && e.getDamager() instanceof Player p && e.getEntity() instanceof LivingEntity t
                 && coBang(p) && Math.random() < 0.25) hieuUng(t, "slowness", 1, 2);
-        if (e.getEntity() instanceof Player p && e.getDamager() instanceof LivingEntity kich
-                && giap.getOrDefault(p.getUniqueId(), 0L) > System.currentTimeMillis()) hieuUng(kich, "slowness", 2, 2);
+        if (e.getEntity() instanceof Player p && giap.getOrDefault(p.getUniqueId(), 0L) > System.currentTimeMillis()) {
+            LivingEntity attacker = e.getDamager() instanceof Projectile projectile
+                    && projectile.getShooter() instanceof LivingEntity shooter
+                    ? shooter
+                    : e.getDamager() instanceof LivingEntity living ? living : null;
+            if (attacker != null && attacker != p) hieuUng(attacker, "slowness", 2, 2);
+        }
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
@@ -340,7 +591,13 @@ public class DongMau implements Listener, CommandExecutor {
         if (max != null && con > 0 && con < max.getValue() * 0.3 && san(p, "tam", 60)) {
             hieuUng(p, "regeneration", 1, 5);
             hieuUng(p, "resistance", 1, 5);
-            p.sendActionBar("§bBăng Tâm hộ thể!");
+            hieuUng(p, "absorption", 1, 8);
+            for (LivingEntity nearby : quanh(p, 5)) {
+                hieuUng(nearby, "slowness", 3, 4);
+                nearby.setFreezeTicks(Math.max(nearby.getFreezeTicks(), Math.min(nearby.getMaxFreezeTicks(), 80)));
+            }
+            p.getWorld().spawnParticle(Particle.SNOWFLAKE, p.getLocation().add(0, 1, 0), 120, 1.2, 1, 1.2, 0.04);
+            p.sendActionBar("§b❄ Băng Tâm hộ thể!");
         }
     }
 

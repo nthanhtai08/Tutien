@@ -9,12 +9,12 @@ depend: []
 softdepend: [floodgate, Geyser-Spigot, LuckPerms, Vault, WorldEdit, WorldGuard, GriefPrevention, PlaceholderAPI, BetterHud, MythicMobs, AuraSkills, SimplePets, ItemsAdder, Citizens]
 
 commands:
-  thuctinhdongmau:
-    description: "Thức tỉnh dòng máu"
-  menudongmau:
-    description: "Xem 8 kỹ năng dòng máu"
   testdongmau:
     description: "Admin: lên cấp tối đa để thử"
+  dongmauadmin:
+    description: "Admin: tối đa hóa dòng máu và thông thạo kỹ năng"
+    usage: "/dongmauadmin max <người chơi>"
+    permission: tutien.admin
   thuctinhdongmau:
     description: Thức tỉnh huyết mạch
   menudongmau:

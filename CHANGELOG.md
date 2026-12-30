@@ -1,4 +1,15 @@
-# Bản chỉnh sửa (không phải bản gốc của tác giả)
+# TuTienPlugin — Changelog
+> Bản chỉnh sửa (không phải bản gốc của tác giả).
+
+## Ghi chú cho bản phát hành kế tiếp
+<!-- release-notes:start -->
+- Thêm BossBar tiến trình tu vi theo lượng Linh Khí, hiển thị dòng máu và màu tương ứng.
+- Hoàn thiện kỹ năng chủ động Băng Giá: mô tả khớp hiệu ứng, làm chậm/đóng băng mục tiêu và thêm hạt khi thi triển.
+- Mở kỹ năng 2/3/4 sau tổng cộng 50/100/150 lượt dùng; mỗi kỹ năng có thông thạo riêng và tiến hóa ở 100/200/300 lượt.
+- Thêm ba dạng tiến hóa cho từng kỹ năng, tăng sức mạnh/hiệu ứng theo dạng và lưu tiến trình riêng theo dòng máu để hỗ trợ mở rộng.
+- Đồng bộ trạng thái thức tỉnh và hiệu ứng; thêm lệnh admin `/dongmauadmin max <người chơi đang online>`.
+- Release dùng ghi chú trong `CHANGELOG.md`, kèm commit mới; webhook Discord có separator và accent color.
+<!-- release-notes:end -->
 
 ## TuTienPlugin v7.16.7 — 2026-12-30
 - Hỗ trợ thao tác chạm trên kỹ năng chủ động Dòng Máu Băng Giá; chọn trong `/menudongmau` để nhận vật phẩm custom trên hotbar.
