@@ -68,7 +68,7 @@ import com.tutien.data.DaoPath;
 import com.tutien.phabao.PhaBaoType;
 import com.tutien.gui.HubItemFactory;
 import com.tutien.gui.SkillSettingsGUI;
-import com.tutien.hooks.MythicLibHook;
+import com.tutien.item.ItemStatManager;
 import com.tutien.hooks.MythicMobsHook;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -138,7 +138,7 @@ public class TuTienPlugin extends JavaPlugin {
     private com.tutien.tiengioi.TienGioi tienGioi;
 
     // ── External Plugin Hooks (optional, null nếu plugin không cài) ──
-    private MythicLibHook  mythicLibHook;
+    private ItemStatManager itemStatManager;
     private com.tutien.hooks.LuckPermsHook luckPermsHook;
     private MythicMobsHook mythicMobsHook;
     private com.tutien.worldboss.WorldBossManager worldBossManager;
@@ -230,7 +230,15 @@ public class TuTienPlugin extends JavaPlugin {
         seasonManager       = new com.tutien.season.SeasonManager(this);
 
         // ── Init optional hooks AFTER core systems ──
-        mythicLibHook = new MythicLibHook(this);
+        if (getConfig().getBoolean("auraskills.enabled", true)
+                && getServer().getPluginManager().isPluginEnabled("AuraSkills")) {
+            new com.tutien.hooks.AuraSkillsHook(this);
+            getLogger().info("[Hook] AuraSkills đã kết nối.");
+        }
+        itemStatManager = new ItemStatManager(this);
+        getServer().getPluginManager().registerEvents(itemStatManager, this);
+        getCommand("ttitem").setExecutor(itemStatManager);
+        getCommand("ttitem").setTabCompleter(itemStatManager);
 
         // LuckPerms is an optional integration. Do not load its API-facing hook
         // unless the LuckPerms plugin is present; the API is provided by LuckPerms
@@ -628,7 +636,6 @@ public class TuTienPlugin extends JavaPlugin {
         if (tongMonAllianceManager != null) tongMonAllianceManager.save();
         if (tongMonLandManager != null) tongMonLandManager.save();
         if (banBoardManager != null) banBoardManager.stop();
-        if (mythicLibHook != null) mythicLibHook.shutdown();
         if (zoneManager != null) zoneManager.saveZones();
         if (swordFlightManager != null) swordFlightManager.cleanup();
         if (petSummon != null) petSummon.cleanup();
@@ -724,14 +731,13 @@ public class TuTienPlugin extends JavaPlugin {
     public com.tutien.dongphu.DongPhuManager getDongPhuManager() { return dongPhuManager; }
 
     // ── Hook getters (null-safe: trả null nếu plugin không được cài) ──
-    public MythicLibHook  getMythicLibHook()  { return mythicLibHook; }
+    public ItemStatManager getItemStatManager() { return itemStatManager; }
     public com.tutien.hooks.LuckPermsHook getLuckPermsHook() { return luckPermsHook; }
     public MythicMobsHook getMythicMobsHook() { return mythicMobsHook; }
     public com.tutien.worldboss.WorldBossManager getWorldBossManager() { return worldBossManager; }
     public com.tutien.season.SeasonManager       getSeasonManager()    { return seasonManager; }
     public com.tutien.banboard.BanBoardManager getBanBoardManager() { return banBoardManager; }
     public com.tutien.hooks.ItemsAdderEffectHook getItemsAdderEffectHook() { return itemsAdderEffectHook; }
-    public boolean hasMythicLib()  { return mythicLibHook  != null && mythicLibHook.isAvailable(); }
     public boolean hasMythicMobs() { return mythicMobsHook != null && mythicMobsHook.isAvailable(); }
 
     // ── New v4 system getters ──

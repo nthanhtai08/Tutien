@@ -2,13 +2,16 @@ name: TuTienPlugin
 version: '${project.version}'
 main: com.tutien.TuTienPlugin
 api-version: '1.21'
-description: "Tu Tien Plugin v7 - He thong tu luyen day du + MythicLib/MythicMobs Hook"
+description: "Tu Tien Plugin v7 - He thong tu luyen day du + MythicMobs Hook"
 author: "Hanita - Phạm Ngọc Tài Anh"
 authors: ["Hanita - Phạm Ngọc Tài Anh"]
 depend: []
-softdepend: [LuckPerms, Vault, WorldEdit, WorldGuard, GriefPrevention, PlaceholderAPI, BetterHud, MythicLib, MythicMobs, SimplePets, ItemsAdder, Citizens]
+softdepend: [LuckPerms, Vault, WorldEdit, WorldGuard, GriefPrevention, PlaceholderAPI, BetterHud, MythicMobs, AuraSkills, SimplePets, ItemsAdder, Citizens]
 
 commands:
+  ttitem:
+    description: "Gắn chỉ số Tu Tiên lên vật phẩm"
+    permission: tutien.item.admin
   # ======= LỆNH CHÍNH =======
   tutien:
     description: "Lệnh chính Tu Tiên (chọn môn phái, đạo, thông tin, bảng xếp hạng...)"
@@ -275,6 +278,8 @@ commands:
     aliases: [tg]
 
 permissions:
+  tutien.item.admin:
+    default: op
   tutien.admin:
     description: "Quyền Quản Trị Viên cao nhất của TuTienPlugin"
     default: op

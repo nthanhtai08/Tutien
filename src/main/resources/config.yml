@@ -21,11 +21,7 @@ messages:
 # 2. TU LUYỆN & THIÊN KIẾP (Cultivation & Breakthrough)
 # ------------------------------------------------------------------------------
 cultivation:
-<<<<<<< HEAD
-  # Hệ số giảm tốc tu luyện toàn cục (0.40 = chậm hơn 60%, dựa vào Tư Chất & Linh Căn để tăng tốc)
-=======
   # Hệ số giảm tốc tu luyện toàn cục (0.02 = 2% tốc độ gốc, dựa vào Tư Chất & Linh Căn để tăng tốc)
->>>>>>> a876f42 (sex)
   global-lk-rate-multiplier: 0.02
   linh-khi-per-mob: 35
   linh-khi-per-player-kill: 250
@@ -1518,15 +1514,6 @@ mythicmobs:
   boss-level-bonus: 0
   vanilla-fallback: true
 
-mythiclib:
-  enabled: true
-  sync-interval-seconds: 30
-  stat-weights:
-    linh-khi-regen: 1.0
-    phap-cong: 1.0
-    phap-phong: 1.0
-    boss-dmg-reduce: 1.0
-    crit-lk-mult: 1.0
 
 zones:
   default-radius: 20
@@ -2149,7 +2136,6 @@ debug:
 performance:
   lk-regen-interval-ticks: 20
   nametag-update-ticks: 100
-  mythiclib-sync-ticks: 600
 
 language:
   locale: vi
@@ -2187,3 +2173,11 @@ breakthrough-npc:
 cultivation-world:
   enabled: true
   name: tutien_gioi
+
+# Chỉ số AuraSkills cộng thêm cho mỗi lần đột phá
+auraskills:
+  enabled: true
+  per-breakthrough:
+    strength: 0.5
+    toughness: 0.5
+    wisdom: 0.5

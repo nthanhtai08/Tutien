@@ -44,7 +44,7 @@ import java.util.logging.Level;
  *    MythicMobs skill tương ứng (vd: Long Tộc kích hoạt dragon_aura).
  *
  * 4. SKILL DAMAGE SCALING: Khi TuTiên skill gây damage, nhân thêm
- *    PHAP_CONG stat từ MythicLib (nếu có).
+ *    PHAP_CONG stat (nếu có).
  *
  * ─────────────────────────────────────────────────────────
  * TẤT CẢ dùng REFLECTION — không crash nếu MythicMobs không cài.

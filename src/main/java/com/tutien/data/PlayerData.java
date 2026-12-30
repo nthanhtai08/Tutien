@@ -126,6 +126,11 @@ public class PlayerData {
         com.tutien.season.SeasonManager sm = season();
         if (sm != null) m *= sm.getClassCultivationMultiplier(classType);
         m *= (1.0 + getExtraDouble("tg_lk", 0));
+        TuTienPlugin tt = TuTienPlugin.getInstance();
+        if (tt != null && tt.getItemStatManager() != null) {
+            org.bukkit.entity.Player p = org.bukkit.Bukkit.getPlayer(uuid);
+            if (p != null) m *= 1.0 + tt.getItemStatManager().total(p, "tuluyen") / 100.0;
+        }
         return Math.max(0.001, m);
     }
 
@@ -238,8 +243,17 @@ public class PlayerData {
         return m;
     }
 
+    /** So lan dot pha da co, tinh tu canh gioi va ky hien tai. */
+    public int getBreakthroughCount() {
+        int count = rank - 1;
+        for (CultivationStage s : CultivationStage.values()) {
+            if (s.ordinal() < stage.ordinal()) count += s.getMaxRank();
+        }
+        return Math.max(0, count);
+    }
+
     public double calculateMaxHealth() {
-        double hp = 20.0 * stage.getHealthMultiplier(rank) * (1.0 + getExtraDouble("tg_hp", 0));
+        double hp = 20.0 * (1.0 + getExtraDouble("tg_hp", 0));
         if (classType == ClassType.THE_TU && isModuleEnabled("the_chat")) hp *= 10.0;
         if (hasPassive("HP")) hp *= (1.0 + passiveOrdinalBonus());
         TuTienPlugin plugin = TuTienPlugin.getInstance();
@@ -248,6 +262,12 @@ public class PlayerData {
             if (online != null) {
                 hp *= plugin.getPhaBaoManager().getPassiveHpMult(online);
             }
+        }
+        // Moi lan dot pha thanh cong = +1 tim (2 mau), cong sau cac he so nhan
+        hp += 2.0 * getBreakthroughCount();
+        if (plugin != null && plugin.getItemStatManager() != null) {
+            org.bukkit.entity.Player p = org.bukkit.Bukkit.getPlayer(uuid);
+            if (p != null) hp += 2.0 * plugin.getItemStatManager().total(p, "mau");
         }
         return Math.min(hp, 2048);
     }

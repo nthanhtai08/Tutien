@@ -512,6 +512,11 @@ public class BreakthroughManager implements Listener {
         }
         data.setLinhKhi(0);
         plugin.getCombatListener().updatePlayerStats(player, data);
+        // That bai: mat nua thanh tim
+        if (player.isOnline() && !player.isDead()) {
+            var hpAttr = player.getAttribute(com.tutien.compat.Compat.MAX_HEALTH);
+            if (hpAttr != null) player.setHealth(hpAttr.getValue() / 2.0);
+        }
         plugin.getEffectEngine().breakthroughFail(player);
         plugin.getNametagManager().updateNametag(player, data);
         String newLevel = data.getStage().getFullDisplay(data.getRank());
