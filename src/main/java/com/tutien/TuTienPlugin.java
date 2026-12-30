@@ -279,8 +279,6 @@ public class TuTienPlugin extends JavaPlugin {
         com.tutien.vatpham.VatPhamManager vatPham = new com.tutien.vatpham.VatPhamManager(this, thanhThao);
         getServer().getPluginManager().registerEvents(vatPham, this);
         choDen.setVatPham(vatPham);
-<<<<<<< Updated upstream
-=======
         dongMau = new com.tutien.dongmau.DongMauManager(this);
         getServer().getPluginManager().registerEvents(dongMau, this);
         for (String lenh : new String[]{"thuctinhdongmau", "menudongmau", "testdongmau"})
@@ -289,7 +287,6 @@ public class TuTienPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(dongMau, this);
         getCommand("thuctinhdongmau").setExecutor(dongMau);
         getCommand("menudongmau").setExecutor(dongMau);
->>>>>>> Stashed changes
         mythicMobsHook = new MythicMobsHook(this);
         itemsAdderEffectHook = new com.tutien.hooks.ItemsAdderEffectHook(this);
 
@@ -732,10 +729,6 @@ public class TuTienPlugin extends JavaPlugin {
     private com.tutien.linhqua.LinhQua linhQua;
     private com.tutien.hophap.HoPhap hoPhap;
     private com.tutien.an.SealManager sealManager;
-<<<<<<< Updated upstream
-
-=======
->>>>>>> Stashed changes
     public com.tutien.linhqua.LinhQua getLinhQua() { return linhQua; }
     public com.tutien.hophap.HoPhap getHoPhap() { return hoPhap; }
 

@@ -148,10 +148,6 @@ public class ChoDen implements Listener, CommandExecutor, TabCompleter {
         vatPham.setQuayLai(this::openMain);
     }
 
-<<<<<<< Updated upstream
-
-=======
->>>>>>> Stashed changes
     private boolean banned(Material m) {
         String n = m.name();
         return cfg.getStringList("cam-mua").contains(n)
@@ -235,10 +231,6 @@ public class ChoDen implements Listener, CommandExecutor, TabCompleter {
         int slot = e.getRawSlot();
         if (menu.category == null) {
             if (vatPham != null && (slot == 3 || slot == 5)) { vatPham.moNhom(p, slot == 3 ? "TUTIEN" : "CHETAO"); return; }
-<<<<<<< Updated upstream
-
-=======
->>>>>>> Stashed changes
             int index = slot - 10;
             if (index >= 0 && index < Category.values().length) open(p, Category.values()[index], 0);
             else if (slot == 22) { sell(p, 36, null, Integer.MAX_VALUE); openMain(p); }
