@@ -313,7 +313,7 @@ public class PhaBaoManager {
         double affinity = 1.0;
         if (enforceStage && data.getStage().ordinal() < tier.getMinStageOrdinal()) {
             affinity = 0.45;
-            player.sendMessage(plugin.prefix() + "§e⚠ Tu vi (" + data.getStage().getDisplayName()
+            player.sendMessage(plugin.prefix() + "§e⚠ Tu vi (" + data.getRealmName()
                     + ") chưa đạt " + tier.getMinStage().getDisplayName()
                     + " — [" + tier.getDisplayName() + "] chỉ phát huy §c45% §euy lực!");
         }

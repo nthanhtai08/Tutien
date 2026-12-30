@@ -47,6 +47,10 @@ cultivation:
     #              Khi hoàn tất 5 mục tiêu, hệ thống tự động mở khóa Thiên Kiếp (/dotpha) mà không cần lệnh bài.
     #   TOKEN    : Cơ chế cũ, người chơi phải nộp vật phẩm "Đột Phá Lệnh" (dành cho server dùng plugin quest ngoài).
     quest-mode: BUILT_IN
+    loi-kiep:
+      so-dao: 3
+      ty-le-thanh-cong: 0.20
+      tut-ky: false   # true = thất bại còn bị tụt 1 kỳ
 
     base-success-rate: 0.88
     fail-rank-loss: 1
@@ -113,9 +117,9 @@ world-boss:
   fixed-times: ["12:00", "20:00"]   # Chi dung khi spawn-mode: fixed-times
 
   world: "world"
-  x: 0.5
+  x: 1000.5      # cách xa điểm hồi sinh để người mới không bị boss chém
   y: 100
-  z: 0.5
+  z: 1000.5
   # Tu dong do xuong tim mat dat trong gan toa do tren, tranh spawn ket
   # trong khoi/lo lung giua khong khi.
   find-safe-ground: true
@@ -2181,3 +2185,21 @@ auraskills:
     strength: 0.5
     toughness: 0.5
     wisdom: 0.5
+
+ho-phap:
+  gia: 50000000
+  do-sat-thuong: 0.15
+  tang-tu-luyen: 0.5   # +50% tốc độ tu luyện
+  so-phut: 10
+
+# Hệ Thành Thạo (Phàm Nhân -> nhập đạo)
+thanh-thao:
+  exp-moi-cap: 100
+  cap-toi-da: 100
+  diem-pham-nhan-dot-pha: 100   # cấp nghề cần để thoát Phàm Nhân (test nhanh: để 2)
+  cong-moi-cap: 0.01            # +1% sát thương mỗi cấp
+  mau-moi-cap-min: 1            # % máu tối đa mỗi cấp
+  mau-moi-cap-max: 3
+  ti-le-do-hiem: 0.01
+  may-man-moi-cap: 0.10         # +10% tỉ lệ gốc mỗi cấp
+  reset-du-lieu-cu: true        # người chơi cũ về Phàm Nhân (có backup)

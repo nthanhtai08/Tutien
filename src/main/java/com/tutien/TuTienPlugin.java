@@ -256,6 +256,26 @@ public class TuTienPlugin extends JavaPlugin {
             getLogger().info("[Hook] LuckPerms không tìm thấy — bỏ qua đồng bộ group/prefix/permission.");
         }
 
+        com.tutien.thanhthao.ThanhThaoManager thanhThao = new com.tutien.thanhthao.ThanhThaoManager(this);
+        getServer().getPluginManager().registerEvents(thanhThao, this);
+        getCommand("thanhthao").setExecutor(thanhThao);
+        getCommand("thanhthao").setTabCompleter(thanhThao);
+        sealManager = new com.tutien.an.SealManager(this);
+        com.tutien.an.SealListener sealListener = new com.tutien.an.SealListener(sealManager);
+        getServer().getPluginManager().registerEvents(sealListener, this);
+        getCommand("an").setExecutor(sealListener);
+        getCommand("an").setTabCompleter(sealListener);
+        linhQua = new com.tutien.linhqua.LinhQua(this);
+        getServer().getPluginManager().registerEvents(linhQua, this);
+        hoPhap = new com.tutien.hophap.HoPhap(this);
+        getServer().getPluginManager().registerEvents(hoPhap, this);
+        getCommand("hophap").setExecutor(hoPhap);
+        getCommand("hophap").setTabCompleter(hoPhap);
+        installMythicFiles();
+        com.tutien.economy.ChoDen choDen = new com.tutien.economy.ChoDen(this);
+        getServer().getPluginManager().registerEvents(choDen, this);
+        getCommand("choden").setExecutor(choDen);
+        getCommand("choden").setTabCompleter(choDen);
         mythicMobsHook = new MythicMobsHook(this);
         itemsAdderEffectHook = new com.tutien.hooks.ItemsAdderEffectHook(this);
 
@@ -270,6 +290,7 @@ public class TuTienPlugin extends JavaPlugin {
         // ── PlaceholderAPI hook ──
         if (getServer().getPluginManager().getPlugin("PlaceholderAPI") != null) {
             new com.tutien.hooks.TuTienPlaceholderExpansion(this).register();
+            com.tutien.an.SealPlaceholders.register(this, sealManager);
             getLogger().info("[Hook] ✅ PlaceholderAPI — 30 placeholder đã đăng ký.");
         } else {
             getLogger().info("[Hook] PlaceholderAPI không tìm thấy — bỏ qua.");
@@ -628,6 +649,7 @@ public class TuTienPlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (sealManager != null) sealManager.shutdown(); // trước dataManager.saveAll()
         if (tienGioi != null) tienGioi.shutdown(); // trước dataManager.saveAll()
         if (bachNgheManager != null) bachNgheManager.save();
         if (coDuyenManager != null) coDuyenManager.save();
@@ -662,6 +684,29 @@ public class TuTienPlugin extends JavaPlugin {
     public void debug(String message) {
         if (debugEnabled) getLogger().info("[DEBUG] " + message);
     }
+    /** Chép file mob/skill đi kèm sang MythicMobs nếu chưa có, không ghi đè. */
+    private void installMythicFiles() {
+        if (!getServer().getPluginManager().isPluginEnabled("MythicMobs")) return;
+        java.io.File root = new java.io.File(getDataFolder().getParentFile(), "MythicMobs");
+        boolean copied = false;
+        for (String path : new String[]{"Skills/TT_Skills.yml", "Mobs/TT_Bosses.yml",
+                "Mobs/TT_Pets.yml", "Mobs/TT_BossToiThuong.yml"}) {
+            java.io.File target = new java.io.File(root, path);
+            if (target.exists()) continue;
+            try (java.io.InputStream in = getResource("mythicmobs/" + path)) {
+                if (in == null) continue;
+                java.nio.file.Files.createDirectories(target.getParentFile().toPath());
+                java.nio.file.Files.copy(in, target.toPath());
+                getLogger().info("Đã tạo plugins/MythicMobs/" + path);
+                copied = true;
+            } catch (java.io.IOException ex) {
+                getLogger().warning("Không tạo được " + path + ": " + ex.getMessage());
+            }
+        }
+        if (copied) getServer().getScheduler().runTask(this,
+                () -> getServer().dispatchCommand(getServer().getConsoleSender(), "mm reload"));
+    }
+
     private void ensureConfigResource(String name) {
         java.io.File target = new java.io.File(getDataFolder(), name);
         if (!target.exists() && getResource(name) != null) {
@@ -669,6 +714,12 @@ public class TuTienPlugin extends JavaPlugin {
             catch (IllegalArgumentException ex) { getLogger().warning("Không thể tạo cấu hình " + name + ": " + ex.getMessage()); }
         }
     }
+
+    private com.tutien.linhqua.LinhQua linhQua;
+    private com.tutien.hophap.HoPhap hoPhap;
+    private com.tutien.an.SealManager sealManager;
+    public com.tutien.linhqua.LinhQua getLinhQua() { return linhQua; }
+    public com.tutien.hophap.HoPhap getHoPhap() { return hoPhap; }
 
     public static TuTienPlugin getInstance()             { return instance; }
     public PlayerDataManager    getDataManager()         { return dataManager; }

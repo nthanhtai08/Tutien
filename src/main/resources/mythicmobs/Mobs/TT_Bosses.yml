@@ -6,7 +6,7 @@
 
 TT_KiepNan_WitherSkeleton:
   Type: WITHER_SKELETON
-  Display: '&c&lKIẾP NẠN VỆ BINH [&f{level}&c]'
+  Display: '&c&lKIẾP NẠN VỆ BINH [&f<caster.level>&c]'
   Health: 500
   Damage: 12
   Armor: 5
@@ -34,7 +34,7 @@ TT_KiepNan_WitherSkeleton:
 
 TT_KiepNan_Wither:
   Type: WITHER
-  Display: '&4&lTHIÊN KIẾP CHI LINH [&e{level}&4]'
+  Display: '&4&lTHIÊN KIẾP CHI LINH [&e<caster.level>&4]'
   Health: 900
   Damage: 20
   Options:
@@ -54,7 +54,7 @@ TT_KiepNan_Wither:
 
 TT_VeThan_Warden:
   Type: WARDEN
-  Display: '&4&lVỆ THẦN [&e{level}&4]'
+  Display: '&4&lVỆ THẦN [&e<caster.level>&4]'
   Health: 1500
   Damage: 30
   Armor: 8
@@ -80,7 +80,7 @@ TT_VeThan_Warden:
 
 TT_SongVeThan:
   Type: WARDEN
-  Display: '&4&lSONG VỆ THẦN [&e{level}&4]'
+  Display: '&4&lSONG VỆ THẦN [&e<caster.level>&4]'
   Health: 2000
   Damage: 35
   Armor: 10
@@ -102,7 +102,7 @@ TT_SongVeThan:
 
 TT_UltraVeThan:
   Type: WARDEN
-  Display: '&4&lKIẾP VỆ THẦN [&e{level}&4]'
+  Display: '&4&lKIẾP VỆ THẦN [&e<caster.level>&4]'
   Health: 4000
   Damage: 45
   Armor: 15
@@ -148,7 +148,7 @@ TT_TuyetDinh_Boss:
 
 TT_Omega_DualBoss:
   Type: WARDEN
-  Display: '&5&lOMEGA VỆ THẦN [&e{level}&5]'
+  Display: '&5&lOMEGA VỆ THẦN [&e<caster.level>&5]'
   Health: 22000
   Damage: 75
   Armor: 22
@@ -169,7 +169,7 @@ TT_Omega_DualBoss:
 
 TT_Omega_Boss:
   Type: WARDEN
-  Display: '&5&lOMEGA THẦN [&e{level}&5]'
+  Display: '&5&lOMEGA THẦN [&e<caster.level>&5]'
   Health: 30000
   Damage: 90
   Armor: 25
@@ -190,7 +190,7 @@ TT_Omega_Boss:
 
 TT_SongOmega:
   Type: WARDEN
-  Display: '&5&lSONG OMEGA [&e{level}&5]'
+  Display: '&5&lSONG OMEGA [&e<caster.level>&5]'
   Health: 45000
   Damage: 110
   Armor: 27
@@ -211,7 +211,7 @@ TT_SongOmega:
 
 TT_TamOmega:
   Type: WARDEN
-  Display: '&5&lTAM OMEGA [&e{level}&5]'
+  Display: '&5&lTAM OMEGA [&e<caster.level>&5]'
   Health: 65000
   Damage: 135
   Armor: 28

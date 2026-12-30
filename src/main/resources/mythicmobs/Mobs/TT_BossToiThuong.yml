@@ -19,7 +19,7 @@
 
 TT_BossToiThuong:
   Type: WARDEN
-  Display: '&4&l☠ BOSS TỐI THƯỢNG ☠ &c[&f{level}&c]'
+  Display: '&4&l☠ BOSS TỐI THƯỢNG ☠ &c[&f<caster.level>&c]'
   Health: 300000
   Damage: 220
   Armor: 40

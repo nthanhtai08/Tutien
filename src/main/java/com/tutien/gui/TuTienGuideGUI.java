@@ -821,7 +821,7 @@ public final class TuTienGuideGUI implements Listener {
         List<String> lore = new ArrayList<>();
         lore.add("§8─────────────────────────");
         if (data != null && data.hasClass()) {
-            lore.add("§7Cảnh Giới: " + data.getStage().getFullDisplay(data.getRank()));
+            lore.add("§7Cảnh Giới: " + data.getRealmDisplay());
             lore.add("§7Môn Phái: " + data.getClassType().getColor() + data.getClassType().getDisplayName());
             lore.add("§7Đạo Hướng: " + (data.hasDaoPath() ? data.getDaoPath().getDisplayName() : "§8Chưa chọn"));
             lore.add("§7Chủng Tộc: " + (data.hasToc() ? data.getToc().getColoredName() : "§8Chưa mở"));

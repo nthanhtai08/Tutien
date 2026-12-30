@@ -1,0 +1,12 @@
+# 10 tầng Ấn, ánh xạ sang cảnh giới TuTien. Stage không liệt kê (Chân Tiên trở lên) = tầng cuối.
+tiers:
+  - {name: "Phàm Nhân", max-level: 0, color: "888888", sigil: GUNPOWDER, stages: []}
+  - {name: "Luyện Khí", max-level: 20, color: "FFFFFF", sigil: SUGAR, stages: [LUYEN_KHI]}
+  - {name: "Trúc Cơ", max-level: 30, color: "55FF55", sigil: SLIME_BALL, stages: [TRUC_CO]}
+  - {name: "Kim Đan", max-level: 40, color: "FFFF55", sigil: GLOWSTONE_DUST, stages: [KET_DAN]}
+  - {name: "Nguyên Anh", max-level: 50, color: "55FFFF", sigil: PRISMARINE_CRYSTALS, stages: [NGUYEN_ANH]}
+  - {name: "Hóa Thần", max-level: 60, color: "FF55FF", sigil: ENDER_PEARL, stages: [HOA_THAN]}
+  - {name: "Hợp Thể", max-level: 70, color: "FF5555", sigil: BLAZE_POWDER, stages: [DE_TU, DE_HAU]}
+  - {name: "Đại Thừa", max-level: 80, color: "AA0000", sigil: MAGMA_CREAM, stages: [DE_VUONG, DE_TON, DE_CHU]}
+  - {name: "Độ Kiếp", max-level: 90, color: "AA00AA", sigil: ENDER_EYE, stages: [BAN_THANH, CHUAN_THANH, DAI_THANH, THANH_TON, THANH_DE]}
+  - {name: "Chân Tiên", max-level: 100, color: "FFAA00", sigil: NETHER_STAR, stages: []}

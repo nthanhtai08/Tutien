@@ -6,9 +6,23 @@ description: "Tu Tien Plugin v7 - He thong tu luyen day du + MythicMobs Hook"
 author: "Hanita - Phạm Ngọc Tài Anh"
 authors: ["Hanita - Phạm Ngọc Tài Anh"]
 depend: []
-softdepend: [LuckPerms, Vault, WorldEdit, WorldGuard, GriefPrevention, PlaceholderAPI, BetterHud, MythicMobs, AuraSkills, SimplePets, ItemsAdder, Citizens]
+softdepend: [floodgate, Geyser-Spigot, LuckPerms, Vault, WorldEdit, WorldGuard, GriefPrevention, PlaceholderAPI, BetterHud, MythicMobs, AuraSkills, SimplePets, ItemsAdder, Citizens]
 
 commands:
+  an:
+    description: "Hệ thống Ấn"
+    aliases: [seal, andao]
+    usage: "/an [bat|tat|menu|item|dotpha|linhngo|mode]"
+  thanhthao:
+    description: "Xem điểm thành thạo nghề"
+    aliases: [tt_nghe, nghe]
+    usage: "/thanhthao [set <nghề> <cấp> [người chơi]]"
+  hophap:
+    description: "Mời Hộ Pháp độ kiếp"
+    usage: "/hophap [tên|dongy|tuchoi|npc]"
+  choden:
+    description: "Chợ đen mua bán bằng Vault"
+    usage: "/choden [mua|ban|npc]"
   ttitem:
     description: "Gắn chỉ số Tu Tiên lên vật phẩm"
     permission: tutien.item.admin
@@ -278,6 +292,12 @@ commands:
     aliases: [tg]
 
 permissions:
+  tutien.hophap.admin:
+    default: op
+  tutien.fly:
+    default: op
+  tutien.choden.admin:
+    default: op
   tutien.item.admin:
     default: op
   tutien.admin:

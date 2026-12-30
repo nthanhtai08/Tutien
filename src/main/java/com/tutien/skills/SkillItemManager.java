@@ -158,7 +158,7 @@ public class SkillItemManager implements Listener {
         if (!player.isSneaking()) return;
 
         // Chống đệ quy vô hạn: Bỏ qua nếu sát thương xuất phát từ skill hoặc player đang cast skill
-        if (SkillManager.isSkillDamage() || activeCastingPlayers.contains(player.getUniqueId())) return;
+        if (com.tutien.an.SealManager.isDealing() || SkillManager.isSkillDamage() || activeCastingPlayers.contains(player.getUniqueId())) return;
 
         ItemStack item = player.getInventory().getItemInMainHand();
         if (!isMergedWeapon(item)) return;

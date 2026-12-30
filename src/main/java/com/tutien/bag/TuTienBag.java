@@ -129,7 +129,7 @@ public class TuTienBag implements Listener {
         m.setDisplayName(plugin.msg("auto_1dc964bddd"));
         List<String> lore = new ArrayList<>();
         lore.add("§7Cảnh Giới: " + (data.hasClass()
-            ? data.getStage().getFullDisplay(data.getRank()) : "§8Chưa chọn class"));
+            ? data.getRealmDisplay() : "§8Chưa chọn class"));
         lore.add("§7Class:    " + (data.hasClass()
             ? data.getClassType().getColor() + data.getClassType().getDisplayName() : "§8/tutien chon"));
         lore.add("§7Đạo:      " + (data.hasDaoPath()

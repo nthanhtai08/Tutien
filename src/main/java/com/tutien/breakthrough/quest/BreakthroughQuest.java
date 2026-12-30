@@ -35,7 +35,7 @@ public class BreakthroughQuest {
         this.danName = danName != null ? danName : "Linh Đan Đột Phá";
         this.meditateMinutes = Math.max(0, meditateMinutes);
         this.meditateDesc = meditateDesc != null ? meditateDesc : "Gõ /thiendinh ngồi yên tĩnh tọa nạp khí";
-        this.bossKills = Math.max(0, bossKills);
+        this.bossKills = 0; // Đã bỏ yêu cầu đánh boss hộ pháp, chỉ còn Lôi Kiếp
         this.bossDesc = bossDesc != null ? bossDesc : "Boss Thế Giới hoặc Wither";
         this.danHoMenh = danHoMenh != null ? danHoMenh : "Hộ Mệnh Đan";
         this.danDesc = danDesc != null ? danDesc : "Chuẩn bị độ kiếp phá cảnh";

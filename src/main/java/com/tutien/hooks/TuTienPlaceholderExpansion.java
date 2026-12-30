@@ -55,12 +55,12 @@ public class TuTienPlaceholderExpansion extends PlaceholderExpansion {
         return switch (params.toLowerCase()) {
 
             // ── CẢNH GIỚI ──────────────────────────────────────────────
-            case "stage"        -> d.getStage().getColor() + d.getStage().getDisplayName();
-            case "stage_plain"  -> d.getStage().getDisplayName();
+            case "stage"        -> d.getStage().getColor() + d.getRealmName();
+            case "stage_plain"  -> d.getRealmName();
             case "rank"         -> String.valueOf(d.getRank());
             case "rank_name"    -> rankName(d.getRank());
-            case "full"         -> d.getStage().getDisplayName() + " Tầng " + d.getRank();
-            case "full_color"   -> d.getStage().getFullDisplay(d.getRank());
+            case "full"         -> d.getRealmName() + " Tầng " + d.getRank();
+            case "full_color"   -> d.getRealmDisplay();
             case "realm"        -> d.getStage().getRealm();
             // So nguyen duy nhat, tang dan dung theo tien do tu luyen thuc te (canh gioi
             // roi moi den tang) - dung placeholder NAY de cac plugin bang xep hang
@@ -292,7 +292,7 @@ public class TuTienPlaceholderExpansion extends PlaceholderExpansion {
                 yield name == null ? uuid.toString().substring(0, 8) : name;
             }
             case "online" -> String.valueOf(online != null && online.isOnline());
-            case "stage" -> target != null ? target.getStage().getFullDisplay(target.getRank()) : cfg.getString("stage", "");
+            case "stage" -> target != null ? target.getRealmDisplay() : cfg.getString("stage", "");
             case "class" -> target != null && target.getClassType() != null ? target.getClassType().getDisplayName() : cfg.getString("class", "");
             case "linhcan" -> {
                 java.util.List<String> roots = target != null

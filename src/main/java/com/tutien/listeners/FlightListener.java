@@ -55,8 +55,9 @@ public class FlightListener implements Listener {
                 applyDaoToAura(player, data.getStage());
             }
         } else {
-            // Chua len Thanh Gioi -> khong duoc bay
-            if (player.getAllowFlight() && !player.isOp()) {
+            // Chua len Thanh Gioi -> khong duoc bay, tru admin
+            if (player.hasPermission("tutien.fly")) player.setAllowFlight(true);
+            if (player.getAllowFlight() && !isAdminFlyer(player)) {
                 player.setAllowFlight(false);
                 player.setFlying(false);
             }
@@ -68,6 +69,9 @@ public class FlightListener implements Listener {
         Player player = event.getPlayer();
         PlayerData data = plugin.getDataManager().get(player);
         if (data == null) return;
+        if (isAdminFlyer(player)) {
+            return;
+        }
 
         boolean canFly = data.getStage().canFly();
         if (!canFly) {
@@ -81,6 +85,13 @@ public class FlightListener implements Listener {
         if (event.isFlying()) {
             player.playSound(player.getLocation(), Sound.ENTITY_BLAZE_AMBIENT, 0.8f, 1.8f);
         }
+    }
+
+    /** OP/người có quyền tutien.fly, hoặc đang sáng tạo/quan sát: không bị chặn bay. */
+    private boolean isAdminFlyer(Player player) {
+        org.bukkit.GameMode mode = player.getGameMode();
+        return mode == org.bukkit.GameMode.CREATIVE || mode == org.bukkit.GameMode.SPECTATOR
+                || player.hasPermission("tutien.fly");
     }
 
     private double getFlySpeed(PlayerData data) {

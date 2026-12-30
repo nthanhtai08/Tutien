@@ -73,7 +73,7 @@ public class NametagManager {
         if (!data.hasClass()) return;
         String rc     = data.getStage().getRealmColor();
         String sc     = data.getStage().getColor();
-        String abbrev = abbrev(data.getStage().getDisplayName());
+        String abbrev = abbrev(data.getRealmName());
         String icon   = data.getClassType().getColor() + data.getClassType().getIcon();
 
         // Prefix trên đầu: [DeTu] TênNguoiChoi
@@ -103,7 +103,7 @@ public class NametagManager {
         if (!data.hasClass() || data.getStage() == null) return;
         String rc     = data.getStage().getRealmColor();
         String sc     = data.getStage().getColor();
-        String abbrev = abbrev(data.getStage().getDisplayName());
+        String abbrev = abbrev(data.getRealmName());
         String icon   = data.getClassType().getColor() + data.getClassType().getIcon();
         String listName = rc + "[" + sc + abbrev + rc + "] §f" + player.getName() + " " + icon;
         try {
@@ -147,7 +147,7 @@ public class NametagManager {
             player.sendActionBar(Component.text("§7/tutien chon §8— chọn class để bắt đầu!"));
             return;
         }
-        String stage = data.getStage().getFullDisplay(data.getRank());
+        String stage = data.getRealmDisplay();
         String classIcon = data.getClassType().getColor() + data.getClassType().getIcon();
         String daoIcon = data.hasDaoPath() ? (data.getDaoPath().name().equals("MA_DAO") ? " §4☠" : " §b☯") : "";
         // Thêm thiền định indicator
