@@ -315,28 +315,45 @@ public class DongMauManager implements Listener, CommandExecutor {
     private void tick() {
         for (Player p : Bukkit.getOnlinePlayers()) {
             PlayerData d = data(p);
-            if (!thucTinh(d)) continue;
-            if (co(d, 6)) {
+            if (d == null) continue;
+            if (thucTinh(d) && co(d, 6)) {
                 Block duoi = p.getLocation().subtract(0, 0.2, 0).getBlock();
                 String ten = duoi.getType().name() + p.getLocation().getBlock().getType().name();
                 if (ten.contains("SNOW") || ten.contains("ICE")) hieuUng(p, "speed", 1, 30);
             }
-            int cap = cap(d), exp = d.getExtraInt("dm_exp", 0);
-            float tien = cap >= CAP_MAX ? 1f : Math.max(0f, Math.min(1f, exp / (cap * 100f)));
-            // \uE000 là hình bông tuyết trong resource pack
-            Component ten = LegacyComponentSerializer.legacySection().deserialize(
-                    "§f\uE000 §b§lBăng Giá §fcấp " + cap + (cap >= CAP_MAX ? " §6(tối đa)" : " §7" + exp + "/" + cap * 100)
-                            + " §8| §e" + TEN[chon(d)]);
+            long max = d.getMaxLinhKhi();
+            long current = Math.max(0L, d.getLinhKhi());
+            float progress = !d.isPhamNhan() && max > 0
+                    ? (float) Math.min(1.0, (double) current / (double) max)
+                    : 0f;
+            int percent = Math.round(progress * 100);
+            String dongMau = thucTinh(d)
+                    ? "§b❄ Dòng máu: Băng Giá §7cấp " + cap(d)
+                    : "§7Dòng máu: Chưa thức tỉnh";
+            String tuVi = d.isPhamNhan()
+                    ? "§8| §aTu vi: §7Phàm Nhân"
+                    : "§8| §aTu vi: " + d.getRealmDisplay() + " §b" + gon(current) + "/" + gon(max) + " §e" + percent + "%";
+            Component title = LegacyComponentSerializer.legacySection().deserialize(dongMau + " " + tuVi);
+            BossBar.Color color = thucTinh(d) ? BossBar.Color.BLUE : BossBar.Color.GREEN;
             BossBar bar = bars.get(p.getUniqueId());
             if (bar == null) {
-                bar = BossBar.bossBar(ten, tien, BossBar.Color.BLUE, BossBar.Overlay.NOTCHED_10);
+                bar = BossBar.bossBar(title, progress, color, BossBar.Overlay.NOTCHED_10);
                 bars.put(p.getUniqueId(), bar);
                 p.showBossBar(bar);
             } else {
-                bar.name(ten);
-                bar.progress(tien);
+                bar.name(title);
+                bar.progress(progress);
+                bar.color(color);
             }
         }
+    }
+
+    private String gon(long value) {
+        if (value >= 1_000_000_000_000L) return String.format("%.1fT", value / 1_000_000_000_000.0);
+        if (value >= 1_000_000_000L) return String.format("%.1fB", value / 1_000_000_000.0);
+        if (value >= 1_000_000L) return String.format("%.1fM", value / 1_000_000.0);
+        if (value >= 1_000L) return String.format("%.1fK", value / 1_000.0);
+        return Long.toString(value);
     }
 
     @EventHandler
