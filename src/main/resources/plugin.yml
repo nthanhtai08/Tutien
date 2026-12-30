@@ -9,6 +9,9 @@ depend: []
 softdepend: [LuckPerms, Vault, WorldEdit, WorldGuard, GriefPrevention, PlaceholderAPI, BetterHud, MythicMobs, AuraSkills, SimplePets, ItemsAdder, Citizens]
 
 commands:
+  choden:
+    description: "Chợ đen mua bán bằng Vault"
+    usage: "/choden [mua|ban|npc]"
   ttitem:
     description: "Gắn chỉ số Tu Tiên lên vật phẩm"
     permission: tutien.item.admin
@@ -278,6 +281,8 @@ commands:
     aliases: [tg]
 
 permissions:
+  tutien.choden.admin:
+    default: op
   tutien.item.admin:
     default: op
   tutien.admin:

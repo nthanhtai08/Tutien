@@ -256,6 +256,11 @@ public class TuTienPlugin extends JavaPlugin {
             getLogger().info("[Hook] LuckPerms không tìm thấy — bỏ qua đồng bộ group/prefix/permission.");
         }
 
+        installMythicFiles();
+        com.tutien.economy.ChoDen choDen = new com.tutien.economy.ChoDen(this);
+        getServer().getPluginManager().registerEvents(choDen, this);
+        getCommand("choden").setExecutor(choDen);
+        getCommand("choden").setTabCompleter(choDen);
         mythicMobsHook = new MythicMobsHook(this);
         itemsAdderEffectHook = new com.tutien.hooks.ItemsAdderEffectHook(this);
 
@@ -662,6 +667,29 @@ public class TuTienPlugin extends JavaPlugin {
     public void debug(String message) {
         if (debugEnabled) getLogger().info("[DEBUG] " + message);
     }
+    /** Chép file mob/skill đi kèm sang MythicMobs nếu chưa có, không ghi đè. */
+    private void installMythicFiles() {
+        if (!getServer().getPluginManager().isPluginEnabled("MythicMobs")) return;
+        java.io.File root = new java.io.File(getDataFolder().getParentFile(), "MythicMobs");
+        boolean copied = false;
+        for (String path : new String[]{"Skills/TT_Skills.yml", "Mobs/TT_Bosses.yml",
+                "Mobs/TT_Pets.yml", "Mobs/TT_BossToiThuong.yml"}) {
+            java.io.File target = new java.io.File(root, path);
+            if (target.exists()) continue;
+            try (java.io.InputStream in = getResource("mythicmobs/" + path)) {
+                if (in == null) continue;
+                java.nio.file.Files.createDirectories(target.getParentFile().toPath());
+                java.nio.file.Files.copy(in, target.toPath());
+                getLogger().info("Đã tạo plugins/MythicMobs/" + path);
+                copied = true;
+            } catch (java.io.IOException ex) {
+                getLogger().warning("Không tạo được " + path + ": " + ex.getMessage());
+            }
+        }
+        if (copied) getServer().getScheduler().runTask(this,
+                () -> getServer().dispatchCommand(getServer().getConsoleSender(), "mm reload"));
+    }
+
     private void ensureConfigResource(String name) {
         java.io.File target = new java.io.File(getDataFolder(), name);
         if (!target.exists() && getResource(name) != null) {
