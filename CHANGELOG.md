@@ -1,8 +1,15 @@
 # Bản chỉnh sửa (không phải bản gốc của tác giả)
+
+## TuTienPlugin v7.16.7 — 2026-12-30
+- Hỗ trợ thao tác chạm trên kỹ năng chủ động Dòng Máu Băng Giá; chọn trong `/menudongmau` để nhận vật phẩm custom trên hotbar.
+- Vật phẩm kỹ năng Dòng Máu và Ấn Phù không rơi khi chết, được khôi phục khi hồi sinh và có thể lấy lại qua menu/lệnh.
+- Thêm custom model và texture Ấn Phù vào resource-pack generator.
+- Webhook build tổng hợp commit gần nhất, bỏ commit chỉ cập nhật README và gửi thông báo Discord dạng Components V2.
+
 - Thêm Thế Giới Tu Tiên (`tutien_gioi`) và NPC ngồi thiền dịch chuyển: `/ttadmin npc tao [ve]`, `/ttadmin npc xoa`.
 - Thêm phân hệ Tiên Giới (`/tiengioi`, `/tg`), xem `TIENGIOI.md`.
 
-# ⚔️ TuTienPlugin v7.7.5 — Changelog
+# ⚔️ TuTienPlugin v7.14.6 — Changelog
 
 ## 1. Cân Bằng Tốc Độ Tu Luyện & Hệ Thống Tư Chất
 - **Giảm tốc độ tu luyện tổng thể** (`config.yml`):
@@ -61,4 +68,4 @@
   - Gõ `/tutien` hoặc `/tutien menu` để mở giao diện tổng hợp truy cập nhanh tu luyện, đột phá, chọn Môn Phái (`/tutien chon`), chọn Đạo Hướng (`/tutien dao`), Tông Môn, Linh Sủng, Túi Tu Tiên, Pháp Bảo... mà không cần nhớ nhiều câu lệnh.
 
 ---
-- **Build Artifact**: `target/TuTienPlugin-free-7.7.5.jar`
+- **Build Artifact**: `target/TuTienPlugin-free-7.16.7.jar`
