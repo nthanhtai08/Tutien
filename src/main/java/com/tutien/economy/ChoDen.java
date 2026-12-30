@@ -2,6 +2,13 @@ package com.tutien.economy;
 
 import com.tutien.TuTienPlugin;
 import org.bukkit.Bukkit;
+import com.tutien.herb.HerbManager.HerbType;
+import com.tutien.linhqua.LinhQua;
+import com.tutien.phabao.GemType;
+import com.tutien.phabao.PhaBaoTier;
+import com.tutien.phabao.PhaBaoType;
+import com.tutien.tienthao.TienThao;
+import java.util.function.Supplier;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Entity;
@@ -28,12 +35,77 @@ public class ChoDen implements Listener, CommandExecutor, TabCompleter {
     private final List<Material> items = new ArrayList<>();
 
     private enum Category {
+        TUTIEN("Vật Phẩm Tu Tiên", Material.NETHER_STAR),
         FARM("Nông Sản", Material.WHEAT), MOB("Đồ Quái", Material.BONE),
         MINERAL("Khoáng Sản", Material.DIAMOND), FOOD("Thức Ăn", Material.COOKED_BEEF),
         GEAR("Công Cụ & Giáp", Material.IRON_SWORD), BLOCK("Khối Xây Dựng", Material.BRICKS),
         MISC("Khác", Material.CHEST);
         final String title; final Material icon;
         Category(String title, Material icon) { this.title = title; this.icon = icon; }
+    }
+
+    /** Vật phẩm tu tiên: chỉ bán ra, không thu lại. */
+    private record Offer(long price, Supplier<ItemStack> item) {}
+
+    private List<Offer> offers() {
+        List<Offer> list = new ArrayList<>();
+        for (LinhQua.Type t : LinhQua.Type.values())
+            offer(list, "linhqua." + t.name(), t.price, () -> plugin.getLinhQua().create(t));
+        for (HerbType t : plugin.getHerbManager().getHerbs())
+            offer(list, "herb." + t.id(), 5000, () -> plugin.getHerbManager().createHerb(t, 1));
+        for (TienThao.ThaoType t : TienThao.ThaoType.values())
+            offer(list, "thao." + t.name(), 5000, () -> plugin.getTienThao().createThao(t, 1));
+        plugin.getAlchemyManager().getAllRecipes().forEach((id, dan) ->
+                offer(list, "dan." + id, 200000, () -> plugin.getAlchemyManager().createDanItem(dan)));
+        for (GemType t : GemType.values())
+            offer(list, "ngoc." + t.name(), 150000, () -> plugin.getPhaBaoSocketManager().createGem(t));
+        offer(list, "da-bao-ho", 300000, () -> plugin.getPhaBaoEnhanceManager().createProtectionStone());
+        offer(list, "linh-tuyen", 10000, () -> plugin.getDongPhuManager().createLinhTuyenWater(1));
+        for (PhaBaoType t : PhaBaoType.values())
+            offer(list, "phapbao." + t.name(), t == PhaBaoType.TRAN_THIEN_GIAP ? 5000000 : 1000000,
+                    () -> plugin.getPhaBaoManager().createPhaBao(t, PhaBaoTier.DIA_PHAM));
+        return list;
+    }
+
+    private void offer(List<Offer> list, String id, long price, Supplier<ItemStack> item) {
+        long configured = cfg.getLong("tu-tien." + id.replace('.', '-'), price);
+        if (configured > 0) list.add(new Offer(configured, item)); // đặt -1 để ẩn món
+    }
+
+    private void openTuTien(Player p, int page) {
+        List<Offer> list = offers();
+        int pages = Math.max(1, (list.size() + PAGE - 1) / PAGE);
+        page = Math.max(0, Math.min(page, pages - 1));
+        Menu menu = new Menu(Category.TUTIEN, page);
+        menu.inv = Bukkit.createInventory(menu, 54, "§8Vật Phẩm Tu Tiên §7(" + (page + 1) + "/" + pages + ")");
+        TienManager money = plugin.getTienManager();
+        for (int i = 0; i < PAGE && page * PAGE + i < list.size(); i++) {
+            Offer offer = list.get(page * PAGE + i);
+            ItemStack shown = offer.item().get().clone();
+            ItemMeta meta = shown.getItemMeta();
+            if (meta != null) {
+                List<String> lore = meta.hasLore() ? new ArrayList<>(meta.getLore()) : new ArrayList<>();
+                lore.add("§7Giá mua: §6" + money.fmt(offer.price()));
+                meta.setLore(lore);
+                shown.setItemMeta(meta);
+            }
+            menu.inv.setItem(i, shown);
+        }
+        menu.inv.setItem(45, icon(Material.ARROW, "§eTrang trước"));
+        menu.inv.setItem(48, icon(Material.BARRIER, "§cQuay lại"));
+        menu.inv.setItem(49, icon(Material.GOLD_INGOT, "§6Số dư: " + money.fmt(money.getBalance(p))));
+        menu.inv.setItem(53, icon(Material.ARROW, "§eTrang sau"));
+        p.openInventory(menu.inv);
+    }
+
+    private void buyOffer(Player p, Offer offer) {
+        TienManager money = plugin.getTienManager();
+        if (!money.isAvailable()) { p.sendMessage("§cVault chưa sẵn sàng."); return; }
+        if (p.getInventory().firstEmpty() < 0) { p.sendMessage("§cTúi đồ đã đầy."); return; }
+        ItemStack bought = offer.item().get().clone();
+        if (!money.spend(p, offer.price())) { p.sendMessage("§cKhông đủ tiền."); return; }
+        p.getInventory().addItem(bought);
+        p.sendMessage("§aĐã mua với giá " + money.fmt(offer.price()));
     }
 
     /** category == null là trang chọn danh mục. */
@@ -117,6 +189,7 @@ public class ChoDen implements Listener, CommandExecutor, TabCompleter {
     }
 
     private void open(Player p, Category c, int page) {
+        if (c == Category.TUTIEN) { openTuTien(p, page); return; }
         List<Material> list = itemsOf(c);
         int pages = Math.max(1, (list.size() + PAGE - 1) / PAGE);
         page = Math.max(0, Math.min(page, pages - 1));
@@ -152,6 +225,18 @@ public class ChoDen implements Listener, CommandExecutor, TabCompleter {
             int index = slot - 10;
             if (index >= 0 && index < Category.values().length) open(p, Category.values()[index], 0);
             else if (slot == 22) { sell(p, 36, null, Integer.MAX_VALUE); openMain(p); }
+            return;
+        }
+        if (menu.category == Category.TUTIEN) {
+            List<Offer> offers = offers();
+            int index = menu.page * PAGE + slot;
+            if (slot == 45) openTuTien(p, menu.page - 1);
+            else if (slot == 53) openTuTien(p, menu.page + 1);
+            else if (slot == 48) openMain(p);
+            else if (slot >= 0 && slot < PAGE && index < offers.size() && click.isLeftClick()) {
+                buyOffer(p, offers.get(index));
+                openTuTien(p, menu.page);
+            }
             return;
         }
         List<Material> list = itemsOf(menu.category);

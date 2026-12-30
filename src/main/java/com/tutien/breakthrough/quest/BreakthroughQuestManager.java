@@ -253,8 +253,10 @@ public class BreakthroughQuestManager implements Listener {
         lore.add("  §8↳ §7Chỉ định loại: " + q.getDanName());
         lore.add("§b🧘 Thiền định: " + getProgressBar(meditate, q.getMeditateMinutes()) + " §e" + meditate + "/" + q.getMeditateMinutes() + " phút");
         lore.add("  §8↳ §7" + q.getMeditateDesc());
-        lore.add("§4👑 Trảm sát Boss: " + getProgressBar(boss, q.getBossKills()) + " §e" + boss + "/" + q.getBossKills());
-        lore.add("  §8↳ §7" + q.getBossDesc());
+        if (q.getBossKills() > 0) {
+            lore.add("§4👑 Trảm sát Boss: " + getProgressBar(boss, q.getBossKills()) + " §e" + boss + "/" + q.getBossKills());
+            lore.add("  §8↳ §7" + q.getBossDesc());
+        }
         lore.add("§8══════════════════════════════════════════");
         lore.add("§e💡 Đan Dược Hộ Mệnh: §6" + q.getDanHoMenh());
         lore.add("  §8↳ §7" + q.getDanDesc());
@@ -297,8 +299,10 @@ public class BreakthroughQuestManager implements Listener {
         player.sendMessage("  §8↳ §7Chỉ định loại: " + q.getDanName());
         player.sendMessage("§b🧘 Thiền định: " + getProgressBar(meditate, q.getMeditateMinutes()) + " §e" + meditate + "/" + q.getMeditateMinutes() + " phút");
         player.sendMessage("  §8↳ §7" + q.getMeditateDesc());
-        player.sendMessage("§4👑 Trảm sát Boss: " + getProgressBar(boss, q.getBossKills()) + " §e" + boss + "/" + q.getBossKills());
-        player.sendMessage("  §8↳ §7" + q.getBossDesc());
+        if (q.getBossKills() > 0) {
+            player.sendMessage("§4👑 Trảm sát Boss: " + getProgressBar(boss, q.getBossKills()) + " §e" + boss + "/" + q.getBossKills());
+            player.sendMessage("  §8↳ §7" + q.getBossDesc());
+        }
         player.sendMessage("§8══════════════════════════════════════════");
         player.sendMessage("§e💡 Đan Dược Hộ Mệnh: §6" + q.getDanHoMenh());
         player.sendMessage("  §8↳ §7" + q.getDanDesc());

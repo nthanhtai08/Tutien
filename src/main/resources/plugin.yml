@@ -9,6 +9,9 @@ depend: []
 softdepend: [LuckPerms, Vault, WorldEdit, WorldGuard, GriefPrevention, PlaceholderAPI, BetterHud, MythicMobs, AuraSkills, SimplePets, ItemsAdder, Citizens]
 
 commands:
+  hophap:
+    description: "Mời Hộ Pháp độ kiếp"
+    usage: "/hophap [tên|dongy|tuchoi|npc]"
   choden:
     description: "Chợ đen mua bán bằng Vault"
     usage: "/choden [mua|ban|npc]"
@@ -281,6 +284,8 @@ commands:
     aliases: [tg]
 
 permissions:
+  tutien.hophap.admin:
+    default: op
   tutien.fly:
     default: op
   tutien.choden.admin:

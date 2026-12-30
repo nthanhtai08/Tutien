@@ -256,6 +256,12 @@ public class TuTienPlugin extends JavaPlugin {
             getLogger().info("[Hook] LuckPerms không tìm thấy — bỏ qua đồng bộ group/prefix/permission.");
         }
 
+        linhQua = new com.tutien.linhqua.LinhQua(this);
+        getServer().getPluginManager().registerEvents(linhQua, this);
+        hoPhap = new com.tutien.hophap.HoPhap(this);
+        getServer().getPluginManager().registerEvents(hoPhap, this);
+        getCommand("hophap").setExecutor(hoPhap);
+        getCommand("hophap").setTabCompleter(hoPhap);
         installMythicFiles();
         com.tutien.economy.ChoDen choDen = new com.tutien.economy.ChoDen(this);
         getServer().getPluginManager().registerEvents(choDen, this);
@@ -697,6 +703,11 @@ public class TuTienPlugin extends JavaPlugin {
             catch (IllegalArgumentException ex) { getLogger().warning("Không thể tạo cấu hình " + name + ": " + ex.getMessage()); }
         }
     }
+
+    private com.tutien.linhqua.LinhQua linhQua;
+    private com.tutien.hophap.HoPhap hoPhap;
+    public com.tutien.linhqua.LinhQua getLinhQua() { return linhQua; }
+    public com.tutien.hophap.HoPhap getHoPhap() { return hoPhap; }
 
     public static TuTienPlugin getInstance()             { return instance; }
     public PlayerDataManager    getDataManager()         { return dataManager; }

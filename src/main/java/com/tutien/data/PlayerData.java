@@ -131,6 +131,8 @@ public class PlayerData {
             org.bukkit.entity.Player p = org.bukkit.Bukkit.getPlayer(uuid);
             if (p != null) m *= 1.0 + tt.getItemStatManager().total(p, "tuluyen") / 100.0;
         }
+        if (hasBuff("linhqua_boost")) m *= 2.0;
+        if (hasBuff("hophap_boost") && tt != null) m *= 1.0 + tt.getConfig().getDouble("ho-phap.tang-tu-luyen", 0.5);
         return Math.max(0.001, m);
     }
 
