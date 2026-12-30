@@ -468,7 +468,7 @@ public class AdminCommand implements CommandExecutor, TabCompleter {
                 for (Player p : Bukkit.getOnlinePlayers()) {
                     PlayerData d = plugin.getDataManager().get(p);
                     if (d == null) continue;
-                    String stage = d.hasClass() ? d.getStage().getFullDisplay(d.getRank()) : "§7Chưa chọn class";
+                    String stage = d.hasClass() ? d.getRealmDisplay() : "§7Chưa chọn class";
                     sender.sendMessage("  §e" + p.getName() + " §8| " + stage);
                 }
                 yield true;
@@ -743,7 +743,7 @@ public class AdminCommand implements CommandExecutor, TabCompleter {
 
     private void showPlayerInfo(CommandSender sender, Player target, PlayerData data) {
         sender.sendMessage("§6§l╔══════ INFO: " + target.getName() + " ══════╗");
-        sender.sendMessage("  §7Cảnh Giới: " + (data.hasClass() ? data.getStage().getFullDisplay(data.getRank()) : "§8Chưa chọn"));
+        sender.sendMessage("  §7Cảnh Giới: " + (data.hasClass() ? data.getRealmDisplay() : "§8Chưa chọn"));
         sender.sendMessage("  §7Class: " + (data.hasClass() ? data.getClassType().getColor() + data.getClassType().getDisplayName() : "§8Chưa chọn"));
         sender.sendMessage("  §7Đạo Path: " + (data.hasDaoPath() ? data.getDaoPath().getDisplayName() : "§8Chưa chọn"));
         sender.sendMessage("  §7Tư Chất: " + data.getTuChatColored() + " §8| §7Tốc Tu: §a×" + String.format("%.2f", data.calculateCultivationSpeedMultiplier()));
@@ -777,7 +777,7 @@ public class AdminCommand implements CommandExecutor, TabCompleter {
             if (rank > 10) break;
             if (!d.hasClass()) continue;
             String val = (stat.equals("tien") || stat.equals("linhthach")) ? fmt(d.getTien()) + " Tiền"
-                    : d.getStage().getFullDisplay(d.getRank());
+                    : d.getRealmDisplay();
             sender.sendMessage("  §e#" + rank + " §f" + d.getPlayerName() + " §8| " + val);
             rank++;
         }

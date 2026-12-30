@@ -86,7 +86,7 @@ public class PlayerListener implements Listener {
                 }
                 player.sendMessage(plugin.prefix() + "§7Chào mừng, "
                         + data.getClassType().getColoredName() + "§7!");
-                player.sendMessage(plugin.prefix() + data.getStage().getFullDisplay(data.getRank())
+                player.sendMessage(plugin.prefix() + data.getRealmDisplay()
                         + " §7| §eLK: §a" + data.getLinhKhi() + "§7/§e" + data.getMaxLinhKhi());
             } else {
                 player.sendMessage(plugin.prefix() + "§eDùng §a/tutien chon §eđể bắt đầu tu luyện!");

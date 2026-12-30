@@ -2191,3 +2191,15 @@ ho-phap:
   do-sat-thuong: 0.15
   tang-tu-luyen: 0.5   # +50% tốc độ tu luyện
   so-phut: 10
+
+# Hệ Thành Thạo (Phàm Nhân -> nhập đạo)
+thanh-thao:
+  exp-moi-cap: 100
+  cap-toi-da: 100
+  diem-pham-nhan-dot-pha: 100   # TỔNG cấp 5 nghề cần để thoát Phàm Nhân (test nhanh: để 2)
+  cong-moi-cap: 0.01            # +1% sát thương mỗi cấp
+  mau-moi-cap-min: 1            # % máu tối đa mỗi cấp
+  mau-moi-cap-max: 3
+  ti-le-do-hiem: 0.01
+  may-man-moi-cap: 0.10         # +10% tỉ lệ gốc mỗi cấp
+  reset-du-lieu-cu: true        # người chơi cũ về Phàm Nhân (có backup)

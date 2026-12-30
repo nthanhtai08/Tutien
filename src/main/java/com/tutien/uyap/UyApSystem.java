@@ -291,7 +291,7 @@ public class UyApSystem implements Listener, CommandExecutor, TabCompleter {
         player.sendMessage("§6§l╔════════════ TRẠNG THÁI UY ÁP ════════════╗");
         player.sendMessage("  §7• Kỹ năng Uy Áp: " + cdStatus);
         player.sendMessage("  §7• Áp chế thụ động: " + (passive ? "§a§lBẬT §7(Đang nhận hiệu ứng áp chế)" : "§c§lTẮT §7(Miễn nhiễm áp chế)"));
-        player.sendMessage("  §7• Cảnh giới hiện tại: " + data.getStage().getColor() + data.getStage().getDisplayName() + " " + data.getStage().getRankName(data.getRank()));
+        player.sendMessage("  §7• Cảnh giới hiện tại: " + data.getStage().getColor() + data.getRealmName() + " " + data.getRankDisplay());
         player.sendMessage("  §7• Lệnh nhanh: §e/uyap §7(Phóng thích) | §e/uyap toggle §7(Bật/tắt thụ động)");
         player.sendMessage("§6§l╚════════════════════════════════════════╝");
     }

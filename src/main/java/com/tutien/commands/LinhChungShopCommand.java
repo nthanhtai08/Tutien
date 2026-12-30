@@ -102,7 +102,7 @@ public final class LinhChungShopCommand implements CommandExecutor {
             player.sendMessage(plugin.prefix()
                     + "§cCảnh giới chưa đủ để mua Linh Chủng này.");
             player.sendMessage("§7Yêu cầu: §e" + requiredName
-                    + " §8| §7Hiện tại: §e" + data.getStage().getDisplayName());
+                    + " §8| §7Hiện tại: §e" + data.getRealmName());
             return true;
         }
 

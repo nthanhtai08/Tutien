@@ -77,7 +77,7 @@ public final class TuTienMainMenuGUI implements Listener {
                 ? "§e⚡ GỌI THIÊN KIẾP ĐỘT PHÁ!"
                 : (missingLk == 0 ? "§d☯ VƯỢT TÂM MA / ĐỘT PHÁ" : "§7☯ Đột Phá Cảnh Giới");
         inv.setItem(11, makeItem(missingLk == 0 ? Material.NETHER_STAR : Material.AMETHYST_SHARD, btTitle, List.of(
-                "§7Cảnh giới: " + data.getStage().getFullDisplay(data.getRank()),
+                "§7Cảnh giới: " + data.getRealmDisplay(),
                 missingLk == 0 ? "§a✔ Linh Khí đã đầy 100%!" : "§7Còn thiếu: §e" + fmt(missingLk) + " LK",
                 "",
                 data.isPendingDotPha() ? "§e▶ Click để Độ Kiếp (/dotpha)" : "§e▶ Click để Vượt Tâm Ma (/vuottamma)"
@@ -301,7 +301,7 @@ public final class TuTienMainMenuGUI implements Listener {
     private ItemStack buildProfileItem(Player player, PlayerData data) {
         List<String> lore = new ArrayList<>();
         lore.add("§8─────────────────────────");
-        lore.add("§7Cảnh Giới: " + data.getStage().getFullDisplay(data.getRank()));
+        lore.add("§7Cảnh Giới: " + data.getRealmDisplay());
         lore.add("§7Môn Phái: " + (data.hasClass() ? data.getClassType().getColoredName() : "§cChưa chọn"));
         lore.add("§7Đạo Hướng: " + (data.hasDaoPath() ? data.getDaoPath().getColoredName() : "§8Chưa chọn"));
         lore.add("§7Tư Chất: " + data.getTuChatColored());

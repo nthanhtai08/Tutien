@@ -774,7 +774,7 @@ public class SkillManager {
                 if (data.getStage().ordinal() < CultivationStage.DAI_LA.ordinal()) {
                     player.sendMessage(plugin.prefix()
                         + "§4☠ Vạn Kiếm Xuyên Tâm §ccần cảnh giới §6§lĐạo Tổ §ctrở lên! §c(hiện tại: "
-                        + data.getStage().getFullDisplay(data.getRank()) + ")");
+                        + data.getRealmDisplay() + ")");
                     return false;
                 }
 

@@ -203,6 +203,22 @@ public class PlayerDataManager {
         }
         d.loadExtraData(extra);
 
+        // Làm lại cảnh giới: dữ liệu cũ về Phàm Nhân (1 lần), giữ bản sao .truoc-phamnhan
+        if (!extra.containsKey("pham_nhan")) {
+            if (plugin.getConfig().getBoolean("thanh-thao.reset-du-lieu-cu", true)) {
+                try {
+                    Files.copy(file.toPath(), new File(dataFolder, uuid + ".yml.truoc-phamnhan").toPath(),
+                            StandardCopyOption.REPLACE_EXISTING);
+                    d.setStage(CultivationStage.LUYEN_KHI);
+                    d.setRank(1);
+                    d.setLinhKhi(0);
+                    d.setPhamNhan(true);
+                } catch (java.io.IOException ex) {
+                    plugin.getLogger().warning("[TuTien] Không backup được " + name + ", chưa reset: " + ex.getMessage());
+                }
+            } else d.setPhamNhan(false);
+        }
+
         return d;
     }
 

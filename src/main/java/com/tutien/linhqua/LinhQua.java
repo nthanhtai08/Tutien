@@ -109,7 +109,7 @@ public class LinhQua implements Listener {
                 plugin.getBreakthroughManager().notifyBreakthroughReady(p, data);
         }
         p.playSound(p.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 1f, 1.3f);
-        p.sendMessage("§aĐã dùng " + type.name + "§a. Cảnh giới: " + data.getStage().getFullDisplay(data.getRank()));
+        p.sendMessage("§aĐã dùng " + type.name + "§a. Cảnh giới: " + data.getRealmDisplay());
         return true;
     }
 }

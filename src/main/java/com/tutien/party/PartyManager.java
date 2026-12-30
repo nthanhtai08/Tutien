@@ -127,7 +127,7 @@ public class PartyManager implements Listener {
         p.sendMessage("  §7Trưởng nhóm: §6"+(leader!=null?leader.getName():"?")+"  §7Thành viên: §e"+party.members.size()+"/"+MAX_SIZE);
         p.sendMessage(plugin.msg("auto_7bf18676dc"));
         int nearby=0;
-        for(UUID uid:party.members){Player m=Bukkit.getPlayer(uid);if(m==null)continue;boolean near=m.getWorld().equals(p.getWorld())&&m.getLocation().distance(p.getLocation())<=RANGE;if(near)nearby++;PlayerData data=plugin.getDataManager().get(m);String stage=data!=null?data.getStage().getDisplayName():"?";p.sendMessage("  "+(uid.equals(party.leader)?"§6★ ":"§7▸ ")+"§f"+m.getName()+" "+(near?"§a[Gần]":"§7[Xa]")+" §8["+stage+"]");}
+        for(UUID uid:party.members){Player m=Bukkit.getPlayer(uid);if(m==null)continue;boolean near=m.getWorld().equals(p.getWorld())&&m.getLocation().distance(p.getLocation())<=RANGE;if(near)nearby++;PlayerData data=plugin.getDataManager().get(m);String stage=data!=null?data.getRealmName():"?";p.sendMessage("  "+(uid.equals(party.leader)?"§6★ ":"§7▸ ")+"§f"+m.getName()+" "+(near?"§a[Gần]":"§7[Xa]")+" §8["+stage+"]");}
         double bonus=getBonus(nearby);
         p.sendMessage(plugin.msg("auto_7bf18676dc"));
         p.sendMessage("  §7Gần nhau: §e"+nearby+" §7→ Bonus LK: §a+"+(int)(bonus*100)+"%");

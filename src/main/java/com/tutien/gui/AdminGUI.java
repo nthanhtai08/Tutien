@@ -127,7 +127,7 @@ public final class AdminGUI implements Listener {
             PlayerData pd = plugin.getDataManager().get(target);
             List<String> lore = new ArrayList<>();
             if (pd != null) {
-                lore.add("§7Cảnh Giới: " + pd.getStage().getFullDisplay(pd.getRank()));
+                lore.add("§7Cảnh Giới: " + pd.getRealmDisplay());
                 lore.add("§7Môn Phái: " + (pd.hasClass() ? pd.getClassType().getColoredName() : "§cChưa chọn"));
                 lore.add("§7Tư Chất: " + pd.getTuChatColored());
                 lore.add("§7Linh Khí: §e" + pd.getLinhKhi() + "§7/§e" + pd.getMaxLinhKhi());
@@ -165,7 +165,7 @@ public final class AdminGUI implements Listener {
         fillBorder(inv);
 
         inv.setItem(4, makeItem(Material.PLAYER_HEAD, "§6§l👤 " + target.getName(), List.of(
-                "§7Cảnh giới: " + data.getStage().getFullDisplay(data.getRank()),
+                "§7Cảnh giới: " + data.getRealmDisplay(),
                 "§7Môn phái: " + (data.hasClass() ? data.getClassType().getColoredName() : "§cChưa chọn"),
                 "§7Tư chất: " + data.getTuChatColored() + " §8| §a×" + String.format("%.2f", data.calculateCultivationSpeedMultiplier()),
                 "§7Linh Căn: " + (data.hasLinhCan() ? LinhCanGrade.fromCount(data.getLinhCan().size()).getColoredName() : "§7Chưa"),

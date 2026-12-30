@@ -348,7 +348,7 @@ public class BreakthroughQuestManager implements Listener {
         im.setDisplayName("§e§lHỒ SƠ TU VI");
         im.setLore(List.of(
                 "§7Đạo hữu: §f" + player.getName(),
-                "§7Cảnh giới: " + data.getStage().getFullDisplay(data.getRank()),
+                "§7Cảnh giới: " + data.getRealmDisplay(),
                 "§7Linh khí: §a" + data.getLinhKhi() + "§7/§e" + data.getMaxLinhKhi(),
                 "",
                 "§7Hoàn thành nhiệm vụ ở ô giữa để đột phá!"

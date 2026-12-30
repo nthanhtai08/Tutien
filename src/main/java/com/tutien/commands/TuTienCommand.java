@@ -317,7 +317,7 @@ public class TuTienCommand implements CommandExecutor, TabCompleter {
         player.sendMessage("  §7Đạo:   " + (data.hasDaoPath() ? data.getDaoPath().getColoredName() : "§cChưa chọn"));
         player.sendMessage("  §7Tư Chất: " + data.getTuChatColored() + " §8| §7Tốc Độ Tu: §a×"
                 + String.format("%.2f", data.calculateCultivationSpeedMultiplier()));
-        player.sendMessage("  §7Cảnh giới: " + data.getStage().getFullDisplay(data.getRank()));
+        player.sendMessage("  §7Cảnh giới: " + data.getRealmDisplay());
         player.sendMessage("  §7[" + data.getStage().getRealmColor() + data.getStage().getRealm() + "§7]");
         player.sendMessage("  §7LK: §e" + fmt(cur) + "§8/§e" + fmt(max)
                 + " §7(" + String.format("%.1f", pct) + "%)");
@@ -413,7 +413,7 @@ public class TuTienCommand implements CommandExecutor, TabCompleter {
             if (rank > 10) break;
             String pre = rank == 1 ? "§6#1" : rank == 2 ? "§7#2" : rank == 3 ? "§c#3" : "§f#" + rank;
             player.sendMessage(pre + " §e" + pd.getPlayerName()
-                    + " §8- " + pd.getStage().getFullDisplay(pd.getRank())
+                    + " §8- " + pd.getRealmDisplay()
                     + (pd.hasClass() ? " §8[" + pd.getClassType().getColor() + pd.getClassType().getDisplayName() + "§8]" : "")
                     + (pd.hasDaoPath() ? " " + pd.getDaoPath().getColor() + pd.getDaoPath().getIcon() : ""));
             rank++;
@@ -431,7 +431,7 @@ public class TuTienCommand implements CommandExecutor, TabCompleter {
         PlayerData data = plugin.getDataManager().get(player);
         data.setClassType(null); data.setDaoPath(null);
         data.setStage(com.tutien.data.CultivationStage.LUYEN_KHI);
-        data.setRank(1); data.setLinhKhi(0);
+        data.setRank(1); data.setLinhKhi(0); data.setPhamNhan(true);
         plugin.getCombatListener().updatePlayerStats(player, data);
         plugin.getBreakthroughManager().syncLuckPerms(player, data); // go het permission tutien.* cu, tra ve tutien.luyenkhi
         player.sendMessage(plugin.prefix() + "§aReset xong! /tutien chon để bắt đầu lại.");

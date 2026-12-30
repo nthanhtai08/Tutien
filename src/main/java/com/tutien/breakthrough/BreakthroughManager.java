@@ -172,7 +172,7 @@ public class BreakthroughManager implements Listener {
         }
         if (data.isPendingBreakthrough()) return;
         data.setPendingBreakthrough(true);
-        String stageName = data.getStage().getFullDisplay(data.getRank());
+        String stageName = data.getRealmDisplay();
         player.sendMessage(plugin.msg("auto_da39a3ee5e"));
         int waves = Math.max(1, plugin.getConfig().getInt("cultivation.breakthrough.loi-kiep.so-dao", 3));
         long percent = Math.round(plugin.getConfig().getDouble("cultivation.breakthrough.loi-kiep.ty-le-thanh-cong", 0.20) * 100);
@@ -210,6 +210,10 @@ public class BreakthroughManager implements Listener {
     // ========================
 
     public void startThienDinh(Player player, PlayerData data) {
+        if (data.isPhamNhan()) {
+            player.sendMessage(plugin.prefix() + "§cPhàm Nhân chưa thể đột phá. Cần tổng 100 điểm thành thạo các nghề (/thanhthao).");
+            return;
+        }
         if (autoRankUp(player, data)) return;
         if (!data.isPendingBreakthrough()) {
             player.sendMessage(plugin.prefix() + "§cLinh Khí chưa đủ! Tiếp tục tu luyện."); return;
@@ -232,7 +236,7 @@ public class BreakthroughManager implements Listener {
         player.sendMessage(plugin.msg("auto_8760d95161"));
         player.sendMessage(plugin.msg("auto_26f115ecd7"));
         player.sendMessage(plugin.msg("auto_e022d24082"));
-        player.sendMessage("  §7Cảnh giới: §e" + data.getStage().getFullDisplay(data.getRank()));
+        player.sendMessage("  §7Cảnh giới: §e" + data.getRealmDisplay());
         player.sendMessage(plugin.msg("auto_cad0ab1dd1"));
         player.sendMessage(plugin.msg("auto_b493deaf2f"));
         player.sendTitle(plugin.msg("auto_42f2d33d72"), plugin.msg("auto_a367ba169c"), 10, 60, 20);
@@ -281,6 +285,10 @@ public class BreakthroughManager implements Listener {
     // ========================
 
     public void startBreakthroughTrial(Player player, PlayerData data) {
+        if (data.isPhamNhan()) {
+            player.sendMessage(plugin.prefix() + "§cPhàm Nhân chưa thể đột phá. Cần tổng 100 điểm thành thạo các nghề (/thanhthao).");
+            return;
+        }
         if (autoRankUp(player, data)) return;
         // Neu chua thien dinh va stage >= Thanh Gioi, bat buoc phai thien dinh truoc
         if (data.getStage().ordinal() >= CultivationStage.BAN_THANH.ordinal() && !data.isPendingDotPha()) {
@@ -423,21 +431,21 @@ public class BreakthroughManager implements Listener {
         if (plugin.getKarmaManager() != null)  plugin.getKarmaManager().addCongDuc(data, 50L);
         if (stageChanged) syncLuckPerms(player, data);
         else if (plugin.getLuckPermsHook() != null) plugin.getLuckPermsHook().syncPlayer(player, data);
-        String newLevel = data.getStage().getFullDisplay(data.getRank());
+        String newLevel = data.getRealmDisplay();
         if (data.getStage().isTopStage()) {
             String bc = "§4§l╔══════════════════════════════════════╗\n"
                     + "§c§l  ☠ " + player.getName() + " đã đạt ĐỈNH CAO TUYỆT ĐỐI!\n"
-                    + "§6§l  " + data.getStage().getColor() + data.getStage().getDisplayName() + "\n"
+                    + "§6§l  " + data.getStage().getColor() + data.getRealmName() + "\n"
                     + "§4§l╚══════════════════════════════════════╝";
             Bukkit.getOnlinePlayers().forEach(p -> p.sendMessage(bc));
-            player.sendTitle(data.getStage().getColor() + "§l☠ " + data.getStage().getDisplayName(), plugin.msg("auto_9551040024"), 10, 120, 20);
+            player.sendTitle(data.getStage().getColor() + "§l☠ " + data.getRealmName(), plugin.msg("auto_9551040024"), 10, 120, 20);
         } else if (data.getStage().ordinal() >= CultivationStage.THIEN_DE.ordinal()) {
             String bc = "§6§l╔══════════════════════════════════╗\n"
                     + "§e§l  🌟 " + player.getName() + " đạt cảnh giới\n"
-                    + "§6§l  " + data.getStage().getColor() + data.getStage().getDisplayName() + "§6§l!\n"
+                    + "§6§l  " + data.getStage().getColor() + data.getRealmName() + "§6§l!\n"
                     + "§6§l╚══════════════════════════════════╝";
             Bukkit.getOnlinePlayers().forEach(p -> p.sendMessage(bc));
-            player.sendTitle(data.getStage().getColor() + "§l🌟 " + data.getStage().getDisplayName(), plugin.msg("auto_6856c7609d"), 10, 100, 20);
+            player.sendTitle(data.getStage().getColor() + "§l🌟 " + data.getRealmName(), plugin.msg("auto_6856c7609d"), 10, 100, 20);
         } else {
             player.sendTitle(plugin.msg("auto_60a172cb9c"), newLevel, 10, 80, 20);
         }
@@ -476,7 +484,7 @@ public class BreakthroughManager implements Listener {
         }
         plugin.getEffectEngine().breakthroughFail(player);
         plugin.getNametagManager().updateNametag(player, data);
-        String newLevel = data.getStage().getFullDisplay(data.getRank());
+        String newLevel = data.getRealmDisplay();
         player.sendMessage("§c§l✗ ĐỘT PHÁ THẤT BẠI! §7Mất §e" + fmt(lost) + " Linh Khí§7. Cảnh giới: " + newLevel);
         player.sendTitle(plugin.msg("auto_97d77faf34"), "§7Mất toàn bộ Linh Khí", 10, 80, 20);
     }

@@ -33,6 +33,7 @@ public class ChoDen implements Listener, CommandExecutor, TabCompleter {
     private final TuTienPlugin plugin;
     private final YamlConfiguration cfg;
     private final List<Material> items = new ArrayList<>();
+    private com.tutien.vatpham.VatPhamManager vatPham;
 
     private enum Category {
         TUTIEN("Vật Phẩm Tu Tiên", Material.NETHER_STAR),
@@ -142,6 +143,12 @@ public class ChoDen implements Listener, CommandExecutor, TabCompleter {
         items.sort(Comparator.comparing(Enum::name));
     }
 
+    public void setVatPham(com.tutien.vatpham.VatPhamManager vatPham) {
+        this.vatPham = vatPham;
+        vatPham.setQuayLai(this::openMain);
+    }
+
+
     private boolean banned(Material m) {
         String n = m.name();
         return cfg.getStringList("cam-mua").contains(n)
@@ -178,6 +185,8 @@ public class ChoDen implements Listener, CommandExecutor, TabCompleter {
         menu.inv = Bukkit.createInventory(menu, 27, "§8Chợ Đen");
         for (Category c : Category.values())
             menu.inv.setItem(10 + c.ordinal(), icon(c.icon, "§6" + c.title, "§7Bấm để xem"));
+        menu.inv.setItem(3, icon(Material.ENCHANTED_BOOK, "§dĐồ Tu Tiên Custom", "§7Đan, phù, tâm đắc"));
+        menu.inv.setItem(5, icon(Material.ANVIL, "§bĐồ Chế Tạo", "§7Nguyên liệu, phù trang bị"));
         TienManager money = plugin.getTienManager();
         menu.inv.setItem(22, icon(Material.EMERALD, "§aBán toàn bộ đồ farm",
                 "§7Số dư: §6" + money.fmt(money.getBalance(p))));
@@ -222,6 +231,8 @@ public class ChoDen implements Listener, CommandExecutor, TabCompleter {
         if (click == ClickType.DOUBLE_CLICK) return;
         int slot = e.getRawSlot();
         if (menu.category == null) {
+            if (vatPham != null && (slot == 3 || slot == 5)) { vatPham.moNhom(p, slot == 3 ? "TUTIEN" : "CHETAO"); return; }
+
             int index = slot - 10;
             if (index >= 0 && index < Category.values().length) open(p, Category.values()[index], 0);
             else if (slot == 22) { sell(p, 36, null, Integer.MAX_VALUE); openMain(p); }

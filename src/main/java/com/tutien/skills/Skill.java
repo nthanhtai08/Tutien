@@ -54,7 +54,7 @@ public abstract class Skill {
         }
         if (!canUseAll && requiredClass != null && data.getClassType() != requiredClass) {
             player.sendMessage(plugin.prefix() + "§cSkill này chỉ dành cho §e" + requiredClass.getDisplayName()
-                + "§c! (cảnh giới hiện tại: §e" + data.getStage().getDisplayName() + "§c)");
+                + "§c! (cảnh giới hiện tại: §e" + data.getRealmName() + "§c)");
             return false;
         }
         if (data.isSkillOnCooldown(id)) {

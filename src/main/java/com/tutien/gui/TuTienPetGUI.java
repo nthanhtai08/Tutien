@@ -104,7 +104,7 @@ public final class TuTienPetGUI implements Listener {
         inv.setItem(4, makeItem(Material.PLAYER_HEAD,
                 "§6✦ §eChủ Nhân: §f" + player.getName(),
                 List.of(
-                        "§7Cảnh giới: " + data.getStage().getColor() + data.getStage().getDisplayName() + " §7(Tầng " + data.getRank() + ")",
+                        "§7Cảnh giới: " + data.getStage().getColor() + data.getRealmName() + " §7(Tầng " + data.getRank() + ")",
                         "§7Linh Khí hiện tại: §a" + String.format("%,d", data.getLinhKhi()),
                         "§7Môn phái: §e" + data.getClassType().getDisplayName(),
                         "",

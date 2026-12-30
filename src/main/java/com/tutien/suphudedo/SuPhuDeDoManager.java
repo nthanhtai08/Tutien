@@ -311,7 +311,7 @@ public class SuPhuDeDoManager implements CommandExecutor, TabCompleter, Listener
                 String stageInfo = "";
                 if (online != null) {
                     PlayerData d = plugin.getDataManager().get(online);
-                    if (d != null) stageInfo = " §8- " + d.getStage().getFullDisplay(d.getRank());
+                    if (d != null) stageInfo = " §8- " + d.getRealmDisplay();
                 }
                 player.sendMessage("    " + (dt.online ? "§a● " : "§7○ ") + "§f" + dt.name + stageInfo);
             }

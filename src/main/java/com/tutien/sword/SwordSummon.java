@@ -102,7 +102,7 @@ public class SwordSummon implements Listener {
         }
         if (data.getStage().ordinal() < CultivationStage.BAN_THANH.ordinal()) {
             player.sendMessage(plugin.prefix() + "§cCần tu đến §fBán Thánh §cmới mở khóa triệu kiếm!");
-            player.sendMessage(plugin.prefix() + "§7(Hiện tại: " + data.getStage().getFullDisplay(data.getRank()) + ")");
+            player.sendMessage(plugin.prefix() + "§7(Hiện tại: " + data.getRealmDisplay() + ")");
             return;
         }
 

@@ -1,0 +1,101 @@
+# Sinh texture riêng cho từng món trong vatpham.yml + resource pack. Chạy từ thư mục gốc dự án.
+import json, os, re, shutil, zipfile
+from PIL import Image, ImageDraw
+YML="src/main/resources/vatpham.yml"; BASE=910000
+TIER=[(170,170,170),(235,235,235),(90,210,90),(70,200,200),(90,120,240),(200,90,220),(230,190,60),(240,130,40),(230,60,60),(255,225,120)]
+W,K,BR,GD,PA,RD=(255,255,255,255),(35,25,35,255),(130,85,45,255),(240,195,60,255),(236,218,150,255),(200,40,40,255)
+
+def ve(loai, c):
+    im=Image.new("RGBA",(16,16)); d=ImageDraw.Draw(im); c=c+(255,)
+    toi=tuple(int(x*.6) for x in c[:3])+(255,)
+    E=d.ellipse; R=d.rectangle; P=d.polygon; L=d.line
+    def phu(ky):  # lá bùa
+        R((4,1,11,14),PA); R((4,1,11,2),c); R((4,13,11,14),c); L(ky,RD)
+    def sach(ky):  # sách bí kíp
+        R((3,2,12,13),c); R((3,2,4,13),toi); L((5,13,12,13),W); L(ky,W)
+    def binh(ky):  # hồ lô đan
+        E((5,3,10,7),c); E((3,6,12,14),c); R((7,1,8,3),BR); L(ky,W)
+    s={
+    # tu tiên
+    "linhkhidan": lambda:(E((3,3,12,12),c),E((5,5,10,10),toi),E((6,6,9,9),W)),
+    "hoihuyetdan": lambda: binh([(7,9),(7,12),(7,10),(6,10),(9,10)]),
+    "cuonglucphu": lambda: phu([(6,4),(9,4),(6,8),(9,11)]),
+    "kimcangphu": lambda: phu([(6,5),(9,5),(9,10),(6,10),(6,5)]),
+    "thanhanhphu": lambda: phu([(9,3),(6,7),(9,7),(6,12)]),
+    "phithanphu": lambda:(P([(2,13),(5,6),(13,2),(11,9),(5,12)],c),L((2,14,12,3),W)),
+    "danhandan": lambda:(P([(1,8),(5,4),(10,4),(14,8),(10,11),(5,11)],W),E((5,5,10,10),c),E((7,7,8,8),K)),
+    "tihoachau": lambda:(E((3,4,12,13),c),P([(5,5),(8,1),(9,4),(11,3),(10,7)],(255,140,30,255)),E((5,7,7,9),W)),
+    "thuytucdan": lambda:(P([(8,1),(12,8),(11,13),(8,14),(5,13),(4,8)],c),L((6,9,6,11),W)),
+    "hothephu": lambda:(P([(2,2),(13,2),(12,9),(8,14),(3,9)],c),P([(5,4),(10,4),(10,8),(8,11),(5,8)],PA)),
+    "thanhtamdan": lambda:([E(b,c) for b in ((6,1,9,7),(1,6,7,9),(8,6,14,9),(6,8,9,14))],E((6,6,9,9),GD)),
+    "tich_coc": lambda:(P([(3,6),(12,6),(14,12),(12,14),(3,14),(1,12)],c),R((5,4,10,5),BR),P([(5,3),(8,1),(10,3)],toi)),
+    "phatmoc": lambda: sach([(8,4),(8,11),(8,5),(11,5),(11,7),(8,7)]),
+    "khaimach": lambda: sach([(6,6),(9,4),(11,6),(9,4),(9,11)]),
+    "linhnong": lambda: sach([(9,11),(9,5),(7,4),(9,7),(11,4)]),
+    "tramyeu": lambda: sach([(10,4),(6,9),(7,10),(5,8),(6,9),(5,11)]),
+    # hỗ trợ chế tạo
+    "khikhi": lambda: sach([(6,4),(11,4),(11,10),(6,10),(6,4)]),
+    "tubo": lambda:(P([(3,7),(6,3),(11,4),(13,9),(10,13),(4,12)],c),L([(6,4),(8,7),(7,9),(10,12)],W)),
+    "sacben": lambda:(L((4,11,12,3),c,3),L((5,10,12,3),W),L((2,9,7,14),GD,2),L((2,13,4,11),BR,2)),
+    "hieusuat": lambda:(L((3,13,11,5),BR,2),P([(4,2),(10,2),(14,6),(14,12),(12,7),(9,4)],c)),
+    "baoho": lambda:(P([(2,3),(6,2),(8,4),(10,2),(14,3),(14,7),(12,7),(12,14),(4,14),(4,7),(2,7)],c),L((8,5,8,13),GD)),
+    "truongton": lambda:(E((3,3,12,12),outline=c,width=3),E((6,0,9,3),W),E((6,6,9,9),GD)),
+    # nguyên liệu
+    "linhmoc": lambda:(P([(2,10),(10,2),(14,6),(6,14)],BR),E((1,9,7,15),PA),E((3,11,5,13),BR),L((8,7,11,4),c,2)),
+    "huyenthiet": lambda:(P([(1,11),(4,6),(12,6),(15,11),(13,13),(3,13)],(70,70,85,255)),P([(4,6),(12,6),(11,8),(5,8)],c)),
+    "linhthach": lambda:(P([(7,1),(10,5),(10,13),(5,13),(5,5)],c),P([(2,8),(5,10),(5,14),(2,13)],toi),P([(13,7),(10,10),(10,14),(13,13)],toi),L((7,3,7,11),W)),
+    "yeudan": lambda:(E((2,2,13,13),toi),E((4,4,11,11),c),L([(6,9),(8,6),(10,9)],K),E((5,4,6,5),W)),
+    "yeucot": lambda:(L((4,12,12,4),PA,3),[E(b,PA) for b in ((1,10,5,13),(3,12,6,15),(10,1,13,4),(12,3,15,6))],L((7,9,9,7),c,3)),
+    "linhdiep": lambda:(P([(2,13),(3,6),(8,2),(14,1),(13,7),(9,12)],c),L((1,14,12,3),toi)),
+    "linhto": lambda:(E((3,3,12,12),c),[L(x,W) for x in ((4,6,11,9),(5,11,11,5),(6,3,9,12))],R((2,1,13,2),BR),R((2,13,13,14),BR)),
+    "linhthuy": lambda:(R((6,1,9,2),BR),R((7,3,8,5),W),E((3,5,12,14),outline=W),E((4,8,11,13),c)),
+    "hoatinh": lambda:(P([(8,0),(11,5),(13,4),(13,10),(10,14),(5,14),(2,10),(4,5),(6,7)],c),P([(8,6),(10,10),(8,13),(6,10)],GD)),
+    "phuchi": lambda:(R((5,1,13,12),toi),R((3,3,11,14),PA),R((3,3,11,4),c),R((3,13,11,14),c)),
+    }
+    s[loai]()
+    # viền tối để nổi trên ô túi đồ
+    out=im.copy()
+    for x in range(16):
+        for y in range(16):
+            if im.getpixel((x,y))[3]==0 and any(0<=x+a<16 and 0<=y+b<16 and im.getpixel((x+a,y+b))[3] for a,b in ((1,0),(-1,0),(0,1),(0,-1))):
+                out.putpixel((x,y),K)
+    return out
+
+def ghi(p, obj):
+    os.makedirs(os.path.dirname(p),exist_ok=True); json.dump(obj,open(p,"w"),indent=1)
+
+txt=open(YML,encoding="utf-8").read()
+ids=re.findall(r"^  (\w+):$",txt,re.M)
+root="build-pack"; shutil.rmtree(root,ignore_errors=True)
+os.makedirs(root+"/assets/tutien/textures/item")
+for i in ids:
+    loai,t=i.rsplit("_",1)
+    ve(loai,TIER[int(t)-1]).save(f"{root}/assets/tutien/textures/item/{i}.png")
+    ghi(f"{root}/assets/tutien/models/item/{i}.json",{"parent":"minecraft:item/generated","textures":{"layer0":f"tutien:item/{i}"}})
+so={i:BASE+n+1 for n,i in enumerate(ids)}; het=BASE+len(ids)+1
+# 1.21.1 - 1.21.3
+ghi(root+"/assets/minecraft/models/item/paper.json",{"parent":"minecraft:item/generated","textures":{"layer0":"minecraft:item/paper"},
+  "overrides":[{"predicate":{"custom_model_data":so[i]},"model":f"tutien:item/{i}"} for i in ids]+[{"predicate":{"custom_model_data":het},"model":"minecraft:item/paper"}]})
+# 1.21.4+
+m=lambda x:{"type":"minecraft:model","model":x}
+ghi(root+"/assets/minecraft/items/paper.json",{"model":{"type":"minecraft:range_dispatch","property":"minecraft:custom_model_data","fallback":m("minecraft:item/paper"),
+  "entries":[{"threshold":so[i],"model":m(f"tutien:item/{i}")} for i in ids]+[{"threshold":het,"model":m("minecraft:item/paper")}]}})
+ghi(root+"/pack.mcmeta",{"pack":{"description":"TuTien - do custom","pack_format":34,"supported_formats":[34,99],"min_format":34,"max_format":99}})
+with zipfile.ZipFile("TuTien-resourcepack.zip","w",zipfile.ZIP_DEFLATED) as z:
+    for d,_,fs in os.walk(root):
+        for f in fs: z.write(os.path.join(d,f),os.path.relpath(os.path.join(d,f),root))
+# gắn số model vào vatpham.yml
+txt=re.sub(r"\n    model: \d+","",txt)
+def gan(k):
+    return f"  {k[1]}:\n{k[2]}    vat-lieu: PAPER\n    model: {so[k[1]]}\n"
+txt=re.sub(r"^  (\w+):\n(    ten: .*\n)    vat-lieu: \w+\n",gan,txt,flags=re.M)
+open(YML,"w",encoding="utf-8").write(txt)
+# ảnh xem trước: mỗi hàng 1 dòng vật phẩm, 10 phẩm
+rows=len(ids)//10; half=(rows+1)//2
+pv=Image.new("RGBA",(2*10*36+24,half*36),(55,55,60,255))
+for n,i in enumerate(ids):
+    r,col=divmod(n,10)
+    ic=Image.open(f"{root}/assets/tutien/textures/item/{i}.png").resize((32,32),Image.NEAREST)
+    pv.alpha_composite(ic,((r//half)*384+col*36+2,(r%half)*36+2))
+pv.save("/tmp/preview.png"); shutil.rmtree(root)
+print(len(ids))

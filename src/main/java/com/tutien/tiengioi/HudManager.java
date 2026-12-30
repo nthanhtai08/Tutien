@@ -135,7 +135,7 @@ public class HudManager {
         }
         List<String> moi = List.of(
                 "§7Tên: §f" + p.getName(),
-                "§7Cảnh giới: §a" + d.getStage().getDisplayName() + " " + d.getRank(),
+                "§7Cảnh giới: §a" + d.getRealmName() + " " + d.getRank(),
                 "§7Môn phái: §f" + (d.hasClass() ? d.getClassType().getDisplayName() : "chưa chọn"),
                 "§7Linh Khí: §b" + gon(d.getLinhKhi()) + "§7/§b" + gon(d.getMaxLinhKhi()),
                 "§7Chiến lực: §c" + gon(core.chienLuc(d)),

@@ -92,6 +92,7 @@ public class PlayerData {
         this.uuid = uuid; this.playerName = playerName;
         this.stage = CultivationStage.LUYEN_KHI;
         this.rank  = 1; this.linhKhi = 0;
+        setExtraBool("pham_nhan", true);
     }
 
     // ====== LINH KHI ======
@@ -146,6 +147,7 @@ public class PlayerData {
 
     /** Cộng/trừ Linh Khí trực tiếp không qua hệ số tốc độ (dùng cho Admin / hoàn trả / khấu trừ). */
     public void addRawLinhKhi(long amount) {
+        if (isPhamNhan()) return; // phàm nhân chưa hấp thụ được linh khí
         long max = getMaxLinhKhi();
         if (max > 0) {
             linhKhi = Math.max(0L, Math.min(max, linhKhi + amount));
@@ -165,7 +167,7 @@ public class PlayerData {
     }
 
     public boolean doBreakthrough() {
-        if (linhKhi < getMaxLinhKhi()) return false;
+        if (isPhamNhan() || linhKhi < getMaxLinhKhi()) return false;
         linhKhi -= getMaxLinhKhi();
         if (stage.hasNextRank(rank)) { rank++; }
         else {
@@ -371,7 +373,14 @@ public class PlayerData {
     public boolean hasDaoPath()     { return daoPath != null; }
 
     public CultivationStage getStage()      { return stage; }
-    public void setStage(CultivationStage s){ this.stage = s; }
+    public void setStage(CultivationStage s){ this.stage = s; setPhamNhan(false); }
+
+    // ====== PHÀM NHÂN (trước Luyện Khí) ======
+    public boolean isPhamNhan() { return Boolean.TRUE.equals(getExtraData().get("pham_nhan")); }
+    public void setPhamNhan(boolean v) { setExtraBool("pham_nhan", v); }
+    public String getRealmName() { return isPhamNhan() ? "Phàm Nhân" : stage.getDisplayName(); }
+    public String getRankDisplay() { return isPhamNhan() ? "" : stage.getRankName(rank); }
+    public String getRealmDisplay() { return isPhamNhan() ? "§7Phàm Nhân" : stage.getFullDisplay(rank); }
 
     public int  getRank()               { return rank; }
     public void setRank(int r)          { this.rank = Math.max(1, Math.min(stage != null ? stage.getMaxRank() : 9, r)); }

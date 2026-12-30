@@ -256,6 +256,15 @@ public class TuTienPlugin extends JavaPlugin {
             getLogger().info("[Hook] LuckPerms không tìm thấy — bỏ qua đồng bộ group/prefix/permission.");
         }
 
+        com.tutien.thanhthao.ThanhThaoManager thanhThao = new com.tutien.thanhthao.ThanhThaoManager(this);
+        getServer().getPluginManager().registerEvents(thanhThao, this);
+        getCommand("thanhthao").setExecutor(thanhThao);
+        getCommand("thanhthao").setTabCompleter(thanhThao);
+        sealManager = new com.tutien.an.SealManager(this);
+        com.tutien.an.SealListener sealListener = new com.tutien.an.SealListener(sealManager);
+        getServer().getPluginManager().registerEvents(sealListener, this);
+        getCommand("an").setExecutor(sealListener);
+        getCommand("an").setTabCompleter(sealListener);
         linhQua = new com.tutien.linhqua.LinhQua(this);
         getServer().getPluginManager().registerEvents(linhQua, this);
         hoPhap = new com.tutien.hophap.HoPhap(this);
@@ -267,6 +276,9 @@ public class TuTienPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(choDen, this);
         getCommand("choden").setExecutor(choDen);
         getCommand("choden").setTabCompleter(choDen);
+        com.tutien.vatpham.VatPhamManager vatPham = new com.tutien.vatpham.VatPhamManager(this, thanhThao);
+        getServer().getPluginManager().registerEvents(vatPham, this);
+        choDen.setVatPham(vatPham);
         mythicMobsHook = new MythicMobsHook(this);
         itemsAdderEffectHook = new com.tutien.hooks.ItemsAdderEffectHook(this);
 
@@ -281,6 +293,7 @@ public class TuTienPlugin extends JavaPlugin {
         // ── PlaceholderAPI hook ──
         if (getServer().getPluginManager().getPlugin("PlaceholderAPI") != null) {
             new com.tutien.hooks.TuTienPlaceholderExpansion(this).register();
+            com.tutien.an.SealPlaceholders.register(this, sealManager);
             getLogger().info("[Hook] ✅ PlaceholderAPI — 30 placeholder đã đăng ký.");
         } else {
             getLogger().info("[Hook] PlaceholderAPI không tìm thấy — bỏ qua.");
@@ -639,6 +652,7 @@ public class TuTienPlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (sealManager != null) sealManager.shutdown(); // trước dataManager.saveAll()
         if (tienGioi != null) tienGioi.shutdown(); // trước dataManager.saveAll()
         if (bachNgheManager != null) bachNgheManager.save();
         if (coDuyenManager != null) coDuyenManager.save();
@@ -706,6 +720,8 @@ public class TuTienPlugin extends JavaPlugin {
 
     private com.tutien.linhqua.LinhQua linhQua;
     private com.tutien.hophap.HoPhap hoPhap;
+    private com.tutien.an.SealManager sealManager;
+
     public com.tutien.linhqua.LinhQua getLinhQua() { return linhQua; }
     public com.tutien.hophap.HoPhap getHoPhap() { return hoPhap; }
 
