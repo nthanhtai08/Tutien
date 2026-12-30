@@ -281,6 +281,8 @@ commands:
     aliases: [tg]
 
 permissions:
+  tutien.fly:
+    default: op
   tutien.choden.admin:
     default: op
   tutien.item.admin:

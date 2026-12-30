@@ -113,9 +113,9 @@ world-boss:
   fixed-times: ["12:00", "20:00"]   # Chi dung khi spawn-mode: fixed-times
 
   world: "world"
-  x: 0.5
+  x: 1000.5      # cách xa điểm hồi sinh để người mới không bị boss chém
   y: 100
-  z: 0.5
+  z: 1000.5
   # Tu dong do xuong tim mat dat trong gan toa do tren, tranh spawn ket
   # trong khoi/lo lung giua khong khi.
   find-safe-ground: true
