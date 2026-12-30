@@ -51,15 +51,21 @@ jobs:
               versions = []
 
               for tag in tags:
-                  match = re.fullmatch(r"v(\d+)\.(\d+)\.(\d+)", tag)
+                  match = re.fullmatch(
+                      r"v(\d+)\.(\d+)\.(\d+)",
+                      tag
+                  )
 
                   if match:
-                      versions.append(tuple(map(int, match.groups())))
+                      versions.append(
+                          tuple(map(int, match.groups()))
+                      )
 
               if versions:
                   major, minor, patch = max(versions)
               else:
                   pom = ET.parse("pom.xml").getroot()
+
                   namespace = {
                       "m": "http://maven.apache.org/POM/4.0.0"
                   }
@@ -69,7 +75,10 @@ jobs:
                       namespaces=namespace
                   )
 
-                  major, minor, patch = map(int, current.split("."))
+                  major, minor, patch = map(
+                      int,
+                      current.split(".")
+                  )
 
               if (major, minor, patch) == (7, 20, 0):
                   major, minor, patch = 8, 0, 0
@@ -79,7 +88,9 @@ jobs:
               version = f"{major}.{minor}.{patch}"
 
           if not re.fullmatch(r"\d+\.\d+\.\d+", version):
-              raise ValueError(f"Invalid release version: {version}")
+              raise ValueError(
+                  f"Invalid release version: {version}"
+              )
 
           with open(
               os.environ["GITHUB_OUTPUT"],
@@ -104,7 +115,7 @@ jobs:
       - name: 📦 Upload Build Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ⚔️ TuTienPlugin-v${{ steps.ver.outputs.v }}
+          name: TuTienPlugin-v${{ steps.ver.outputs.v }}
           path: target/TuTienPlugin-*.jar
           if-no-files-found: error
           retention-days: 30
@@ -124,18 +135,28 @@ jobs:
           from pathlib import PurePosixPath
           from datetime import datetime, timezone
 
-          source = open("CHANGELOG.md", encoding="utf-8").read()
+          source = open(
+              "CHANGELOG.md",
+              encoding="utf-8"
+          ).read()
 
           start_marker = "<!-- release-notes:start -->"
           end_marker = "<!-- release-notes:end -->"
 
-          if source.count(start_marker) != 1 or source.count(end_marker) != 1:
+          if (
+              source.count(start_marker) != 1
+              or source.count(end_marker) != 1
+          ):
               raise ValueError(
                   "CHANGELOG.md must contain exactly one release-notes marker pair"
               )
 
-          notes = source.split(start_marker, 1)[1].split(
-              end_marker, 1
+          notes = source.split(
+              start_marker,
+              1
+          )[1].split(
+              end_marker,
+              1
           )[0].strip()
 
           if not notes:
@@ -145,24 +166,45 @@ jobs:
 
           before = os.environ.get("PUSH_BEFORE", "")
           head = os.environ["HEAD_SHA"]
+
           commits = []
 
-          if os.environ.get("EVENT_NAME") == "push" and before and set(before) != {"0"}:
+          if (
+              os.environ.get("EVENT_NAME") == "push"
+              and before
+              and set(before) != {"0"}
+          ):
               base = subprocess.run(
-                  ["git", "cat-file", "-e", f"{before}^{{commit}}"],
+                  [
+                      "git",
+                      "cat-file",
+                      "-e",
+                      f"{before}^{{commit}}"
+                  ],
                   stdout=subprocess.DEVNULL,
                   stderr=subprocess.DEVNULL
               )
 
               if base.returncode == 0:
                   commits = subprocess.check_output(
-                      ["git", "rev-list", "--reverse", f"{before}..{head}"],
+                      [
+                          "git",
+                          "rev-list",
+                          "--reverse",
+                          f"{before}..{head}"
+                      ],
                       text=True
                   ).splitlines()
 
           if not commits:
               commits = subprocess.check_output(
-                  ["git", "log", "-10", "--format=%H", head],
+                  [
+                      "git",
+                      "log",
+                      "-10",
+                      "--format=%H",
+                      head
+                  ],
                   text=True
               ).splitlines()
 
@@ -170,23 +212,37 @@ jobs:
 
           for sha in commits[-10:]:
               subject = subprocess.check_output(
-                  ["git", "show", "-s", "--format=%s", sha],
+                  [
+                      "git",
+                      "show",
+                      "-s",
+                      "--format=%s",
+                      sha
+                  ],
                   text=True
               ).strip()
 
               paths = subprocess.check_output(
                   [
-                      "git", "diff-tree",
-                      "--root", "--no-commit-id",
-                      "--name-only", "-r", "-m", sha
+                      "git",
+                      "diff-tree",
+                      "--root",
+                      "--no-commit-id",
+                      "--name-only",
+                      "-r",
+                      "-m",
+                      sha
                   ],
                   text=True
               ).splitlines()
 
-              paths = sorted(set(path for path in paths if path))
+              paths = sorted(
+                  set(path for path in paths if path)
+              )
 
               changed = [
-                  path for path in paths
+                  path
+                  for path in paths
                   if PurePosixPath(path).name.casefold()
                   not in {"readme", "readme.md"}
               ]
@@ -195,36 +251,46 @@ jobs:
                   continue
 
               if not changed:
-                  changed = ["không có danh sách file thay đổi"]
+                  changed = [
+                      "không có danh sách file thay đổi"
+                  ]
 
               shown = ", ".join(
-                  f"`{path}`" for path in changed[:5]
+                  f"`{path}`"
+                  for path in changed[:5]
               )
 
               if len(changed) > 5:
-                  shown += f", và {len(changed) - 5} file khác"
+                  shown += (
+                      f", và {len(changed) - 5} file khác"
+                  )
 
               commit_url = (
                   f"https://github.com/"
-                  f"{os.environ['GITHUB_REPOSITORY']}/commit/{sha}"
+                  f"{os.environ['GITHUB_REPOSITORY']}"
+                  f"/commit/{sha}"
               )
 
               entries.append(
-                  f"- **{subject}** (`{sha[:7]}`) — {commit_url}\n"
-                  f"  Files: {shown}"
+                  f"### 🔹 {subject}\n\n"
+                  f"🆔 Commit: `{sha[:7]}`\n\n"
+                  f"🔗 {commit_url}\n\n"
+                  f"📁 Files: {shown}"
               )
 
           changelog = (
               f"# ⚔️ TuTienPlugin v{os.environ['VERSION']}\n\n"
+              f"## ✨ Nội dung cập nhật\n\n"
               f"{notes}"
           )
 
           if entries:
               changelog += (
-                  f"\n\n---\n\n"
-                  f"## 📌 Commit mới — "
+                  f"\n\n"
+                  f"## 📋 Lịch sử cập nhật\n\n"
+                  f"📅 Ngày: "
                   f"{datetime.now(timezone.utc).date()}\n\n"
-                  + "\n".join(entries)
+                  + "\n\n".join(entries)
               )
 
           with open(
@@ -240,7 +306,8 @@ jobs:
               encoding="utf-8"
           ) as output:
               output.write(
-                  f"has_changes={'true' if entries else 'false'}\n"
+                  f"has_changes="
+                  f"{'true' if entries else 'false'}\n"
               )
           PY
 
@@ -259,7 +326,10 @@ jobs:
       - name: 📚 Publish Maven Package
         if: startsWith(github.ref, 'refs/tags/v')
         continue-on-error: true
-        run: mvn -B deploy -s ${{ github.workspace }}/settings.xml -DskipTests
+        run: >
+          mvn -B deploy
+          -s ${{ github.workspace }}/settings.xml
+          -DskipTests
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -277,10 +347,13 @@ jobs:
 
           if before and set(before) != {"0"}:
               changes_url = (
-                  f"https://github.com/{repo}/compare/{before}...{sha}"
+                  f"https://github.com/{repo}/compare/"
+                  f"{before}...{sha}"
               )
           else:
-              changes_url = f"https://github.com/{repo}/commit/{sha}"
+              changes_url = (
+                  f"https://github.com/{repo}/commit/{sha}"
+              )
 
           release_url = (
               f"https://github.com/{repo}/releases/tag/v{version}"
@@ -304,13 +377,14 @@ jobs:
                               "content": (
                                   "# ⚔️ TuTienPlugin "
                                   f"v{version}\n"
-                                  "### ✨ New Update Available"
+                                  "### ✨ New Update Available\n"
+                                  "Một phiên bản mới đã được hoàn thành!"
                               )
                           },
                           {
                               "type": 14,
                               "divider": True,
-                              "spacing": 1
+                              "spacing": 2
                           },
                           {
                               "type": 10,
@@ -322,20 +396,29 @@ jobs:
                           {
                               "type": 14,
                               "divider": True,
-                              "spacing": 1
+                              "spacing": 2
                           },
                           {
                               "type": 10,
                               "content": (
+                                  "## 📦 Thông tin bản build\n\n"
                                   "⚙️ **Build Status:** Successful\n"
                                   "📦 **Artifact:** TuTienPlugin.jar\n"
+                                  "☕ **Java:** 21\n"
                                   "🌐 **Platform:** GitHub Actions"
                               )
                           },
                           {
                               "type": 14,
                               "divider": True,
-                              "spacing": 1
+                              "spacing": 2
+                          },
+                          {
+                              "type": 10,
+                              "content": (
+                                  "### 🔗 Liên kết hữu ích\n"
+                                  "Xem chi tiết commit hoặc tải bản phát hành mới nhất bên dưới."
+                              )
                           },
                           {
                               "type": 1,
@@ -359,9 +442,16 @@ jobs:
               ]
           }
 
-          with open("payload.json", "w", encoding="utf-8") as file:
-              json.dump(payload, file, ensure_ascii=False)
-
+          with open(
+              "payload.json",
+              "w",
+              encoding="utf-8"
+          ) as file:
+              json.dump(
+                  payload,
+                  file,
+                  ensure_ascii=False
+              )
           PY
 
           curl --fail-with-body --silent --show-error \
