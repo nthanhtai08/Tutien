@@ -211,7 +211,7 @@ public class BreakthroughManager implements Listener {
 
     public void startThienDinh(Player player, PlayerData data) {
         if (data.isPhamNhan()) {
-            player.sendMessage(plugin.prefix() + "§cPhàm Nhân chưa thể đột phá. Luyện 1 nghề đến cấp 100 (/thanhthao).");
+            player.sendMessage(plugin.prefix() + "§cPhàm Nhân chưa thể đột phá. Cần tổng 100 điểm thành thạo các nghề (/thanhthao).");
             return;
         }
         if (autoRankUp(player, data)) return;
@@ -286,7 +286,7 @@ public class BreakthroughManager implements Listener {
 
     public void startBreakthroughTrial(Player player, PlayerData data) {
         if (data.isPhamNhan()) {
-            player.sendMessage(plugin.prefix() + "§cPhàm Nhân chưa thể đột phá. Luyện 1 nghề đến cấp 100 (/thanhthao).");
+            player.sendMessage(plugin.prefix() + "§cPhàm Nhân chưa thể đột phá. Cần tổng 100 điểm thành thạo các nghề (/thanhthao).");
             return;
         }
         if (autoRankUp(player, data)) return;

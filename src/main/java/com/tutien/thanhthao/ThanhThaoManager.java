@@ -84,21 +84,39 @@ public class ThanhThaoManager implements Listener, CommandExecutor, TabCompleter
         for (int i = cu; i < lvMoi; i++) hp += min + ThreadLocalRandom.current().nextDouble() * Math.max(0, max - min);
         d.setExtraInt("tt_" + n.id + "_lv", lvMoi);
         d.setExtraDouble("tt_" + n.id + "_hp", hp);
-        p.sendMessage(plugin.prefix() + "§a" + n.ten + " lên cấp §f" + lvMoi + "§a! (+1 điểm thành thạo)");
+        p.sendMessage(plugin.prefix() + "§a" + n.ten + " lên cấp §f" + lvMoi + "§a! (+1 điểm thành thạo, tổng " + tong(d) + "/" + diemDotPha() + ")");
         for (int i = 0; i < Nghe.MOC.length; i++) {
             if (cu < Nghe.MOC[i] && lvMoi >= Nghe.MOC[i]) {
                 p.sendMessage("§6✦ Mở kỹ năng: §e" + n.kyNang[i]);
                 p.playSound(p.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 1f, 1f);
             }
         }
-        if (d.isPhamNhan() && lvMoi >= diemDotPha()) {
-            d.setPhamNhan(false);
-            d.setRank(1);
-            plugin.getCombatListener().updatePlayerStats(p, d);
-            plugin.getBreakthroughManager().syncLuckPerms(p, d);
-            p.sendTitle("§b§lNHẬP ĐẠO", "§fPhàm Nhân → " + d.getRealmDisplay(), 10, 80, 20);
-            Bukkit.broadcastMessage(plugin.prefix() + "§e" + p.getName() + " §ađã lấy " + n.ten + " nhập đạo, thoát khỏi phàm thai!");
-        }
+        kiemTraNhapDao(p);
+    }
+
+    /** Tổng cấp của cả 5 nghề, ví dụ Đốn Gỗ 20 + Săn Quái 27 = 47. */
+    public int tong(PlayerData d) {
+        int tong = 0;
+        for (Nghe n : Nghe.values()) tong += cap(d, n);
+        return tong;
+    }
+
+    private void kiemTraNhapDao(Player p) {
+        PlayerData d = data(p);
+        if (!d.isPhamNhan() || tong(d) < diemDotPha()) return;
+        d.setPhamNhan(false);
+        d.setRank(1);
+        plugin.getCombatListener().updatePlayerStats(p, d);
+        plugin.getBreakthroughManager().syncLuckPerms(p, d);
+        p.sendTitle("§b§lNHẬP ĐẠO", "§fPhàm Nhân → " + d.getRealmDisplay(), 10, 80, 20);
+        Bukkit.broadcastMessage(plugin.prefix() + "§e" + p.getName() + " §ađã đủ " + diemDotPha() + " điểm thành thạo, thoát khỏi phàm thai!");
+    }
+
+    /** Người đã đủ tổng điểm từ trước bản cập nhật được nhập đạo khi vào server. */
+    @EventHandler
+    public void onJoin(org.bukkit.event.player.PlayerJoinEvent e) {
+        Player p = e.getPlayer();
+        Bukkit.getScheduler().runTaskLater(plugin, () -> { if (p.isOnline()) kiemTraNhapDao(p); }, 60L);
     }
 
     // ================= BUFF KHI CẦM DỤNG CỤ =================
@@ -476,14 +494,16 @@ public class ThanhThaoManager implements Listener, CommandExecutor, TabCompleter
         }
         if (!(s instanceof Player p)) return true;
         PlayerData d = data(p);
+        kiemTraNhapDao(p);
         p.sendMessage("§6§l== Thành Thạo == §7Cảnh giới: " + d.getRealmDisplay());
+        p.sendMessage("§eTổng thành thạo: §f" + tong(d) + "/" + diemDotPha());
         for (Nghe n : Nghe.values()) {
             int lv = cap(d, n);
             p.sendMessage("§a" + n.ten + " §fcấp " + lv + " §7(" + d.getExtraInt("tt_" + n.id + "_exp", 0) + "/" + expMoiCap() + ")");
             for (int i = 0; i < Nghe.MOC.length; i++)
                 if (lv >= Nghe.MOC[i]) p.sendMessage("  §e✦ " + n.kyNang[i]);
         }
-        if (d.isPhamNhan()) p.sendMessage("§7Đưa 1 nghề bất kỳ lên cấp §f" + diemDotPha() + " §7để nhập đạo.");
+        if (d.isPhamNhan()) p.sendMessage("§7Cần tổng §f" + diemDotPha() + " §7điểm (cộng cả 5 nghề) để nhập đạo.");
         return true;
     }
 

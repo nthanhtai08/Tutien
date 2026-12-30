@@ -276,6 +276,9 @@ public class TuTienPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(choDen, this);
         getCommand("choden").setExecutor(choDen);
         getCommand("choden").setTabCompleter(choDen);
+        com.tutien.vatpham.VatPhamManager vatPham = new com.tutien.vatpham.VatPhamManager(this, thanhThao);
+        getServer().getPluginManager().registerEvents(vatPham, this);
+        choDen.setVatPham(vatPham);
         mythicMobsHook = new MythicMobsHook(this);
         itemsAdderEffectHook = new com.tutien.hooks.ItemsAdderEffectHook(this);
 

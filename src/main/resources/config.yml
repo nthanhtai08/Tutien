@@ -2196,7 +2196,7 @@ ho-phap:
 thanh-thao:
   exp-moi-cap: 100
   cap-toi-da: 100
-  diem-pham-nhan-dot-pha: 100   # cấp nghề cần để thoát Phàm Nhân (test nhanh: để 2)
+  diem-pham-nhan-dot-pha: 100   # TỔNG cấp 5 nghề cần để thoát Phàm Nhân (test nhanh: để 2)
   cong-moi-cap: 0.01            # +1% sát thương mỗi cấp
   mau-moi-cap-min: 1            # % máu tối đa mỗi cấp
   mau-moi-cap-max: 3
