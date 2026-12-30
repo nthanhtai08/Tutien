@@ -58,7 +58,7 @@ public class TienGioi implements Listener, TabExecutor {
     /** Shift + F: đổi ẩn / thu gọn / mở bảng xếp hạng (không đụng phím F của vũ khí kỹ năng). */
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onSwapHand(PlayerSwapHandItemsEvent e) {
-        if (!e.getPlayer().isSneaking()) return;
+        if (e.isCancelled() || !e.getPlayer().isSneaking()) return;
         e.setCancelled(true);
         hud.doiCheDo(e.getPlayer());
     }

@@ -279,6 +279,17 @@ public class TuTienPlugin extends JavaPlugin {
         com.tutien.vatpham.VatPhamManager vatPham = new com.tutien.vatpham.VatPhamManager(this, thanhThao);
         getServer().getPluginManager().registerEvents(vatPham, this);
         choDen.setVatPham(vatPham);
+<<<<<<< Updated upstream
+=======
+        dongMau = new com.tutien.dongmau.DongMauManager(this);
+        getServer().getPluginManager().registerEvents(dongMau, this);
+        for (String lenh : new String[]{"thuctinhdongmau", "menudongmau", "testdongmau"})
+            getCommand(lenh).setExecutor(dongMau);
+        com.tutien.dongmau.DongMau dongMau = new com.tutien.dongmau.DongMau(this);
+        getServer().getPluginManager().registerEvents(dongMau, this);
+        getCommand("thuctinhdongmau").setExecutor(dongMau);
+        getCommand("menudongmau").setExecutor(dongMau);
+>>>>>>> Stashed changes
         mythicMobsHook = new MythicMobsHook(this);
         itemsAdderEffectHook = new com.tutien.hooks.ItemsAdderEffectHook(this);
 
@@ -721,7 +732,10 @@ public class TuTienPlugin extends JavaPlugin {
     private com.tutien.linhqua.LinhQua linhQua;
     private com.tutien.hophap.HoPhap hoPhap;
     private com.tutien.an.SealManager sealManager;
+<<<<<<< Updated upstream
 
+=======
+>>>>>>> Stashed changes
     public com.tutien.linhqua.LinhQua getLinhQua() { return linhQua; }
     public com.tutien.hophap.HoPhap getHoPhap() { return hoPhap; }
 
@@ -731,6 +745,8 @@ public class TuTienPlugin extends JavaPlugin {
     public com.tutien.coduyen.CoDuyenManager getCoDuyenManager() { return coDuyenManager; }
     public SkillManager         getSkillManager()        { return skillManager; }
     public PassiveSkillManager  getPassiveSkillManager() { return passiveSkillManager; }
+    private com.tutien.dongmau.DongMauManager dongMau;
+    public com.tutien.dongmau.DongMauManager getDongMau() { return dongMau; }
     public SkillItemManager     getSkillItemManager()    { return skillItemManager; }
     public CombatListener       getCombatListener()      { return combatListener; }
     public BreakthroughManager  getBreakthroughManager() { return breakthroughManager; }

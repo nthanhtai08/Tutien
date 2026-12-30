@@ -9,6 +9,19 @@ depend: []
 softdepend: [floodgate, Geyser-Spigot, LuckPerms, Vault, WorldEdit, WorldGuard, GriefPrevention, PlaceholderAPI, BetterHud, MythicMobs, AuraSkills, SimplePets, ItemsAdder, Citizens]
 
 commands:
+<<<<<<< Updated upstream
+=======
+  thuctinhdongmau:
+    description: "Thức tỉnh dòng máu"
+  menudongmau:
+    description: "Xem 8 kỹ năng dòng máu"
+  testdongmau:
+    description: "Admin: lên cấp tối đa để thử"
+  thuctinhdongmau:
+    description: Thức tỉnh huyết mạch
+  menudongmau:
+    description: Xem kỹ năng huyết mạch
+>>>>>>> Stashed changes
   an:
     description: "Hệ thống Ấn"
     aliases: [seal, andao]
@@ -17,7 +30,10 @@ commands:
     description: "Xem điểm thành thạo nghề"
     aliases: [tt_nghe, nghe]
     usage: "/thanhthao [set <nghề> <cấp> [người chơi]]"
+<<<<<<< Updated upstream
 
+=======
+>>>>>>> Stashed changes
   hophap:
     description: "Mời Hộ Pháp độ kiếp"
     usage: "/hophap [tên|dongy|tuchoi|npc]"
