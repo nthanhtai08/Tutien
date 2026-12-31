@@ -289,6 +289,7 @@ public class TuTienPlugin extends JavaPlugin {
         getCommand("thuctinhdongmau").setExecutor(dongMauCore);
         getCommand("menudongmau").setExecutor(dongMauCore);
         getCommand("dongmauadmin").setExecutor(dongMauCore);
+        getCommand("catbohuyetmach").setExecutor(dongMauCore);
         mythicMobsHook = new MythicMobsHook(this);
         itemsAdderEffectHook = new com.tutien.hooks.ItemsAdderEffectHook(this);
 

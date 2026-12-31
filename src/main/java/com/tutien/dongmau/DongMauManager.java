@@ -77,6 +77,11 @@ public class DongMauManager implements Listener, CommandExecutor {
         d.setExtraInt("dm_exp", cap >= CAP_MAX ? 0 : co);
     }
 
+    private boolean laAdrenaline(Player p) {
+        return Adrenaline.ID.equals(p.getPersistentDataContainer()
+                .get(new NamespacedKey(plugin, "dongmau"), PersistentDataType.STRING));
+    }
+
     /** Các dòng thêm vào bảng thông tin bên phải. */
     public List<String> dongThongTin(PlayerData d) {
         if (!thucTinh(d)) return List.of();
@@ -231,6 +236,7 @@ public class DongMauManager implements Listener, CommandExecutor {
             int percent = Math.round(progress * 100);
             String dongMau = thucTinh(d)
                     ? "§b❄ Dòng máu: Băng Giá §7cấp " + cap(d)
+                    : laAdrenaline(p) ? "§c⚡ Dòng máu: Adrenaline"
                     : "§7Dòng máu: Chưa thức tỉnh";
             String tuVi = d.isPhamNhan()
                     ? "§8| §aTu vi: §7Phàm Nhân"

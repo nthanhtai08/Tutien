@@ -19,6 +19,9 @@ commands:
     description: Thức tỉnh huyết mạch
   menudongmau:
     description: Xem kỹ năng huyết mạch
+  catbohuyetmach:
+    description: "Cắt bỏ huyết mạch (chết và mất tất cả tiến trình dòng máu)"
+    usage: "/catbohuyetmach xacnhan"
   an:
     description: "Hệ thống Ấn"
     aliases: [seal, andao]

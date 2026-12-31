@@ -118,19 +118,13 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
     public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
         if (cmd.getName().equalsIgnoreCase("dongmauadmin")) return lenhAdmin(sender, args);
         if (!(sender instanceof Player p)) { sender.sendMessage("Chỉ dùng trong game."); return true; }
+        if (cmd.getName().equalsIgnoreCase("catbohuyetmach")) {
+            catBo(p, args);
+            return true;
+        }
         if (cmd.getName().equalsIgnoreCase("menudongmau")) {
             if (adrenaline.co(p) && !coBang(p)) adrenaline.moMenu(p);
             else moMenu(p);
-            return true;
-        }
-        if (args.length > 0 && args[0].equalsIgnoreCase("huy")) {
-            if (!adrenaline.co(p) && !coBang(p)) p.sendMessage("§cBạn chưa thức tỉnh dòng máu nào.");
-            else if (args.length < 2 || !args[1].equalsIgnoreCase("xacnhan"))
-                p.sendMessage("§eHủy sẽ MẤT HẾT tiến trình và đồ dòng máu. Gõ §f/thuctinhdongmau huy xacnhan");
-            else {
-                xoaDongMau(p);
-                p.sendMessage("§aĐã hủy dòng máu và thu hồi đồ. Thức tỉnh lại: §f/thuctinhdongmau");
-            }
             return true;
         }
         if (adrenaline.co(p)) { p.sendMessage("§cBạn đã mang dòng máu Adrenaline. Xem /menudongmau"); return true; }
@@ -139,6 +133,25 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
         else if (args.length > 0 && args[0].equalsIgnoreCase(BLOODLINE_ID)) thucTinhBang(p);
         else moChonMau(p);
         return true;
+    }
+
+    /** Cắt bỏ huyết mạch: mất toàn bộ tiến trình, đồ dòng máu và phải chết. */
+    private void catBo(Player p, String[] args) {
+        if (!adrenaline.co(p) && !coBang(p)) {
+            p.sendMessage("§cBạn chưa có huyết mạch nào.");
+            return;
+        }
+        if (args.length < 1 || !args[0].equalsIgnoreCase("xacnhan")) {
+            p.sendMessage("§4§lCẢNH BÁO: §cBạn sẽ CHẾT và MẤT HẾT tiến trình, đồ huyết mạch.");
+            p.sendMessage("§eGõ §f/catbohuyetmach xacnhan §eđể tiếp tục.");
+            return;
+        }
+        xoaDongMau(p);
+        p.getWorld().spawnParticle(Particle.DUST, p.getLocation().add(0, 1, 0), 200, 0.5, 1, 0.5, 0,
+                new Particle.DustOptions(Color.fromRGB(150, 0, 0), 2f));
+        p.playSound(p.getLocation(), Sound.ENTITY_WARDEN_HEARTBEAT, 2f, 0.5f);
+        p.setHealth(0);
+        p.sendMessage("§7Huyết mạch đã bị cắt bỏ. Thức tỉnh lại: §f/thuctinhdongmau");
     }
 
     private static final class ChonMau implements InventoryHolder {
@@ -152,7 +165,7 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
         luaChon(m.inv, 11, 920001, "§b§lBăng Giá",
                 "§74 chiêu băng, mở dần theo lượt dùng.", "§7Luyện thêm sát thương bằng khối băng.");
         luaChon(m.inv, 15, 920030, "§c§lAdrenaline",
-                "§7Bộc phát tốc độ, sức mạnh, kháng.", "§7Vòng đỏ đánh mọi kẻ địch quanh bạn.");
+                "§74 chiêu chủ động, 4 bị động.", "§7Thức tỉnh, Hắc Thiểm, cận chiến cuồng bạo.");
         p.openInventory(m.inv);
     }
 
@@ -234,6 +247,7 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
                 || so2 == null || so2 < 0 || so2 > MAX_THONG_THAO)) return huongDan(sender);
         if (lenh.equals("cap") && (so1 == null || so1 < 1 || so1 > 10)) return huongDan(sender);
 
+        if (adrenaline.co(target)) xoaDongMau(target);
         dongBoTrangThai(target); // mọi lệnh còn lại đều thức tỉnh trước
         switch (lenh) {
             case "max" -> {
@@ -280,6 +294,7 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
             d.setExtraBool("dm_bang", false);
             d.setExtraInt("dm_cap", 0);
             d.setExtraInt("dm_exp", 0);
+            d.setExtraInt("dm_chon", 0);
         }
         p.closeInventory();
         luyenMau.dung(p.getUniqueId());
@@ -293,7 +308,9 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
     }
 
     private boolean laDoDongMau(ItemStack i) {
-        return getSkillItemIndex(i) != null || luyenMau.laCongCu(i) || adrenaline.laChieu(i);
+        return getSkillItemIndex(i) != null || luyenMau.laCongCu(i) || adrenaline.laChieu(i)
+                || (i != null && i.hasItemMeta() && i.getItemMeta().getPersistentDataContainer()
+                .has(new NamespacedKey(plugin, "bang_tam"), PersistentDataType.BYTE));
     }
 
     private boolean huongDan(CommandSender s) {
@@ -314,7 +331,7 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
     @Override
     public List<String> onTabComplete(CommandSender sender, Command cmd, String alias, String[] args) {
         if (cmd.getName().equalsIgnoreCase("thuctinhdongmau") && args.length == 1)
-            return java.util.stream.Stream.of(BLOODLINE_ID, Adrenaline.ID, "huy")
+            return java.util.stream.Stream.of(BLOODLINE_ID, Adrenaline.ID)
                     .filter(x -> x.startsWith(args[0].toLowerCase())).toList();
         if (!cmd.getName().equalsIgnoreCase("dongmauadmin") || !sender.hasPermission("tutien.admin")) return List.of();
         List<String> goiY = switch (args.length) {

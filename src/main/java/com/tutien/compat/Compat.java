@@ -12,6 +12,7 @@ public final class Compat {
     public static final Attribute MAX_HEALTH = attr("max_health", "generic.max_health");
     public static final Attribute ATTACK_DAMAGE = attr("attack_damage", "generic.attack_damage");
     public static final Attribute MOVEMENT_SPEED = attr("movement_speed", "generic.movement_speed");
+    public static final Attribute ATTACK_SPEED = attr("attack_speed", "generic.attack_speed");
     public static final Attribute ARMOR = attr("armor", "generic.armor");
     public static final Attribute ARMOR_TOUGHNESS = attr("armor_toughness", "generic.armor_toughness");
     public static final Attribute KNOCKBACK_RESISTANCE = attr("knockback_resistance", "generic.knockback_resistance");
