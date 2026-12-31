@@ -3,7 +3,8 @@
 
 ## Ghi chú cho bản phát hành kế tiếp
 <!-- release-notes:start -->
-- Băng Tiễn thành thương băng phát nổ: hất văng, đóng băng, suy yếu; bán kính nổ 2.5/3.7/4.9/6.1 ô theo dạng tiến hóa, hiệu ứng hạt dày hơn.
+- Băng Tiễn tụ 3 giây thành mũi tên băng lớn dần (vẫn ngắm được), đuôi hạt khi bay, nổ làm khối văng lên (không phá địa hình).
+- Giết mob bằng Băng Tiễn, Sương Bộc hoặc Tuyệt Đối Linh Độ: chiêu đó +0.5 sát thương vĩnh viễn, không giới hạn.
 <!-- release-notes:end -->
 
 ## TuTienPlugin v7.16.7 — 2026-12-30

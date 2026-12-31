@@ -196,7 +196,10 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
         pdc.remove(key);
         pdc.remove(totalUsesKey(BLOODLINE_ID));
         pdc.remove(unlockedKey(BLOODLINE_ID));
-        for (int i = 0; i < TEN.length; i++) pdc.remove(masteryKey(BLOODLINE_ID, i));
+        for (int i = 0; i < TEN.length; i++) {
+            pdc.remove(masteryKey(BLOODLINE_ID, i));
+            pdc.remove(killKey(i));
+        }
         PlayerData d = plugin.getDataManager().get(p);
         if (d != null) {
             d.setExtraBool("dm_bang", false);
@@ -545,7 +548,7 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
 
     private String dongSatThuong(Player p, int skill) {
         return SAT_THUONG[skill] == 0 ? "§7Bất tử: §b" + BAT_TU_GIAY[dangTienHoa(thongThao(p, skill))] + " giây"
-                : "§7Sát thương: §c" + Math.round(SAT_THUONG[skill] * heSo(p, skill) * 10) / 10.0;
+                : "§7Sát thương: §c" + Math.round(dame(p, skill) * 10) / 10.0 + " §7(mob đã giết: " + soGiet(p, skill) + ")";
     }
 
     @EventHandler
@@ -579,9 +582,9 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
                 int radius = 5 + form;
                 no(p, radius, form);
                 BangVfx.suongBoc(plugin, p, radius, form);
-                double st = SAT_THUONG[1] * heSo(p, 1);
+                double st = dame(p, 1);
                 for (LivingEntity t : quanh(p, radius))
-                    trungDon(p, t, st, 3, 3, form);
+                    danhChieu(p, t, 1, st, 3, 3, form);
             }
             case 2 -> {
                 int seconds = BAT_TU_GIAY[form];
@@ -596,11 +599,11 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
                 int radius = 8 + form;
                 no(p, radius, form);
                 BangVfx.linhVuc(plugin, p, radius, form);
-                double st = SAT_THUONG[3] * heSo(p, 3);
+                double st = dame(p, 3);
                 for (LivingEntity t : quanh(p, radius))
                 {
                     BangVfx.gaiBang(plugin, t, form);
-                    trungDon(p, t, st, 6, 3, form);
+                    danhChieu(p, t, 3, st, 6, 3, form);
                 }
             }
         }
@@ -633,17 +636,30 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
     }
 
     private void bangTien(Player p, int form, LivingEntity chon) {
-        LivingEntity muc = chon;
-        if (muc == null) { // không bấm trực tiếp: khóa mục tiêu đang ngắm
-            Location mat = p.getEyeLocation();
-            var kq = p.getWorld().rayTrace(mat, mat.getDirection(), 32, FluidCollisionMode.NEVER, true, 0.6,
-                    en -> en != p && en instanceof LivingEntity l && hopLe(p, l));
-            if (kq != null && kq.getHitEntity() instanceof LivingEntity l) muc = l;
-        }
-        double st = SAT_THUONG[0] * heSo(p, 0);
-        BangVfx.cong(plugin, p.getEyeLocation().add(p.getEyeLocation().getDirection()),
-                p.getEyeLocation().getDirection(), form);
-        BangThuong.phong(plugin, p, muc, form, l -> hopLe(p, l), (cho, dich) -> phatNo(p, cho, dich, st, form));
+        double st = dame(p, 0);
+        p.sendActionBar("§bĐang tụ Băng Tiễn... 3 giây");
+        BangThuong.phong(plugin, p, form, l -> hopLe(p, l), (cho, dich) -> phatNo(p, cho, dich, st, form));
+    }
+
+    private NamespacedKey killKey(int skill) {
+        return new NamespacedKey(plugin, "dm_bang_skill_" + skill + "_kills");
+    }
+
+    private int soGiet(Player p, int skill) {
+        return p.getPersistentDataContainer().getOrDefault(killKey(skill), PersistentDataType.INTEGER, 0);
+    }
+
+    /** Sát thương = gốc x thông thạo + 0.5 cho mỗi mob đã giết bằng chiêu đó (không giới hạn). */
+    private double dame(Player p, int skill) {
+        return SAT_THUONG[skill] * heSo(p, skill) + 0.5 * soGiet(p, skill);
+    }
+
+    private void danhChieu(Player p, LivingEntity t, int skill, double st, int cham, int giay, int form) {
+        if (t.isDead() || t.getHealth() <= 0) return;
+        trungDon(p, t, st, cham, giay, form);
+        if (!(t instanceof Player) && !(t instanceof org.bukkit.entity.ArmorStand)
+                && (t.isDead() || t.getHealth() <= 0))
+            p.getPersistentDataContainer().set(killKey(skill), PersistentDataType.INTEGER, soGiet(p, skill) + 1);
     }
 
     /** Nổ Băng Thương: sát thương lan, hất văng, đóng băng và suy yếu. */
@@ -654,7 +670,7 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
         for (var en : tam.getWorld().getNearbyEntities(tam, banKinh, banKinh, banKinh)) {
             if (!(en instanceof LivingEntity t) || t == p || !hopLe(p, t)) continue;
             if (giap.getOrDefault(t.getUniqueId(), 0L) > System.currentTimeMillis()) continue; // đang bất tử
-            trungDon(p, t, t == trucTiep ? st : st * 0.6, 2, 3, form);
+            danhChieu(p, t, 0, t == trucTiep ? st : st * 0.6, 2, 3, form);
             hieuUng(t, "weakness", 1 + form / 2, 4 + form);
             // vượt ngưỡng đóng băng: màn hình phủ tuyết và run như lún trong tuyết
             t.setFreezeTicks(t.getMaxFreezeTicks() + 60 + form * 40);
