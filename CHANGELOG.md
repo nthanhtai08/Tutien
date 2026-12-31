@@ -11,4 +11,4 @@
 - Thêm trận pháp khi tung chiêu.
 - Vật phẩm 5 hệ (/he) chuyển từ ItemsAdder sang resource pack TuTien (CustomModelData 930001–930005), không cần ItemsAdder để có texture. Gõ /he để lấy lại đồ mới.
 - Người chơi tự kiếm đồ 5 hệ: quái thù địch có 20% rơi mảnh nguyên tố (không tính quái lồng spawn); mỗi 5 phút có 15% một mảnh xuất hiện trên mặt đất gần người chơi. Gom 32 mảnh cùng hệ rồi chuột phải để ghép.
-<!-- release-notes:end -->
+- Menu Dòng Máu có nút lấy Khối Băng Luyện Máu: ngồi lên và cầm chiêu, mỗi 0,5 giây +0,2 sát thương cho Băng Tiễn, Kỷ Băng Hà hoặc Phản Xạ Lạnh Giá. Đập khối để cất lại vào túi.\n- Vẽ lại texture Băng Tâm, 4 chiêu và khối luyện máu.\n<!-- release-notes:end -->

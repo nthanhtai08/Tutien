@@ -25,7 +25,7 @@ import java.util.function.Consumer;
 final class KyBangHa implements Listener {
     private static final int GIAY = 10;
 
-    private record Dong(LivingEntity e, BlockDisplay bang, boolean coAI, Consumer<LivingEntity> giet) {}
+    private record Dong(LivingEntity e, BlockDisplay bang, boolean coAI, double them, Consumer<LivingEntity> giet) {}
 
     private final Plugin plugin;
     private final Map<Block, BlockData> khoiDong = new HashMap<>();
@@ -39,9 +39,9 @@ final class KyBangHa implements Listener {
         this.plugin = plugin;
     }
 
-    void thi(Player p, List<LivingEntity> mucTieu, Consumer<LivingEntity> giet) {
+    void thi(Player p, List<LivingEntity> mucTieu, double them, Consumer<LivingEntity> giet) {
         dongDat(p, 10);
-        for (LivingEntity e : mucTieu) dongSinhVat(e, giet);
+        for (LivingEntity e : mucTieu) dongSinhVat(e, them, giet);
     }
 
     private void dongDat(Player p, int r) {
@@ -55,7 +55,7 @@ final class KyBangHa implements Listener {
                     Material m = b.getType();
                     // chỉ đổi khối lộ ra ngoài cho đỡ lag; chừa bedrock và khối chứa đồ
                     if (!(m.isSolid() || b.isLiquid()) || (!b.isLiquid() && m.getHardness() < 0)
-                            || khoiDong.containsKey(b) || !loRa(b) || b.getState() instanceof TileState) continue;
+                            || khoiDong.containsKey(b) || !loRa(b) || b.getState() instanceof TileState || LuyenMau.laKhoi(b)) continue;
                     BlockBreakEvent ev = new BlockBreakEvent(b, p);
                     ev.setDropItems(false);
                     ev.setExpToDrop(0);
@@ -82,7 +82,7 @@ final class KyBangHa implements Listener {
         if (cu != null) b.setBlockData(cu, false);
     }
 
-    private void dongSinhVat(LivingEntity e, Consumer<LivingEntity> giet) {
+    private void dongSinhVat(LivingEntity e, double them, Consumer<LivingEntity> giet) {
         if (dong.containsKey(e.getUniqueId())) return;
         BoundingBox h = e.getBoundingBox().expand(0.2);
         Location goc = new Location(e.getWorld(), h.getMinX(), h.getMinY(), h.getMinZ());
@@ -95,7 +95,7 @@ final class KyBangHa implements Listener {
         });
         boolean coAI = e instanceof Mob mob && mob.hasAI();
         if (coAI) e.setAI(false);
-        Dong d = new Dong(e, bang, coAI, giet);
+        Dong d = new Dong(e, bang, coAI, them, giet);
         dong.put(e.getUniqueId(), d);
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
             if (dong.get(e.getUniqueId()) == d) tha(e.getUniqueId());
@@ -110,7 +110,8 @@ final class KyBangHa implements Listener {
         return d;
     }
 
-    void batPhanXa(Player p, Consumer<LivingEntity> giet) {
+    void batPhanXa(Player p, double them, Consumer<LivingEntity> giet) {
+        themPhan.put(p.getUniqueId(), them);
         long han = System.currentTimeMillis() + CHO_PHAN * 1000L;
         phanXa.put(p.getUniqueId(), han);
         p.getWorld().playSound(p.getLocation(), Sound.BLOCK_BEACON_ACTIVATE, 1.5f, 1.6f);
@@ -137,6 +138,7 @@ final class KyBangHa implements Listener {
     }
 
     private final Map<UUID, Consumer<LivingEntity>> gietPhan = new HashMap<>();
+    private final Map<UUID, Double> themPhan = new HashMap<>();
 
     /** Phản Xạ Lạnh Giá: chặn đòn đầu tiên và trả nguyên sát thương cho kẻ đánh. */
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
@@ -146,7 +148,7 @@ final class KyBangHa implements Listener {
         Entity nguon = e.getDamager();
         if (nguon instanceof Projectile dan && dan.getShooter() instanceof Entity ban) nguon = ban;
         if (!(nguon instanceof LivingEntity ke) || ke == p || dong.containsKey(ke.getUniqueId())) return;
-        double st = e.getDamage(); // sát thương gốc của đòn đánh
+        double st = e.getDamage() + themPhan.getOrDefault(p.getUniqueId(), 0.0); // đòn gốc + luyện máu
         e.setCancelled(true);
         phanXa.remove(p.getUniqueId()); // chỉ phản một lần
         Consumer<LivingEntity> giet = gietPhan.remove(p.getUniqueId());
@@ -189,7 +191,7 @@ final class KyBangHa implements Listener {
             if (e.isCancelled() || t.isDead()) return;
             AttributeInstance max = t.getAttribute(Compat.MAX_HEALTH);
             if (max == null) return;
-            truMau(t, nguoiDap, max.getValue() * 0.3, d.giet);
+            truMau(t, nguoiDap, max.getValue() * 0.3 + d.them, d.giet);
             chayMau(t, nguoiDap, d.giet);
         });
     }

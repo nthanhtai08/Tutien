@@ -78,9 +78,43 @@ def bong(n):
     im=Image.new("RGBA",(n,n)); d=ImageDraw.Draw(im); a,m,b=0,n//2,n-1; c=(140,220,255,255)
     for l in ((m,a,m,b),(a,m,b,m),(1,1,b-1,b-1),(1,b-1,b-1,1)): d.line(l,fill=c)
     d.point((m,m),fill=(255,255,255,255)); return im
-bt=bong(15); bt2=Image.new("RGBA",(16,16)); bt2.paste(bt,(0,0))
-bt2.save(root+"/assets/tutien/textures/item/bang_tam.png")
-ghi(root+"/assets/tutien/models/item/bang_tam.json",{"parent":"minecraft:item/generated","textures":{"layer0":"tutien:item/bang_tam"}})
+# Vật phẩm Dòng Máu Băng Giá
+VIEN,DAM,XANH,NHAT,TRANG=(12,28,70,255),(35,95,190,255),(70,175,240,255),(165,230,255,255),(255,255,255,255)
+def dm(ten,ve_):
+    im=Image.new("RGBA",(16,16)); ve_(ImageDraw.Draw(im))
+    out=im.copy()
+    for x in range(16):
+        for y in range(16):
+            if im.getpixel((x,y))[3]==0 and any(0<=x+a<16 and 0<=y+b<16 and im.getpixel((x+a,y+b))[3] for a,b in ((1,0),(-1,0),(0,1),(0,-1))):
+                out.putpixel((x,y),VIEN)
+    out.save(f"{root}/assets/tutien/textures/item/{ten}.png")
+    ghi(f"{root}/assets/tutien/models/item/{ten}.json",{"parent":"minecraft:item/generated","textures":{"layer0":f"tutien:item/{ten}"}})
+def tam(d):  # Băng Tâm: tinh thể
+    d.polygon([(7,1),(8,1),(12,6),(8,14),(7,14),(3,6)],fill=XANH)
+    d.polygon([(7,1),(3,6),(7,14)],fill=NHAT); d.polygon([(8,6),(12,6),(8,14)],fill=DAM)
+    d.line([(4,6),(11,6)],fill=TRANG); d.point([(7,3),(6,4),(13,2),(2,12)],fill=TRANG)
+def tien(d):  # Băng Tiễn: mũi tên băng
+    d.line([(2,13),(10,5)],fill=XANH,width=2)
+    d.polygon([(14,1),(13,8),(10,5),(7,2)],fill=NHAT); d.line([(13,2),(10,5)],fill=TRANG)
+    d.line([(1,11),(4,11),(4,14)],fill=DAM); d.line([(2,9),(6,9),(6,13)],fill=NHAT)
+def ha(d):  # Kỷ Băng Hà: gai băng trồi lên
+    d.polygon([(1,14),(3,6),(6,14)],fill=XANH); d.polygon([(10,14),(13,4),(15,14)],fill=DAM)
+    d.polygon([(4,14),(8,1),(12,14)],fill=NHAT); d.line([(8,3),(8,12)],fill=TRANG)
+    d.line([(1,14),(14,14)],fill=DAM)
+def tim(d):  # Trái Tim Băng
+    d.ellipse((1,2,8,9),fill=XANH); d.ellipse((7,2,14,9),fill=XANH)
+    d.polygon([(1,7),(14,7),(8,14),(7,14)],fill=XANH)
+    d.polygon([(8,7),(13,7),(8,13)],fill=DAM); d.line([(3,4),(4,3)],fill=TRANG,width=2)
+    d.line([(8,5),(6,8),(9,9),(7,12)],fill=NHAT)
+def khien(d):  # Phản Xạ: khiên băng
+    d.polygon([(2,2),(13,2),(12,9),(8,14),(7,14),(3,9)],fill=DAM)
+    d.polygon([(4,4),(11,4),(10,8),(8,11),(7,11),(5,8)],fill=XANH)
+    d.line([(7,4),(7,10)],fill=TRANG); d.line([(5,6),(10,6)],fill=TRANG); d.point([(5,4),(10,8)],fill=NHAT)
+def khoi(d):  # Khối băng luyện máu
+    d.polygon([(8,1),(14,4),(8,7),(1,4)],fill=NHAT); d.polygon([(1,4),(8,7),(8,14),(1,11)],fill=XANH)
+    d.polygon([(14,4),(8,7),(8,14),(14,11)],fill=DAM)
+    d.line([(3,7),(6,10)],fill=TRANG); d.line([(10,11),(12,8)],fill=NHAT); d.point([(6,3),(9,4)],fill=TRANG)
+for ten,f in (("bang_tam",tam),("dm_chieu1",tien),("dm_chieu2",ha),("dm_chieu3",tim),("dm_chieu4",khien),("dm_khoi_luyen",khoi)): dm(ten,f)
 an=Image.new("RGBA",(16,16)); ad=ImageDraw.Draw(an)
 ad.polygon([(5,1),(10,1),(11,3),(10,14),(5,14),(4,3)],fill=(226,207,151,255),outline=(63,40,28,255))
 ad.line([(6,4),(9,4),(7,6),(9,8),(6,10),(9,12)],fill=(174,35,43,255),width=1)
@@ -113,7 +147,7 @@ for n,(ten,vat,goc) in enumerate(HE):
     goc_moi=m(f"minecraft:item/{vat}_goc")
     ghi(f"{root}/assets/minecraft/items/{vat}.json",{"model":{"type":"minecraft:range_dispatch","property":"minecraft:custom_model_data","fallback":goc_moi,
       "entries":[{"threshold":cmd,"model":m(f"tutien:item/he_{ten}")},{"threshold":cmd+1,"model":goc_moi}]}})
-muc=[(so[i],f"tutien:item/{i}") for i in ids]+[(het,"minecraft:item/paper"),(920001,"tutien:item/bang_tam"),(920002,"minecraft:item/paper"),(920010,"tutien:item/an_phu")]
+muc=[(so[i],f"tutien:item/{i}") for i in ids]+[(het,"minecraft:item/paper"),(920001,"tutien:item/bang_tam"),(920002,"minecraft:item/paper"),(920010,"tutien:item/an_phu")]+[(920011+k,f"tutien:item/dm_chieu{k+1}") for k in range(4)]+[(920015,"minecraft:item/paper")]
 ghi(root+"/assets/minecraft/models/item/paper.json",{"parent":"minecraft:item/generated","textures":{"layer0":"minecraft:item/paper"},
   "overrides":[{"predicate":{"custom_model_data":n},"model":x} for n,x in muc]})
 # 1.21.4+
@@ -136,6 +170,12 @@ ghi(root+"/assets/minecraft/models/item/prismarine_shard_goc.json",goc)
 ghi(root+"/assets/minecraft/models/item/prismarine_shard.json",{**goc,"overrides":ov})
 en.append({"threshold":930106,"model":m("minecraft:item/prismarine_shard_goc")})
 ghi(root+"/assets/minecraft/items/prismarine_shard.json",{"model":{"type":"minecraft:range_dispatch","property":"minecraft:custom_model_data","fallback":m("minecraft:item/prismarine_shard_goc"),"entries":en}})
+# Công cụ luyện máu trên packed_ice (CustomModelData 920020)
+pg={"parent":"minecraft:block/packed_ice"}
+ghi(root+"/assets/minecraft/models/item/packed_ice.json",{**pg,"overrides":[{"predicate":{"custom_model_data":920020},"model":"tutien:item/dm_khoi_luyen"},{"predicate":{"custom_model_data":920021},"model":"minecraft:item/packed_ice_goc"}]})
+ghi(root+"/assets/minecraft/models/item/packed_ice_goc.json",pg)
+ghi(root+"/assets/minecraft/items/packed_ice.json",{"model":{"type":"minecraft:range_dispatch","property":"minecraft:custom_model_data","fallback":m("minecraft:item/packed_ice_goc"),
+  "entries":[{"threshold":920020,"model":m("tutien:item/dm_khoi_luyen")},{"threshold":920021,"model":m("minecraft:item/packed_ice_goc")}]}})
 ghi(root+"/pack.mcmeta",{"pack":{"description":"TuTien - do custom","pack_format":34,"supported_formats":[34,99],"min_format":34,"max_format":99}})
 with zipfile.ZipFile("TuTien-resourcepack.zip","w",zipfile.ZIP_DEFLATED) as z:
     for d,_,fs in os.walk(root):

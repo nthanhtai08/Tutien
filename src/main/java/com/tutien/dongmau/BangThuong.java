@@ -234,7 +234,7 @@ final class BangThuong {
                     float cung = khoi.getType().getHardness();
                     // bỏ qua khí, nước, lava, bedrock, obsidian và khối chứa đồ/dữ liệu
                     if (khoi.isEmpty() || khoi.isLiquid() || cung < 0 || cung >= 50
-                            || khoi.getState() instanceof TileState) continue;
+                            || khoi.getState() instanceof TileState || LuyenMau.laKhoi(khoi)) continue;
                     // hỏi các plugin bảo vệ đất như khi người chơi tự đập
                     BlockBreakEvent ev = new BlockBreakEvent(khoi, p);
                     ev.setDropItems(false);
