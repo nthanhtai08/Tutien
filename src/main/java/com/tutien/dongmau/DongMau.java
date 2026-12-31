@@ -82,6 +82,7 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
         this.totalSkillUsesKey = new NamespacedKey(plugin, "dongmau_bang_total_uses");
         this.kyBangHa = new KyBangHa(plugin);
         Bukkit.getPluginManager().registerEvents(kyBangHa, plugin);
+        Bukkit.getPluginManager().registerEvents(new NguyenTo(plugin), plugin);
     }
 
     private boolean coBang(Player p) {
