@@ -93,12 +93,49 @@ ghi(root+"/assets/minecraft/font/default.json",{"providers":[{"type":"bitmap","f
 so["bang_tam"]=920001
 # 1.21.1 - 1.21.3
 m=lambda x:{"type":"minecraft:model","model":x}
+# 5 hệ (/he), trước đây dùng ItemsAdder. Thứ tự phải khớp enum He trong NguyenTo.java.
+# (tên, vật liệu, parent gốc của Minecraft)
+HE=[("hoa","blaze_rod","minecraft:item/handheld"),("dien","lightning_rod","minecraft:block/lightning_rod"),
+    ("thien","feather","minecraft:item/generated"),("phong","phantom_membrane","minecraft:item/generated"),
+    ("cong","amethyst_shard","minecraft:item/generated")]
+for n,(ten,vat,goc) in enumerate(HE):
+    cmd=930001+n
+    shutil.copy(f"itemsadder/contents/tutien/textures/item/{ten}.png",f"{root}/assets/tutien/textures/item/he_{ten}.png")
+    ghi(f"{root}/assets/tutien/models/item/he_{ten}.json",{"parent":"minecraft:item/handheld" if ten=="hoa" else "minecraft:item/generated","textures":{"layer0":f"tutien:item/he_{ten}"}})
+    cu={"parent":goc}
+    if not goc.startswith("minecraft:block/"): cu["textures"]={"layer0":f"minecraft:item/{vat}"}
+    cu["overrides"]=[{"predicate":{"custom_model_data":cmd},"model":f"tutien:item/he_{ten}"},
+                     {"predicate":{"custom_model_data":cmd+1},"model":f"minecraft:item/{vat}_goc"}]
+    ghi(f"{root}/assets/minecraft/models/item/{vat}.json",cu)
+    # bản sao model gốc, tránh override tự trỏ vào chính nó
+    ghi(f"{root}/assets/minecraft/models/item/{vat}_goc.json",{k:v for k,v in cu.items() if k!="overrides"})
+    # 1.21.4+: model gốc phải không có override nên trỏ sang bản _goc
+    goc_moi=m(f"minecraft:item/{vat}_goc")
+    ghi(f"{root}/assets/minecraft/items/{vat}.json",{"model":{"type":"minecraft:range_dispatch","property":"minecraft:custom_model_data","fallback":goc_moi,
+      "entries":[{"threshold":cmd,"model":m(f"tutien:item/he_{ten}")},{"threshold":cmd+1,"model":goc_moi}]}})
 muc=[(so[i],f"tutien:item/{i}") for i in ids]+[(het,"minecraft:item/paper"),(920001,"tutien:item/bang_tam"),(920002,"minecraft:item/paper"),(920010,"tutien:item/an_phu")]
 ghi(root+"/assets/minecraft/models/item/paper.json",{"parent":"minecraft:item/generated","textures":{"layer0":"minecraft:item/paper"},
   "overrides":[{"predicate":{"custom_model_data":n},"model":x} for n,x in muc]})
 # 1.21.4+
 ghi(root+"/assets/minecraft/items/paper.json",{"model":{"type":"minecraft:range_dispatch","property":"minecraft:custom_model_data","fallback":m("minecraft:item/paper"),
   "entries":[{"threshold":n,"model":m(x)} for n,x in muc]}})
+# Mảnh nguyên tố (CustomModelData 930101-930105) trên prismarine_shard
+MAU=[(255,110,30),(255,230,50),(240,245,255),(90,230,120),(220,90,240)]
+goc={"parent":"minecraft:item/generated","textures":{"layer0":"minecraft:item/prismarine_shard"}}
+ov=[];en=[]
+for n,((ten,_,_),c) in enumerate(zip(HE,MAU)):
+    im=Image.new("RGBA",(16,16)); d=ImageDraw.Draw(im)
+    d.polygon([(9,1),(13,6),(8,14),(3,11),(5,5)],fill=c+(255,),outline=(35,25,35,255))
+    d.line([(9,3),(6,10)],fill=(255,255,255,255))
+    im.save(f"{root}/assets/tutien/textures/item/manh_{ten}.png")
+    ghi(f"{root}/assets/tutien/models/item/manh_{ten}.json",{"parent":"minecraft:item/generated","textures":{"layer0":f"tutien:item/manh_{ten}"}})
+    ov.append({"predicate":{"custom_model_data":930101+n},"model":f"tutien:item/manh_{ten}"})
+    en.append({"threshold":930101+n,"model":m(f"tutien:item/manh_{ten}")})
+ov.append({"predicate":{"custom_model_data":930106},"model":"minecraft:item/prismarine_shard_goc"})
+ghi(root+"/assets/minecraft/models/item/prismarine_shard_goc.json",goc)
+ghi(root+"/assets/minecraft/models/item/prismarine_shard.json",{**goc,"overrides":ov})
+en.append({"threshold":930106,"model":m("minecraft:item/prismarine_shard_goc")})
+ghi(root+"/assets/minecraft/items/prismarine_shard.json",{"model":{"type":"minecraft:range_dispatch","property":"minecraft:custom_model_data","fallback":m("minecraft:item/prismarine_shard_goc"),"entries":en}})
 ghi(root+"/pack.mcmeta",{"pack":{"description":"TuTien - do custom","pack_format":34,"supported_formats":[34,99],"min_format":34,"max_format":99}})
 with zipfile.ZipFile("TuTien-resourcepack.zip","w",zipfile.ZIP_DEFLATED) as z:
     for d,_,fs in os.walk(root):

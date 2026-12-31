@@ -1,5 +1,11 @@
 package com.tutien.dongmau;
 
+import org.bukkit.block.Block;
+import org.bukkit.event.entity.CreatureSpawnEvent;
+import org.bukkit.event.entity.EntityDeathEvent;
+import org.bukkit.event.inventory.PrepareItemCraftEvent;
+import org.bukkit.inventory.PlayerInventory;
+import java.util.concurrent.ThreadLocalRandom;
 import org.bukkit.*;
 import org.bukkit.entity.*;
 import org.bukkit.event.*;
@@ -19,7 +25,7 @@ import com.tutien.compat.Compat;
 import java.util.List;
 import java.util.Locale;
 
-/** Chiêu hệ Hỏa, Điện, Thiên Sứ, Phong. Lấy vật phẩm bằng /he (chỉ OP), chuột phải để tung. */
+/** Chiêu hệ Hỏa, Điện, Thiên Sứ, Phong. Lấy vật phẩm bằng /he (quyền tutien.admin), chuột phải để tung. */
 final class NguyenTo implements Listener {
     private enum He {
         HOA("§c§lHỏa Thiên Thạch", Material.BLAZE_ROD, 15),
@@ -45,21 +51,122 @@ final class NguyenTo implements Listener {
     NguyenTo(Plugin plugin) {
         this.plugin = plugin;
         this.khoa = new NamespacedKey(plugin, "he_nguyen_to");
+        this.khoaManh = new NamespacedKey(plugin, "he_manh");
+        // Mỗi 5 phút, mỗi người chơi có 15% thấy một mảnh nằm trên mặt đất gần mình.
+        Bukkit.getScheduler().runTaskTimer(plugin, this::raiManh, 6000L, 6000L);
+    }
+
+    private static final int SO_MANH = 32; // số mảnh cùng hệ để ghép 1 vật phẩm
+    private final NamespacedKey khoaManh;
+
+    private ItemStack taoDo(He he) {
+        ItemStack vp = taoVat(he);
+        ItemMeta m = vp.getItemMeta();
+        m.setDisplayName(he.ten);
+        m.getPersistentDataContainer().set(khoa, PersistentDataType.STRING, he.name());
+        vp.setItemMeta(m);
+        return vp;
+    }
+
+    private ItemStack taoManh(He he) {
+        ItemStack vp = new ItemStack(Material.PRISMARINE_SHARD);
+        ItemMeta m = vp.getItemMeta();
+        m.setDisplayName("§fMảnh " + he.ten);
+        m.setLore(List.of("§7Gom đủ " + SO_MANH + " mảnh rồi chuột phải để ghép."));
+        m.setCustomModelData(930101 + he.ordinal());
+        m.getPersistentDataContainer().set(khoaManh, PersistentDataType.STRING, he.name());
+        vp.setItemMeta(m);
+        return vp;
+    }
+
+    private ItemStack manhNgauNhien() {
+        He[] ds = He.values();
+        return taoManh(ds[ThreadLocalRandom.current().nextInt(ds.length)]);
+    }
+
+    private String heCuaManh(ItemStack i) {
+        return i == null || !i.hasItemMeta() ? null
+                : i.getItemMeta().getPersistentDataContainer().get(khoaManh, PersistentDataType.STRING);
+    }
+
+    /** Quái từ lồng spawn không rơi mảnh, tránh đứng một chỗ cày. */
+    @EventHandler(ignoreCancelled = true)
+    public void onSinh(CreatureSpawnEvent e) {
+        if (e.getSpawnReason() == CreatureSpawnEvent.SpawnReason.SPAWNER) e.getEntity().addScoreboardTag("tt_long_spawn");
+    }
+
+    @EventHandler
+    public void onChet(EntityDeathEvent e) {
+        LivingEntity quai = e.getEntity();
+        if (!(quai instanceof Enemy) || quai.getKiller() == null || quai.getScoreboardTags().contains("tt_long_spawn")) return;
+        if (ThreadLocalRandom.current().nextDouble() < 0.20) e.getDrops().add(manhNgauNhien());
+    }
+
+    private void raiManh() {
+        ThreadLocalRandom r = ThreadLocalRandom.current();
+        for (Player p : Bukkit.getOnlinePlayers()) {
+            World w = p.getWorld();
+            if (p.getGameMode() != GameMode.SURVIVAL || w.getEnvironment() != World.Environment.NORMAL
+                    || r.nextDouble() >= 0.15) continue;
+            double goc = r.nextDouble(Math.PI * 2), xa = r.nextDouble(8, 20);
+            int x = (int) Math.floor(p.getLocation().getX() + Math.cos(goc) * xa);
+            int z = (int) Math.floor(p.getLocation().getZ() + Math.sin(goc) * xa);
+            if (!w.isChunkLoaded(x >> 4, z >> 4)) continue;
+            Block dat = w.getHighestBlockAt(x, z, HeightMap.MOTION_BLOCKING_NO_LEAVES);
+            if (!dat.getType().isSolid()) continue;
+            w.dropItem(dat.getLocation().add(0.5, 1.2, 0.5), manhNgauNhien()).setGlowing(true);
+            p.sendMessage("§bCó mảnh nguyên tố đang phát sáng trên mặt đất gần bạn!");
+        }
+    }
+
+    @EventHandler
+    public void onGhep(PlayerInteractEvent e) {
+        String ten = heCuaManh(e.getItem());
+        if (ten == null || e.getHand() != EquipmentSlot.HAND
+                || (e.getAction() != Action.RIGHT_CLICK_AIR && e.getAction() != Action.RIGHT_CLICK_BLOCK)) return;
+        e.setCancelled(true);
+        Player p = e.getPlayer();
+        PlayerInventory tui = p.getInventory();
+        ItemStack[] o = tui.getStorageContents();
+        int co = 0;
+        for (ItemStack i : o) if (ten.equals(heCuaManh(i))) co += i.getAmount();
+        if (co < SO_MANH) {
+            p.sendMessage("§cBạn có " + co + "/" + SO_MANH + " mảnh.");
+            return;
+        }
+        int can = SO_MANH;
+        for (int n = 0; n < o.length && can > 0; n++) {
+            if (!ten.equals(heCuaManh(o[n]))) continue;
+            int lay = Math.min(can, o[n].getAmount());
+            can -= lay;
+            o[n].setAmount(o[n].getAmount() - lay);
+        }
+        tui.setStorageContents(o);
+        He he = He.valueOf(ten);
+        for (ItemStack du : tui.addItem(taoDo(he)).values()) p.getWorld().dropItem(p.getLocation(), du);
+        p.sendMessage("§aĐã ghép thành công " + he.ten);
+    }
+
+    /** Không cho đem mảnh hoặc đồ hệ đi chế tạo kiểu thường. */
+    @EventHandler
+    public void onCheTao(PrepareItemCraftEvent e) {
+        for (ItemStack i : e.getInventory().getMatrix()) {
+            if (i != null && i.hasItemMeta() && (heCuaManh(i) != null
+                    || i.getItemMeta().getPersistentDataContainer().has(khoa, PersistentDataType.STRING))) {
+                e.getInventory().setResult(null);
+                return;
+            }
+        }
     }
 
     @EventHandler
     public void onLenh(PlayerCommandPreprocessEvent e) {
         String[] a = e.getMessage().toLowerCase(Locale.ROOT).split(" ");
-        if (!a[0].equals("/he") || !e.getPlayer().isOp()) return;
+        if (!a[0].equals("/he") || !e.getPlayer().hasPermission("tutien.admin")) return;
         e.setCancelled(true);
         for (He he : He.values()) {
             if (a.length > 1 && !a[1].equalsIgnoreCase(he.name())) continue;
-            ItemStack vp = taoVat(he);
-            ItemMeta m = vp.getItemMeta();
-            m.setDisplayName(he.ten);
-            m.getPersistentDataContainer().set(khoa, PersistentDataType.STRING, he.name());
-            vp.setItemMeta(m);
-            e.getPlayer().getInventory().addItem(vp);
+            e.getPlayer().getInventory().addItem(taoDo(he));
         }
         e.getPlayer().sendMessage("§aDùng: /he [hoa|dien|thien|phong|cong]. Chuột phải để tung chiêu.");
     }
@@ -87,15 +194,13 @@ final class NguyenTo implements Listener {
         }
     }
 
-    /** Lấy vật phẩm có texture từ ItemsAdder; không có ItemsAdder thì dùng đồ thường. */
+    /** Vật phẩm hệ: texture lấy từ resource pack qua CustomModelData (930001-930005). */
     private static ItemStack taoVat(He he) {
-        try {
-            Object c = Class.forName("dev.lone.itemsadder.api.CustomStack").getMethod("getInstance", String.class)
-                    .invoke(null, "tutien:" + he.name().toLowerCase(Locale.ROOT));
-            if (c != null) return ((ItemStack) c.getClass().getMethod("getItemStack").invoke(c)).clone();
-        } catch (ReflectiveOperationException ignored) {
-        }
-        return new ItemStack(he.vat);
+        ItemStack vp = new ItemStack(he.vat);
+        ItemMeta m = vp.getItemMeta();
+        m.setCustomModelData(930001 + he.ordinal());
+        vp.setItemMeta(m);
+        return vp;
     }
 
     /** Trận pháp nở ra dưới chân khi tung chiêu. */
