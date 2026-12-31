@@ -3,6 +3,9 @@ package com.tutien.dongmau;
 import com.tutien.compat.Compat;
 import org.bukkit.*;
 import org.bukkit.attribute.AttributeInstance;
+import org.bukkit.entity.Enemy;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.*;
 import org.bukkit.event.block.Action;
@@ -22,13 +25,16 @@ import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
+import org.bukkit.scheduler.BukkitRunnable;
+import org.bukkit.util.Vector;
 
 import java.util.*;
 
 /** Dòng máu Adrenaline: chiêu Bộc Phát và bị động Bản Năng Sinh Tồn. */
 final class Adrenaline implements Listener {
     static final String ID = "adrenaline";
-    private static final int GIAY = 8, HOI = 40, HOI_BI_DONG = 60;
+    private static final int GIAY = 30, HOI = 40, HOI_BI_DONG = 60;
+    private static final double BAN_KINH = 4, SAT_THUONG = 3;
 
     private static final class Menu implements InventoryHolder {
         Inventory inv;
@@ -61,6 +67,7 @@ final class Adrenaline implements Listener {
         ItemMeta m = it.getItemMeta();
         m.setDisplayName("§c⚡ Bộc Phát Adrenaline");
         m.setLore(List.of("§7Trong " + GIAY + " giây: Tốc độ II, Sức mạnh II, Kháng I.",
+                "§7Vòng đỏ đánh quái và người chơi quanh bạn.",
                 "§7Sau đó kiệt sức 4 giây.", "§eChuột phải để dùng. Hồi chiêu: " + HOI + " giây",
                 "§7Bị động: máu dưới 30% thì tăng tốc và hồi máu."));
         m.setCustomModelData(920030);
@@ -119,14 +126,84 @@ final class Adrenaline implements Listener {
         hieuUng(p, PotionEffectType.STRENGTH, 1, GIAY);
         hieuUng(p, PotionEffectType.RESISTANCE, 0, GIAY);
         p.playSound(p.getLocation(), Sound.ENTITY_WARDEN_HEARTBEAT, 2f, 1.5f);
-        p.getWorld().spawnParticle(Particle.ANGRY_VILLAGER, p.getLocation().add(0, 1, 0), 12, 0.5, 0.6, 0.5);
         p.sendActionBar("§c⚡ Adrenaline bộc phát!");
-        Bukkit.getScheduler().runTaskLater(plugin, () -> {
-            if (!p.isOnline() || p.isDead()) return;
-            hieuUng(p, PotionEffectType.SLOWNESS, 0, 4);
-            hieuUng(p, PotionEffectType.WEAKNESS, 0, 4);
-            p.sendActionBar("§7Kiệt sức...");
-        }, GIAY * 20L);
+        Location dau = p.getLocation().add(0, 1, 0);
+        p.getWorld().spawnParticle(Particle.EXPLOSION, dau, 1);
+        p.getWorld().spawnParticle(Particle.FIREWORK, dau, 60, 0.2, 0.4, 0.2, 0.25);
+        tanCong(p);
+    }
+
+    /** Trong lúc bộc phát: vòng đỏ đánh theo nhịp tim, sau đó kiệt sức. */
+    private void tanCong(Player p) {
+        Particle.DustOptions doTuoi = new Particle.DustOptions(Color.fromRGB(255, 45, 65), 1.4f);
+        Particle.DustOptions vang = new Particle.DustOptions(Color.fromRGB(255, 215, 50), 1.2f);
+        new BukkitRunnable() {
+            int t = 0; // tick
+
+            @Override
+            public void run() {
+                if (!p.isOnline() || p.isDead() || !co(p)) {
+                    cancel();
+                    return;
+                }
+                if (t >= GIAY * 20) {
+                    cancel();
+                    p.getWorld().spawnParticle(Particle.FIREWORK, p.getLocation().add(0, 1, 0), 40, 0.3, 0.6, 0.3, 0.1);
+                    hieuUng(p, PotionEffectType.SLOWNESS, 0, 4);
+                    hieuUng(p, PotionEffectType.WEAKNESS, 0, 4);
+                    p.getWorld().spawnParticle(Particle.SMOKE, p.getLocation().add(0, 1.6, 0), 25, 0.3, 0.3, 0.3, 0.02);
+                    p.sendActionBar("§7Kiệt sức...");
+                    return;
+                }
+                Location chan = p.getLocation();
+                World w = p.getWorld();
+                w.spawnParticle(Particle.DUST, chan.clone().add(0, 1, 0), 4, 0.4, 0.6, 0.4, 0, doTuoi);
+                w.spawnParticle(Particle.ELECTRIC_SPARK, chan.clone().add(0, 1, 0), 3, 0.5, 0.7, 0.5, 0.1);
+                // hai dải xoắn đỏ - vàng quấn quanh người
+                for (int i = 0; i < 2; i++) {
+                    double g = t * 0.25 + i * Math.PI, cao = (t % 40) / 20.0;
+                    w.spawnParticle(Particle.DUST, chan.clone().add(Math.cos(g) * 0.9, cao, Math.sin(g) * 0.9),
+                            2, 0, 0, 0, 0, i == 0 ? doTuoi : vang);
+                }
+                w.spawnParticle(Particle.FLAME, chan.clone().add(0, 0.1, 0), 2, 0.25, 0.05, 0.25, 0.01);
+                if (t % 60 == 0) { // cứ 3 giây bùng một đợt tia
+                    w.spawnParticle(Particle.CRIT, chan.clone().add(0, 1, 0), 40, 0.3, 0.6, 0.3, 0.6);
+                    w.spawnParticle(Particle.ELECTRIC_SPARK, chan.clone().add(0, 2.2, 0), 30, 0.2, 0.2, 0.2, 0.8);
+                }
+                if (t % 20 == 0) p.sendActionBar("§c⚡ Adrenaline còn " + (GIAY - t / 20) + "s");
+                int nhip = t % 12;
+                if (nhip < 8) { // vòng lan ra tới bán kính đánh
+                    double r = BAN_KINH * (nhip + 2) / 8.0;
+                    for (int i = 0; i < 32; i++) {
+                        double g = i * Math.PI / 16;
+                        w.spawnParticle(Particle.DUST, chan.clone().add(Math.cos(g) * r, 0.2, Math.sin(g) * r),
+                                1, 0, 0, 0, 0, doTuoi);
+                    }
+                }
+                if (nhip == 0) danhQuanh(p);
+                t += 2;
+            }
+        }.runTaskTimer(plugin, 0L, 2L);
+    }
+
+    /** Đánh quái thù địch và người chơi quanh mình. Vùng cấm PvP vẫn được tôn trọng. */
+    private void danhQuanh(Player p) {
+        p.getWorld().playSound(p.getLocation(), Sound.ENTITY_WARDEN_HEARTBEAT, 1.5f, 1.4f);
+        for (Entity en : p.getNearbyEntities(BAN_KINH, 2, BAN_KINH)) {
+            if (!(en instanceof LivingEntity t) || t.isDead() || t.isInvulnerable() || t.hasMetadata("NPC")) continue;
+            if (t instanceof Player o) {
+                if (!p.getWorld().getPVP() || o.getGameMode() == GameMode.CREATIVE
+                        || o.getGameMode() == GameMode.SPECTATOR) continue;
+            } else if (!(t instanceof Enemy)) {
+                continue; // không đánh dân làng, thú nuôi
+            }
+            if (p.getLocation().distanceSquared(t.getLocation()) > BAN_KINH * BAN_KINH) continue;
+            double truoc = t.getHealth() + t.getAbsorptionAmount();
+            t.damage(SAT_THUONG, p);
+            if (t.getHealth() + t.getAbsorptionAmount() >= truoc) continue; // bị chặn hoặc đang miễn sát thương
+            Vector day = t.getLocation().toVector().subtract(p.getLocation().toVector()).setY(0);
+            if (day.lengthSquared() > 0.01) t.setVelocity(day.normalize().multiply(0.5).setY(0.3));
+        }
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
