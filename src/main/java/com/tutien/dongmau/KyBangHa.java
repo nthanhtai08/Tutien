@@ -21,12 +21,11 @@ import com.tutien.compat.Compat;
 import java.util.*;
 import java.util.function.Consumer;
 
-/** Kỷ Băng Hà: đóng băng địa hình và sinh vật; đập khối băng để kết liễu. */
+/** Kỷ Băng Hà: đóng băng địa hình và sinh vật; đập khối băng để gây thương và chảy máu. */
 final class KyBangHa implements Listener {
     private static final int GIAY = 10;
-    private static final double NGUONG = 0.4; // người chơi dưới 40% máu mới bị kết liễu
 
-    private record Dong(LivingEntity e, BlockDisplay bang, boolean coAI, double st, Consumer<LivingEntity> giet) {}
+    private record Dong(LivingEntity e, BlockDisplay bang, boolean coAI, Consumer<LivingEntity> giet) {}
 
     private final Plugin plugin;
     private final Map<Block, BlockData> khoiDong = new HashMap<>();
@@ -36,9 +35,9 @@ final class KyBangHa implements Listener {
         this.plugin = plugin;
     }
 
-    void thi(Player p, List<LivingEntity> mucTieu, double st, Consumer<LivingEntity> giet) {
+    void thi(Player p, List<LivingEntity> mucTieu, Consumer<LivingEntity> giet) {
         dongDat(p, 10);
-        for (LivingEntity e : mucTieu) dongSinhVat(e, st, giet);
+        for (LivingEntity e : mucTieu) dongSinhVat(e, giet);
     }
 
     private void dongDat(Player p, int r) {
@@ -79,7 +78,7 @@ final class KyBangHa implements Listener {
         if (cu != null) b.setBlockData(cu, false);
     }
 
-    private void dongSinhVat(LivingEntity e, double st, Consumer<LivingEntity> giet) {
+    private void dongSinhVat(LivingEntity e, Consumer<LivingEntity> giet) {
         if (dong.containsKey(e.getUniqueId())) return;
         BoundingBox h = e.getBoundingBox().expand(0.2);
         Location goc = new Location(e.getWorld(), h.getMinX(), h.getMinY(), h.getMinZ());
@@ -92,7 +91,7 @@ final class KyBangHa implements Listener {
         });
         boolean coAI = e instanceof Mob mob && mob.hasAI();
         if (coAI) e.setAI(false);
-        Dong d = new Dong(e, bang, coAI, st, giet);
+        Dong d = new Dong(e, bang, coAI, giet);
         dong.put(e.getUniqueId(), d);
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
             if (dong.get(e.getUniqueId()) == d) tha(e.getUniqueId());
@@ -121,14 +120,45 @@ final class KyBangHa implements Listener {
         t.getWorld().spawnParticle(Particle.BLOCK, t.getLocation().add(0, 1, 0), 120, 0.4, 0.8, 0.4,
                 Material.BLUE_ICE.createBlockData());
         t.getWorld().playSound(t.getLocation(), Sound.BLOCK_GLASS_BREAK, 2f, 0.6f);
-        AttributeInstance max = t.getAttribute(Compat.MAX_HEALTH);
-        if (t instanceof Player && max != null && t.getHealth() >= max.getValue() * NGUONG) {
-            e.setDamage(Math.max(0, Math.min(d.st, t.getHealth() - 1))); // chỉ mất máu, không chết
+        Player nguoiDap = (Player) e.getDamager();
+        e.setDamage(0.1); // máu trừ theo %, không bị giáp giảm
+        Bukkit.getScheduler().runTask(plugin, () -> {
+            if (e.isCancelled() || t.isDead()) return;
+            AttributeInstance max = t.getAttribute(Compat.MAX_HEALTH);
+            if (max == null) return;
+            truMau(t, nguoiDap, max.getValue() * 0.3, d.giet);
+            chayMau(t, nguoiDap, d.giet);
+        });
+    }
+
+    /** Chảy máu III: mất 1,5 máu mỗi giây trong 5 giây. */
+    private void chayMau(LivingEntity t, Player p, Consumer<LivingEntity> giet) {
+        new org.bukkit.scheduler.BukkitRunnable() {
+            int lan = 0;
+
+            @Override
+            public void run() {
+                if (++lan > 5 || t.isDead() || !t.isValid()) {
+                    cancel();
+                    return;
+                }
+                t.getWorld().spawnParticle(Particle.BLOCK, t.getLocation().add(0, t.getHeight() / 2, 0), 30,
+                        0.2, 0.3, 0.2, Material.REDSTONE_BLOCK.createBlockData());
+                truMau(t, p, 1.5, giet);
+            }
+        }.runTaskTimer(plugin, 20L, 20L);
+    }
+
+    private void truMau(LivingEntity t, Player p, double luong, Consumer<LivingEntity> giet) {
+        if (t.isDead()) return;
+        if (t.getHealth() > luong) {
+            t.setHealth(t.getHealth() - luong);
+            t.playHurtAnimation(0);
             return;
         }
-        e.setDamage(100000);
-        if (!(t instanceof Player))
-            Bukkit.getScheduler().runTask(plugin, () -> { if (t.isDead()) d.giet.accept(t); });
+        t.setNoDamageTicks(0);
+        t.damage(100000, p);
+        if (t.isDead() && !(t instanceof Player)) giet.accept(t);
     }
 
     @EventHandler(ignoreCancelled = true)

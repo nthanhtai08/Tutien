@@ -26,9 +26,9 @@ import java.util.function.Predicate;
 final class BangThuong {
     private BangThuong() {}
 
-    private static final int TU = 60; // 3 giây
+    private static final int TU = 30; // 1,5 giây
 
-    /** Tụ mũi tên 3 giây (vẫn ngắm được) rồi bắn về đúng tâm ngắm. */
+    /** Tụ mũi tên 1,5 giây (vẫn ngắm được) rồi bắn về đúng tâm ngắm. */
     static void phong(Plugin plugin, Player p, int form,
                       Predicate<LivingEntity> hopLe, BiConsumer<Location, LivingEntity> trung) {
         World w = p.getWorld();
@@ -221,7 +221,7 @@ final class BangThuong {
     /** Phá khối thật quanh tâm nổ; khối bị phá văng lên thành mảnh vụn. */
     private static void phaKhoi(Plugin plugin, Player p, Location tam, int form) {
         var rnd = java.util.concurrent.ThreadLocalRandom.current();
-        double r = 2.5 + form * 0.8; // bán kính hố nổ
+        double r = 3.2 + form * 0.9; // bán kính hố nổ
         int n = (int) Math.ceil(r), toiDa = 50 + form * 25;
         List<BlockDisplay> ds = new ArrayList<>();
         List<Vector> van = new ArrayList<>();
@@ -273,25 +273,25 @@ final class BangThuong {
 
     /** Cổng không gian xoay vòng: mở dần, có vòng ngoài, vòng trong và tay xoáy. */
     private static void cong(World w, Location tam, int t, int form) {
-        double mo = Math.min(1, (t + 25) / 15.0), r = (3 + form * 0.8) * mo, quay = t * 0.25;
+        double mo = Math.min(1, (t + 24) / 8.0), r = (3 + form * 0.8) * mo, quay = t * 0.25;
         Particle.DustOptions dam = new Particle.DustOptions(Color.fromRGB(40, 90, 255), 2f);
         Particle.DustOptions nhat = new Particle.DustOptions(Color.fromRGB(170, 240, 255), 1.5f);
         for (int i = 0; i < 40; i++) {
             double a = i * Math.PI / 20;
             w.spawnParticle(Particle.DUST, tam.clone().add(Math.cos(a + quay) * r, 0, Math.sin(a + quay) * r),
-                    1, 0, 0, 0, 0, i % 5 == 0 ? nhat : dam);
+                    1, 0, 0, 0, 0, i % 5 == 0 ? nhat : dam, true);
             if (i % 2 == 0) // vòng trong quay ngược
                 w.spawnParticle(Particle.SOUL_FIRE_FLAME,
                         tam.clone().add(Math.cos(a - quay) * r * 0.7, 0, Math.sin(a - quay) * r * 0.7),
-                        1, 0, 0, 0, 0);
+                        1, 0, 0, 0, 0, null, true);
         }
         for (int tay = 0; tay < 4; tay++)
             for (double q = 0.1; q < 1; q += 0.1) {
                 double a = tay * Math.PI / 2 + q * 3 + quay;
                 w.spawnParticle(Particle.DUST, tam.clone().add(Math.cos(a) * r * q, 0, Math.sin(a) * r * q),
-                        1, 0, 0, 0, 0, nhat);
+                        1, 0, 0, 0, 0, nhat, true);
             }
-        w.spawnParticle(Particle.REVERSE_PORTAL, tam, 15, r / 3, 0.1, r / 3, 0.02);
+        w.spawnParticle(Particle.REVERSE_PORTAL, tam, 15, r / 3, 0.1, r / 3, 0.02, null, true);
     }
 
     /** 5 mũi băng từ cổng lao xuống: 4 mũi vây quanh, mũi lớn giữa kết liễu. */
@@ -300,42 +300,42 @@ final class BangThuong {
         float k = 1.8f + form * 0.6f;
         List<List<Manh>> mui = new ArrayList<>();
         for (int i = 0; i < 5; i++) {
-            Location dau = viTriMui(cho, i, form).add(0, 14 + 1.2 * k, 0);
+            Location dau = viTriMui(cho, i, form).add(0, 8 + 1.2 * k, 0);
             dau.setPitch(90); // mũi chúc xuống
             mui.add(dungTen(dau, form));
         }
         w.playSound(cho, Sound.BLOCK_PORTAL_TRIGGER, 1f, 1.6f);
         new BukkitRunnable() {
-            int t = -25; // 25 tick đầu mở cổng
+            int t = -24; // 24 tick đầu mở cổng
             Location diem = cho.clone();
 
             @Override
             public void run() {
                 t++;
-                if (t <= 26) {
+                if (t <= 13) {
                     if (dich != null && !dich.isDead() && dich.getWorld().equals(w))
                         diem = dich.getLocation().add(0, dich.getHeight() / 2, 0);
-                    cong(w, diem.clone().add(0, 14 + 1.2 * k, 0), t, form);
+                    cong(w, diem.clone().add(0, 8 + 1.2 * k, 0), t, form);
                 }
                 for (int i = 0; i < 5; i++) {
-                    int roi = t - i * 4; // mỗi mũi cách nhau 4 tick, mũi giữa (i = 4) cuối cùng
-                    if (roi > 10) continue; // đã cắm xuống
+                    int roi = t - i * 2; // mỗi mũi cách nhau 2 tick, mũi giữa (i = 4) cuối cùng
+                    if (roi > 5) continue; // đã cắm xuống
                     float co = i == 4 ? k : k * 0.65f;
                     List<Manh> ten = mui.get(i);
-                    double q = Math.max(0, roi) / 10.0;
-                    Location o = viTriMui(diem, i, form).add(0, 14 * (1 - q * q) + 1.2 * co, 0);
+                    double q = Math.max(0, roi) / 5.0;
+                    Location o = viTriMui(diem, i, form).add(0, 8 * (1 - q * q) + 1.2 * co, 0);
                     o.setPitch(90);
                     ten.forEach(m -> m.d.teleport(o));
-                    if (t == -24) ten.forEach(m -> m.dat(co));
+                    if (t == -23) ten.forEach(m -> m.dat(co));
                     if (roi == 0) w.playSound(o, Sound.ITEM_TRIDENT_RIPTIDE_3, 1.5f, 0.6f + i * 0.1f);
                     if (roi > 0) {
                         w.spawnParticle(Particle.SOUL_FIRE_FLAME, o, 40, 0.4, 1.2, 0.4, 0.08);
                         w.spawnParticle(Particle.END_ROD, o.clone().add(0, co * 2, 0), 15, 0.2, 1.5, 0.2, 0.05);
                         w.spawnParticle(Particle.SNOWFLAKE, o, 25, 0.5, 1, 0.5, 0.1);
                     }
-                    if (roi == 10) cham(i, viTriMui(diem, i, form), co);
+                    if (roi == 5) cham(i, viTriMui(diem, i, form), co);
                 }
-                if (t >= 70) { // vỡ tan
+                if (t >= 50) { // vỡ tan
                     for (List<Manh> ten : mui) {
                         Location o = ten.get(0).d.getLocation();
                         w.spawnParticle(Particle.BLOCK, o, 100, 0.4, 1.5, 0.4, Material.BLUE_ICE.createBlockData());
@@ -350,12 +350,14 @@ final class BangThuong {
                 if (i == 4) { // cú kết: gây sát thương + nổ lớn
                     trung.accept(dat, dich);
                     w.strikeLightningEffect(dat);
-                    w.spawnParticle(Particle.EXPLOSION_EMITTER, dat, 4, 1.5, 0.5, 1.5);
+                    w.spawnParticle(Particle.EXPLOSION_EMITTER, dat, 10, 3, 1, 3);
+                    w.playSound(dat, Sound.ENTITY_LIGHTNING_BOLT_IMPACT, 3f, 0.5f);
+                    w.playSound(dat, Sound.ENTITY_GENERIC_EXPLODE, 3f, 0.5f);
                     w.spawnParticle(Particle.SOUL_FIRE_FLAME, dat, 300, 0.3, 0.3, 0.3, 0.7);
                     w.spawnParticle(Particle.END_ROD, dat, 200, 0.3, 0.3, 0.3, 0.8);
                 } else { // mũi phụ: chỉ phá khối và hiệu ứng, không cộng sát thương
-                    if (p.isOnline() && p.getWorld().equals(w)) phaKhoi(plugin, p, dat, 0);
-                    w.spawnParticle(Particle.EXPLOSION_EMITTER, dat, 1);
+                    if (p.isOnline() && p.getWorld().equals(w)) phaKhoi(plugin, p, dat, form);
+                    w.spawnParticle(Particle.EXPLOSION_EMITTER, dat, 3, 1, 0.5, 1);
                     w.spawnParticle(Particle.SOUL_FIRE_FLAME, dat, 80, 0.2, 0.2, 0.2, 0.35);
                     w.spawnParticle(Particle.SNOWFLAKE, dat, 100, 0.3, 0.3, 0.3, 0.4);
                     w.playSound(dat, Sound.ENTITY_GENERIC_EXPLODE, 1.5f, 1.2f);

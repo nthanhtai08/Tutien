@@ -49,7 +49,7 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
     private static final int[] MO_KHOA_SU_DUNG = {0, 0, 50, 100, 150};
     private static final String[] MO_TA = {
             "Phóng thương băng phát nổ: hất văng, đóng băng và làm yếu kẻ địch.",
-            "Đóng băng bán kính 10 ô trong 10 giây. Đập băng: mob chết; người dưới 40% máu chết.",
+            "Đóng băng bán kính 10 ô trong 10 giây. Đập băng: mất 30% máu và chảy máu III.",
             "Đóng băng trái tim, bất tử 5 giây; tiến hóa tối đa 15 giây.",
             "Đóng băng kẻ địch trong bán kính 8 ô, gây sát thương và làm chậm mạnh."
     };
@@ -550,6 +550,7 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
     }
 
     private String dongSatThuong(Player p, int skill) {
+        if (skill == 1) return "§7Đập băng: §c30% máu + chảy máu III";
         return SAT_THUONG[skill] == 0 ? "§7Bất tử: §b" + BAT_TU_GIAY[dangTienHoa(thongThao(p, skill))] + " giây"
                 : "§7Sát thương: §c" + Math.round(dame(p, skill) * 10) / 10.0 + " §7(mob đã giết: " + soGiet(p, skill) + ")";
     }
@@ -586,7 +587,7 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
                 BangVfx.suongBoc(plugin, p, 10, form);
                 List<LivingEntity> ds = quanh(p, 10);
                 ds.removeIf(t -> giap.getOrDefault(t.getUniqueId(), 0L) > System.currentTimeMillis());
-                kyBangHa.thi(p, ds, dame(p, 1), t -> p.getPersistentDataContainer()
+                kyBangHa.thi(p, ds, t -> p.getPersistentDataContainer()
                         .set(killKey(1), PersistentDataType.INTEGER, soGiet(p, 1) + 1));
             }
             case 2 -> {
@@ -640,7 +641,7 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
 
     private void bangTien(Player p, int form, LivingEntity chon) {
         double st = dame(p, 0);
-        p.sendActionBar("§bĐang tụ Băng Tiễn... 3 giây");
+        p.sendActionBar("§bĐang tụ Băng Tiễn... 1,5 giây");
         BangThuong.phong(plugin, p, form, l -> hopLe(p, l), (cho, dich) -> phatNo(p, cho, dich, st, form));
     }
 
@@ -680,7 +681,7 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
             Vector day = t.getLocation().toVector().subtract(tam.toVector()).setY(0);
             if (day.lengthSquared() < 0.01) day = p.getLocation().getDirection().setY(0);
             if (day.lengthSquared() < 0.01) day = new Vector(0, 0, 1);
-            t.setVelocity(day.normalize().multiply(0.8 + form * 0.4).setY(0.45 + form * 0.12));
+            t.setVelocity(day.normalize().multiply(1.5 + form * 0.5).setY(0.8 + form * 0.15));
             if (form >= 2) BangVfx.gaiBang(plugin, t, form);
         }
     }
