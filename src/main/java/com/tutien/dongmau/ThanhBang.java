@@ -58,7 +58,7 @@ public final class ThanhBang {
         Location batDau = tu.clone().setDirection(dau);
         BlockDisplay thanh = tu.getWorld().spawn(batDau, BlockDisplay.class, d -> {
             d.setBlock((form >= 2 ? Material.BLUE_ICE : Material.PACKED_ICE).createBlockData());
-            float day = 0.14f + form * 0.03f, dai = 0.9f + form * 0.2f;
+            float day = 0.25f + form * 0.12f, dai = 1.3f + form * 0.6f;
             d.setTransformation(new Transformation(new Vector3f(-day / 2, -day / 2, -dai / 2),
                     new Quaternionf(), new Vector3f(day, day, dai), new Quaternionf()));
             d.setTeleportDuration(1);

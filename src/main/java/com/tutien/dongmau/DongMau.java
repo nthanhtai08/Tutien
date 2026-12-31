@@ -43,19 +43,20 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
         @Override public Inventory getInventory() { return inv; }
     }
 
-    private static final String[] TEN = {"Băng Tiễn", "Sương Bộc", "Băng Giáp", "Tuyệt Đối Linh Độ"};
-    private static final int[] HOI = {5, 12, 25, 60};
+    private static final String[] TEN = {"Băng Tiễn", "Sương Bộc", "Trái Tim Băng", "Tuyệt Đối Linh Độ"};
+    private static final int[] HOI = {5, 12, 60, 60};
+    private static final int[] BAT_TU_GIAY = {5, 8, 11, 15};
     private static final int[] MO_KHOA_SU_DUNG = {0, 0, 50, 100, 150};
     private static final String[] MO_TA = {
             "Bắn tia băng xa 24 ô, gây sát thương, làm chậm và đóng băng mục tiêu.",
             "Nổ sương bán kính 5 ô, gây sát thương, làm chậm mạnh và đóng băng kẻ địch.",
-            "Tạo giáp 8 giây; giảm sát thương và làm chậm kẻ tấn công.",
+            "Đóng băng trái tim, bất tử 5 giây; tiến hóa tối đa 15 giây.",
             "Đóng băng kẻ địch trong bán kính 8 ô, gây sát thương và làm chậm mạnh."
     };
     private static final String[][] DANG_TIEN_HOA = {
             {"Băng Tiễn", "Băng Liên Tiễn", "Hàn Nguyệt Tiễn", "Vĩnh Đông Tiễn"},
             {"Sương Bộc", "Hàn Sương Bộc", "Bão Tuyết", "Cực Hàn Tinh Bạo"},
-            {"Băng Giáp", "Tinh Băng Giáp", "Hàn Tâm Kết Giáp", "Vĩnh Đông Thần Khải"},
+            {"Trái Tim Băng", "Tinh Thể Băng Tâm", "Hàn Băng Chi Tâm", "Vĩnh Đông Bất Diệt Tâm"},
             {"Tuyệt Đối Linh Độ", "Băng Lao Tuyệt Đối", "Vĩnh Dạ Băng Phong", "Cực Hàn Diệt Thế"}
     };
     private static final int MAX_THONG_THAO = 300;
@@ -543,7 +544,7 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
     }
 
     private String dongSatThuong(Player p, int skill) {
-        return SAT_THUONG[skill] == 0 ? "§7Phản đòn: §c" + Math.round(3 * heSo(p, skill) * 10) / 10.0 + " sát thương"
+        return SAT_THUONG[skill] == 0 ? "§7Bất tử: §b" + BAT_TU_GIAY[dangTienHoa(thongThao(p, skill))] + " giây"
                 : "§7Sát thương: §c" + Math.round(SAT_THUONG[skill] * heSo(p, skill) * 10) / 10.0;
     }
 
@@ -583,12 +584,13 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
                     trungDon(p, t, st, 3, 3, form);
             }
             case 2 -> {
-                int seconds = 8 + form * 2;
+                int seconds = BAT_TU_GIAY[form];
                 giap.put(p.getUniqueId(), System.currentTimeMillis() + seconds * 1000L);
-                hieuUng(p, "resistance", 1 + form / 2, seconds);
-                hieuUng(p, "absorption", 1 + form, seconds);
-                no(p, 1 + form, form);
-                BangVfx.khien(plugin, p, seconds, form);
+                p.setFireTicks(0);
+                p.setFreezeTicks(0);
+                p.playSound(p.getLocation(), Sound.BLOCK_GLASS_BREAK, 1f, 0.5f);
+                p.sendTitle("§b❄ TRÁI TIM BĂNG", "§fBất tử " + seconds + " giây", 5, 30, 10);
+                BangVfx.traiTim(plugin, p, seconds, form);
             }
             case 3 -> {
                 int radius = 8 + form;
@@ -608,6 +610,17 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
     }
 
     /** true nếu chiêu đã hồi xong, đồng thời bắt đầu tính hồi chiêu mới. */
+    /** Trái Tim Băng: chặn mọi sát thương, trừ /kill và rơi khỏi thế giới. */
+    @EventHandler(priority = org.bukkit.event.EventPriority.LOWEST)
+    public void onBatTu(org.bukkit.event.entity.EntityDamageEvent e) {
+        if (!(e.getEntity() instanceof Player p)
+                || giap.getOrDefault(p.getUniqueId(), 0L) <= System.currentTimeMillis()) return;
+        var nguon = e.getCause();
+        if (nguon == org.bukkit.event.entity.EntityDamageEvent.DamageCause.KILL
+                || nguon == org.bukkit.event.entity.EntityDamageEvent.DamageCause.VOID) return;
+        e.setCancelled(true);
+    }
+
     private boolean san(Player p, String chieu, int giay) {
         String k = p.getUniqueId() + chieu;
         long now = System.currentTimeMillis(), den = hoiChieu.getOrDefault(k, 0L);
@@ -718,22 +731,6 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
                 if (p.isOnline() && !t.isDead() && p.getWorld().equals(t.getWorld()) && hopLe(p, t))
                     trungDon(p, t, 2, 1, 2, 0);
             }, 11L);
-        }
-        if (e.getEntity() instanceof Player p && giap.getOrDefault(p.getUniqueId(), 0L) > System.currentTimeMillis()) {
-            LivingEntity attacker = e.getDamager() instanceof Projectile projectile
-                    && projectile.getShooter() instanceof LivingEntity shooter
-                    ? shooter
-                    : e.getDamager() instanceof LivingEntity living ? living : null;
-            if (attacker != null && attacker != p) {
-                hieuUng(attacker, "slowness", 2, 2);
-                if (hopLe(p, attacker) && san(p, "phan", 2)) { // phản đòn tối đa mỗi 2 giây
-                    int form = dangTienHoa(thongThao(p, 2));
-                    double st = 3 * heSo(p, 2);
-                    BangVfx.tiaPhan(p, attacker);
-                    // trễ 1 tick: không gây sát thương ngay trong sự kiện đang xử lý
-                    Bukkit.getScheduler().runTask(plugin, () -> trungDon(p, attacker, st, 2, 2, form));
-                }
-            }
         }
     }
 

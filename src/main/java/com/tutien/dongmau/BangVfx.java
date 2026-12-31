@@ -9,6 +9,7 @@ import org.bukkit.Material;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Particle;
+import org.bukkit.Sound;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
@@ -48,15 +49,29 @@ final class BangVfx {
         });
     }
 
-    /** Khiên băng: các mảnh quay quanh người trong suốt thời gian Băng Giáp. */
-    static void khien(Plugin plugin, Player p, int giay, int form) {
-        int manh = 3 + form;
+    /** Trái tim băng đập trên đầu và mảnh băng quay quanh người; tiến hóa càng cao càng lớn. */
+    static void traiTim(Plugin plugin, Player p, int giay, int form) {
+        Particle.DustOptions to = new Particle.DustOptions(Color.fromRGB(80, 200, 255), 1.6f + form * 0.3f);
         chay(plugin, p, giay * 10, t -> {
+            double co = (0.05 + form * 0.018) * (t % 10 < 2 ? 1.25 : 1.0); // nhịp đập
+            double yaw = Math.toRadians(p.getLocation().getYaw());
+            Location tam = p.getLocation().add(0, 3.0 + form * 0.25, 0);
+            for (double k = 0; k < Math.PI * 2; k += 0.16) {
+                double x = 16 * Math.pow(Math.sin(k), 3);
+                double y = 13 * Math.cos(k) - 5 * Math.cos(2 * k) - 2 * Math.cos(3 * k) - Math.cos(4 * k);
+                for (double lop = 1; lop > 0.3; lop -= form >= 2 ? 0.3 : 0.7)
+                    dust(tam.clone().add(Math.cos(yaw) * x * co * lop, y * co * lop, Math.sin(yaw) * x * co * lop), to);
+            }
+            int manh = 4 + form * 3;
             for (int i = 0; i < manh; i++) {
                 double a = t * 0.25 + i * Math.PI * 2 / manh;
-                Location at = p.getLocation().add(Math.cos(a) * 0.9, 1 + Math.sin(t * 0.2 + i) * 0.4, Math.sin(a) * 0.9);
-                dust(at, DAM);
-                dust(at.add(0, 0.2, 0), NHAT);
+                Location at = p.getLocation().add(Math.cos(a) * 1.3, 0.2 + (t * 0.1 + i * 0.4) % 2.2, Math.sin(a) * 1.3);
+                dust(at, to);
+                at.getWorld().spawnParticle(Particle.SNOWFLAKE, at, 1, 0.05, 0.05, 0.05, 0);
+            }
+            if (t % 10 == 0) {
+                p.getWorld().playSound(p.getLocation(), Sound.ENTITY_WARDEN_HEARTBEAT, 1f, 1.2f);
+                vong(p.getLocation().add(0, 0.15, 0), 1.6 + form * 0.6, 0, to);
             }
         });
     }
@@ -73,7 +88,11 @@ final class BangVfx {
                 for (double d = 1; d <= r; d += 0.8)
                     dust(tam.clone().add(Math.cos(a) * d, 0, Math.sin(a) * d), NHAT);
                 if (form >= 1) // trụ băng mọc lên ở đầu mỗi cánh
-                    dust(tam.clone().add(Math.cos(a) * r, t % 10 * 0.3, Math.sin(a) * r), NHAT);
+                    for (double y = 0; y < 1.5 + form * 1.5; y += 0.35) {
+                        Location tru = tam.clone().add(Math.cos(a) * r, y, Math.sin(a) * r);
+                        dust(tru, DAM);
+                        if (form >= 3) tru.getWorld().spawnParticle(Particle.END_ROD, tru, 1, 0.1, 0.1, 0.1, 0);
+                    }
             }
             tam.getWorld().spawnParticle(Particle.SNOWFLAKE, tam.clone().add(0, 3.5, 0),
                     60 + form * 20, r / 2, 0.3, r / 2, 0.01);
@@ -124,7 +143,7 @@ final class BangVfx {
         if (u.lengthSquared() < 0.001) u = new Vector(1, 0, 0);
         u.normalize();
         Vector ngang = u, doc = n.clone().crossProduct(ngang).normalize();
-        double r = 0.7 + form * 0.12;
+        double r = 1.0 + form * 0.4;
         new BukkitRunnable() {
             int t = 0;
             @Override
@@ -155,10 +174,10 @@ final class BangVfx {
         Location tam = p.getLocation().add(0, 0.6, 0);
         chay(plugin, p, 14, t -> {
             double r = banKinh * Math.min(1.0, (t + 1) / 8.0);
-            int n = 28 + form * 8;
+            int n = 36 + form * 16;
             for (int i = 0; i < n; i++) {
                 double a = i * Math.PI * 2 / n + t * 0.15;
-                Location at = tam.clone().add(Math.cos(a) * r, Math.random() * 1.4, Math.sin(a) * r);
+                Location at = tam.clone().add(Math.cos(a) * r, Math.random() * (1.4 + form * 0.8), Math.sin(a) * r);
                 at.getWorld().spawnParticle(Particle.CLOUD, at, 2, 0.25, 0.2, 0.25, 0.01);
                 at.getWorld().spawnParticle(Particle.SNOWFLAKE, at, 2, 0.3, 0.4, 0.3, 0.03);
             }
@@ -171,19 +190,20 @@ final class BangVfx {
         Location chan = muc.getLocation();
         chan.setYaw(0);
         chan.setPitch(0);
-        float cao = 1.8f + form * 0.3f;
-        for (int i = 0; i < 4; i++) {
-            double a = i * Math.PI / 2;
-            Location goc = chan.clone().add(Math.cos(a) * 0.55, 0, Math.sin(a) * 0.55);
+        float cao = 2.2f + form * 1.0f, day = 0.3f + form * 0.15f;
+        int so = 4 + form * 2;
+        for (int i = 0; i < so; i++) {
+            double a = i * Math.PI * 2 / so;
+            Location goc = chan.clone().add(Math.cos(a) * (0.6 + form * 0.25), 0, Math.sin(a) * (0.6 + form * 0.25));
             BlockDisplay gai = chan.getWorld().spawn(goc, BlockDisplay.class, g -> {
                 g.setBlock(Material.PACKED_ICE.createBlockData());
                 g.setPersistent(false);
-                g.setTransformation(khoi(0.1f));
+                g.setTransformation(khoi(0.1f, day));
             });
             plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
                 gai.setInterpolationDelay(0);
                 gai.setInterpolationDuration(4);
-                gai.setTransformation(khoi(cao));
+                gai.setTransformation(khoi(cao, day));
             }, 2L);
             plugin.getServer().getScheduler().runTaskLater(plugin, gai::remove, 18L);
         }
@@ -192,9 +212,9 @@ final class BangVfx {
         chan.getWorld().spawnParticle(Particle.END_ROD, chan.clone().add(0, 1, 0), 20, 0.3, 0.8, 0.3, 0.05);
     }
 
-    private static Transformation khoi(float cao) {
-        return new Transformation(new Vector3f(-0.15f, 0, -0.15f), new Quaternionf(),
-                new Vector3f(0.3f, cao, 0.3f), new Quaternionf());
+    private static Transformation khoi(float cao, float day) {
+        return new Transformation(new Vector3f(-day / 2, 0, -day / 2), new Quaternionf(),
+                new Vector3f(day, cao, day), new Quaternionf());
     }
 
     /** Băng Giáp phản đòn: tia băng nối thẳng tới kẻ tấn công. */

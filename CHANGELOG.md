@@ -3,10 +3,8 @@
 
 ## Ghi chú cho bản phát hành kế tiếp
 <!-- release-notes:start -->
-- `/dongmauadmin` thêm lệnh `thuctinh`, `set`, `cap`, `hoichieu`, `item`, `xem`, `reset` và gợi ý bằng Tab.
-- Mỗi chiêu Băng Giá có hiệu ứng riêng, dày hạt hơn: chỉ Băng Tiễn còn bắn thanh băng từ cổng; Sương Bộc nổ mây sương; Tuyệt Đối Linh Độ và Băng Tâm dựng gai băng; Băng Giáp phản đòn bằng tia băng.
-- Kỹ năng tu tiên bỏ cổng và thanh băng dùng chung.
-- Tự tải bản mới từ GitHub Releases, áp dụng khi server khởi động lại.
+- Băng Giáp đổi thành Trái Tim Băng: đóng băng tim mình, bất tử 5/8/11/15 giây theo dạng tiến hóa, hồi chiêu 60 giây.
+- Hiệu ứng Băng Giá to và dày hơn, tăng mạnh theo dạng tiến hóa.
 <!-- release-notes:end -->
 
 ## TuTienPlugin v7.16.7 — 2026-12-30
