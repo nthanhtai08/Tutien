@@ -43,19 +43,19 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
         @Override public Inventory getInventory() { return inv; }
     }
 
-    private static final String[] TEN = {"Băng Tiễn", "Sương Bộc", "Trái Tim Băng", "Tuyệt Đối Linh Độ"};
+    private static final String[] TEN = {"Băng Tiễn", "Kỷ Băng Hà", "Trái Tim Băng", "Tuyệt Đối Linh Độ"};
     private static final int[] HOI = {5, 12, 60, 60};
     private static final int[] BAT_TU_GIAY = {5, 8, 11, 15};
     private static final int[] MO_KHOA_SU_DUNG = {0, 0, 50, 100, 150};
     private static final String[] MO_TA = {
             "Phóng thương băng phát nổ: hất văng, đóng băng và làm yếu kẻ địch.",
-            "Nổ sương bán kính 5 ô, gây sát thương, làm chậm mạnh và đóng băng kẻ địch.",
+            "Đóng băng bán kính 10 ô trong 10 giây. Đập băng: mob chết; người dưới 40% máu chết.",
             "Đóng băng trái tim, bất tử 5 giây; tiến hóa tối đa 15 giây.",
             "Đóng băng kẻ địch trong bán kính 8 ô, gây sát thương và làm chậm mạnh."
     };
     private static final String[][] DANG_TIEN_HOA = {
             {"Băng Tiễn", "Băng Liên Tiễn", "Hàn Nguyệt Tiễn", "Vĩnh Đông Tiễn"},
-            {"Sương Bộc", "Hàn Sương Bộc", "Bão Tuyết", "Cực Hàn Tinh Bạo"},
+            {"Kỷ Băng Hà", "Kỷ Băng Hà II", "Kỷ Băng Hà III", "Kỷ Băng Hà IV"},
             {"Trái Tim Băng", "Tinh Thể Băng Tâm", "Hàn Băng Chi Tâm", "Vĩnh Đông Bất Diệt Tâm"},
             {"Tuyệt Đối Linh Độ", "Băng Lao Tuyệt Đối", "Vĩnh Dạ Băng Phong", "Cực Hàn Diệt Thế"}
     };
@@ -71,6 +71,7 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
     private final Map<String, Long> hoiChieu = new HashMap<>();
     private final Map<UUID, Long> giap = new HashMap<>();
     private boolean dangDanh, trung;
+    private final KyBangHa kyBangHa;
 
     public DongMau(TuTienPlugin plugin) {
         this.plugin = plugin;
@@ -79,6 +80,8 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
         this.skillBloodlineKey = new NamespacedKey(plugin, "dongmau_skill_bloodline");
         this.unlockedSkillsKey = new NamespacedKey(plugin, "dongmau_unlocked_skills");
         this.totalSkillUsesKey = new NamespacedKey(plugin, "dongmau_bang_total_uses");
+        this.kyBangHa = new KyBangHa(plugin);
+        Bukkit.getPluginManager().registerEvents(kyBangHa, plugin);
     }
 
     private boolean coBang(Player p) {
@@ -579,12 +582,12 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
         switch (o) {
             case 0 -> bangTien(p, form, mucTieu);
             case 1 -> {
-                int radius = 5 + form;
-                no(p, radius, form);
-                BangVfx.suongBoc(plugin, p, radius, form);
-                double st = dame(p, 1);
-                for (LivingEntity t : quanh(p, radius))
-                    danhChieu(p, t, 1, st, 3, 3, form);
+                no(p, 10, form);
+                BangVfx.suongBoc(plugin, p, 10, form);
+                List<LivingEntity> ds = quanh(p, 10);
+                ds.removeIf(t -> giap.getOrDefault(t.getUniqueId(), 0L) > System.currentTimeMillis());
+                kyBangHa.thi(p, ds, dame(p, 1), t -> p.getPersistentDataContainer()
+                        .set(killKey(1), PersistentDataType.INTEGER, soGiet(p, 1) + 1));
             }
             case 2 -> {
                 int seconds = BAT_TU_GIAY[form];

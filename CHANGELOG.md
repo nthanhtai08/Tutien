@@ -6,7 +6,8 @@
 - Băng Tiễn tụ 3 giây thành mũi tên băng lớn dần (vẫn ngắm được), đuôi hạt khi bay, nổ phá khối xung quanh (không rơi đồ; chừa rương, bedrock, obsidian), thêm trận băng.
 - Băng Tiễn có hiệu ứng kiểu Fuga: giương cung lửa xanh khi tụ, đuôi lửa khi bay, cột lửa xoáy khi nổ.
 - Trúng đích: cổng không gian xoay mở trên trời, 5 mũi băng khổng lồ từ cổng lao xuống (4 mũi vây quanh, mũi giữa kết liễu kèm sét), thêm hiệu ứng nổ, mảnh block văng cao hơn.
-- Giết mob bằng Băng Tiễn, Sương Bộc hoặc Tuyệt Đối Linh Độ: chiêu đó +0.5 sát thương vĩnh viễn, không giới hạn.
+- Giết mob bằng Băng Tiễn, Kỷ Băng Hà hoặc Tuyệt Đối Linh Độ: chiêu đó +0.5 sát thương vĩnh viễn, không giới hạn.
+- Chiêu 2 Sương Bộc đổi thành Kỷ Băng Hà: đóng băng địa hình và sinh vật bán kính 10 ô trong 10 giây. Đập băng thì mob chết, người chơi dưới 40% máu chết, còn lại chỉ mất máu.
 <!-- release-notes:end -->
 
 ## TuTienPlugin v7.16.7 — 2026-12-30
