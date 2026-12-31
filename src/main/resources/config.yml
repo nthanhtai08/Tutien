@@ -2203,3 +2203,9 @@ thanh-thao:
   ti-le-do-hiem: 0.01
   may-man-moi-cap: 0.10         # +10% tỉ lệ gốc mỗi cấp
   reset-du-lieu-cu: true        # người chơi cũ về Phàm Nhân (có backup)
+
+# Tự cập nhật từ GitHub Releases
+auto-update:
+  enabled: true
+  check-hours: 6
+  auto-restart: false   # true = tự restart sau 60s (server phải có script restart)

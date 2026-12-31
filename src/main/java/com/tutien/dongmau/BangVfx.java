@@ -1,6 +1,11 @@
 package com.tutien.dongmau;
 
 import org.bukkit.Color;
+import org.joml.Vector3f;
+import org.joml.Quaternionf;
+import org.bukkit.util.Transformation;
+import org.bukkit.entity.BlockDisplay;
+import org.bukkit.Material;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Particle;
@@ -71,7 +76,7 @@ final class BangVfx {
                     dust(tam.clone().add(Math.cos(a) * r, t % 10 * 0.3, Math.sin(a) * r), NHAT);
             }
             tam.getWorld().spawnParticle(Particle.SNOWFLAKE, tam.clone().add(0, 3.5, 0),
-                    15 + form * 8, r / 2, 0.3, r / 2, 0.01);
+                    60 + form * 20, r / 2, 0.3, r / 2, 0.01);
         });
     }
 
@@ -143,6 +148,66 @@ final class BangVfx {
                 t++;
             }
         }.runTaskTimer(plugin, 0L, 2L);
+    }
+
+    /** Sương Bộc: mây sương dày nổ lan ra, không có thanh băng. */
+    static void suongBoc(Plugin plugin, Player p, double banKinh, int form) {
+        Location tam = p.getLocation().add(0, 0.6, 0);
+        chay(plugin, p, 14, t -> {
+            double r = banKinh * Math.min(1.0, (t + 1) / 8.0);
+            int n = 28 + form * 8;
+            for (int i = 0; i < n; i++) {
+                double a = i * Math.PI * 2 / n + t * 0.15;
+                Location at = tam.clone().add(Math.cos(a) * r, Math.random() * 1.4, Math.sin(a) * r);
+                at.getWorld().spawnParticle(Particle.CLOUD, at, 2, 0.25, 0.2, 0.25, 0.01);
+                at.getWorld().spawnParticle(Particle.SNOWFLAKE, at, 2, 0.3, 0.4, 0.3, 0.03);
+            }
+            tam.getWorld().spawnParticle(Particle.ITEM_SNOWBALL, tam, 30, r / 2, 0.8, r / 2, 0.1);
+        });
+    }
+
+    /** Gai băng trồi lên từ dưới chân mục tiêu rồi vỡ (chỉ để nhìn). */
+    static void gaiBang(Plugin plugin, LivingEntity muc, int form) {
+        Location chan = muc.getLocation();
+        chan.setYaw(0);
+        chan.setPitch(0);
+        float cao = 1.8f + form * 0.3f;
+        for (int i = 0; i < 4; i++) {
+            double a = i * Math.PI / 2;
+            Location goc = chan.clone().add(Math.cos(a) * 0.55, 0, Math.sin(a) * 0.55);
+            BlockDisplay gai = chan.getWorld().spawn(goc, BlockDisplay.class, g -> {
+                g.setBlock(Material.PACKED_ICE.createBlockData());
+                g.setPersistent(false);
+                g.setTransformation(khoi(0.1f));
+            });
+            plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
+                gai.setInterpolationDelay(0);
+                gai.setInterpolationDuration(4);
+                gai.setTransformation(khoi(cao));
+            }, 2L);
+            plugin.getServer().getScheduler().runTaskLater(plugin, gai::remove, 18L);
+        }
+        chan.getWorld().spawnParticle(Particle.BLOCK, chan, 60, 0.6, 0.3, 0.6, Material.BLUE_ICE.createBlockData());
+        chan.getWorld().spawnParticle(Particle.SNOWFLAKE, chan.clone().add(0, 1, 0), 50, 0.5, 1, 0.5, 0.08);
+        chan.getWorld().spawnParticle(Particle.END_ROD, chan.clone().add(0, 1, 0), 20, 0.3, 0.8, 0.3, 0.05);
+    }
+
+    private static Transformation khoi(float cao) {
+        return new Transformation(new Vector3f(-0.15f, 0, -0.15f), new Quaternionf(),
+                new Vector3f(0.3f, cao, 0.3f), new Quaternionf());
+    }
+
+    /** Băng Giáp phản đòn: tia băng nối thẳng tới kẻ tấn công. */
+    static void tiaPhan(Player p, LivingEntity muc) {
+        if (!p.getWorld().equals(muc.getWorld())) return;
+        Location tu = p.getLocation().add(0, 1, 0);
+        Vector v = muc.getLocation().add(0, 1, 0).toVector().subtract(tu.toVector());
+        for (double d = 0; d < v.length(); d += 0.25) {
+            Location at = tu.clone().add(v.clone().normalize().multiply(d));
+            dust(at, DAM);
+            at.getWorld().spawnParticle(Particle.END_ROD, at, 1, 0, 0, 0, 0);
+        }
+        kich(muc);
     }
 
     private static void vong(Location tam, double r, double lech, Particle.DustOptions mau) {

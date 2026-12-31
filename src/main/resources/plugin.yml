@@ -12,8 +12,8 @@ commands:
   testdongmau:
     description: "Admin: lên cấp tối đa để thử"
   dongmauadmin:
-    description: "Admin: tối đa hóa dòng máu và thông thạo kỹ năng"
-    usage: "/dongmauadmin max <người chơi>"
+    description: "Admin: quản lý dòng máu"
+    usage: "/dongmauadmin <thuctinh|max|set|cap|hoichieu|item|xem|reset> <người chơi>"
     permission: tutien.admin
   thuctinhdongmau:
     description: Thức tỉnh huyết mạch

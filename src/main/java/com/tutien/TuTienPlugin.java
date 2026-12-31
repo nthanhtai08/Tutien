@@ -164,6 +164,7 @@ public class TuTienPlugin extends JavaPlugin {
         instance = this;
         PlatformUtil.init();  // Detect Geyser/Bedrock
         saveDefaultConfig();
+        new com.tutien.update.TuCapNhat(this, getFile()).batDau();
         ensureConfigResource("dao.yml");
         ensureConfigResource("congphap.yml");
         ensureConfigResource("bach-nghe-tu-tien.yml");
