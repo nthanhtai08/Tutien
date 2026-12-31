@@ -110,6 +110,11 @@ final class KyBangHa implements Listener {
         return d;
     }
 
+    void huyPhanXa(Player p) {
+        phanXa.remove(p.getUniqueId());
+        gietPhan.remove(p.getUniqueId());
+    }
+
     void batPhanXa(Player p, double them, Consumer<LivingEntity> giet) {
         themPhan.put(p.getUniqueId(), them);
         long han = System.currentTimeMillis() + CHO_PHAN * 1000L;

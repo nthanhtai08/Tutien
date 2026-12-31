@@ -76,7 +76,16 @@ final class Adrenaline implements Listener {
         return it;
     }
 
-    private boolean laChieu(ItemStack it) {
+    /** Gỡ hiệu ứng nếu đang bộc phát (vòng đỏ tự dừng khi mất dòng máu). */
+    void thuHoi(Player p) {
+        long hetBocPhat = hoiChieu.getOrDefault(p.getUniqueId(), 0L) - HOI * 1000L + GIAY * 1000L;
+        if (hetBocPhat <= System.currentTimeMillis()) return;
+        p.removePotionEffect(PotionEffectType.SPEED);
+        p.removePotionEffect(PotionEffectType.STRENGTH);
+        p.removePotionEffect(PotionEffectType.RESISTANCE);
+    }
+
+    boolean laChieu(ItemStack it) {
         return it != null && it.hasItemMeta()
                 && it.getItemMeta().getPersistentDataContainer().has(khoaDo, PersistentDataType.BYTE);
     }

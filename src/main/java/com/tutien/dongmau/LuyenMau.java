@@ -91,6 +91,8 @@ final class LuyenMau implements Listener {
         e.setDropItems(false);
         b.getChunk().getPersistentDataContainer().remove(khoaKhoi(b));
         b.setType(Material.AIR); // không để lại nước
+        // Người đã hủy dòng máu Băng thì khối biến mất, không trả lại đồ.
+        if (!dm.daMoKhoa(p, 0)) return;
         for (ItemStack du : p.getInventory().addItem(congCu()).values()) p.getWorld().dropItem(p.getLocation(), du);
     }
 
@@ -138,7 +140,7 @@ final class LuyenMau implements Listener {
         }
     }
 
-    private void dung(UUID id) {
+    void dung(UUID id) {
         Ghe g = dangNgoi.remove(id);
         if (g == null) return;
         g.stand().remove();

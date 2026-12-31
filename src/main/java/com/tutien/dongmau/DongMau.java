@@ -123,6 +123,16 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
             else moMenu(p);
             return true;
         }
+        if (args.length > 0 && args[0].equalsIgnoreCase("huy")) {
+            if (!adrenaline.co(p) && !coBang(p)) p.sendMessage("§cBạn chưa thức tỉnh dòng máu nào.");
+            else if (args.length < 2 || !args[1].equalsIgnoreCase("xacnhan"))
+                p.sendMessage("§eHủy sẽ MẤT HẾT tiến trình và đồ dòng máu. Gõ §f/thuctinhdongmau huy xacnhan");
+            else {
+                xoaDongMau(p);
+                p.sendMessage("§aĐã hủy dòng máu và thu hồi đồ. Thức tỉnh lại: §f/thuctinhdongmau [adrenaline]");
+            }
+            return true;
+        }
         if (adrenaline.co(p)) { p.sendMessage("§cBạn đã mang dòng máu Adrenaline. Xem /menudongmau"); return true; }
         if (coBang(p)) { p.sendMessage("§cBạn đã thức tỉnh huyết mạch rồi. Xem /menudongmau"); return true; }
         if (args.length > 0 && args[0].equalsIgnoreCase(Adrenaline.ID)) {
@@ -226,10 +236,19 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
             d.setExtraInt("dm_cap", 0);
             d.setExtraInt("dm_exp", 0);
         }
-        var tui = p.getInventory();
-        for (int i = 0; i < tui.getSize(); i++)
-            if (getSkillItemIndex(tui.getItem(i)) != null) tui.setItem(i, null);
+        p.closeInventory();
+        luyenMau.dung(p.getUniqueId());
+        adrenaline.thuHoi(p);
+        kyBangHa.huyPhanXa(p);
+        for (Inventory tui : new Inventory[]{p.getInventory(), p.getEnderChest()})
+            for (int i = 0; i < tui.getSize(); i++)
+                if (laDoDongMau(tui.getItem(i))) tui.setItem(i, null);
+        if (laDoDongMau(p.getItemOnCursor())) p.setItemOnCursor(null);
         giap.remove(p.getUniqueId());
+    }
+
+    private boolean laDoDongMau(ItemStack i) {
+        return getSkillItemIndex(i) != null || luyenMau.laCongCu(i) || adrenaline.laChieu(i);
     }
 
     private boolean huongDan(CommandSender s) {
