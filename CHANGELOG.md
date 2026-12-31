@@ -8,4 +8,4 @@
 - Khối Băng Luyện Máu trong /menudongmau: ngồi và cầm chiêu, mỗi 0,5 giây +0,2 sát thương. Đập khối để cất.
 - Vẽ lại texture Băng Tâm, 4 chiêu băng và khối luyện máu.
 - Dòng máu mới Adrenaline (/thuctinhdongmau adrenaline): Bộc Phát tăng tốc, sức mạnh, kháng trong 30 giây, kèm xoắn hạt đỏ vàng, lửa dưới chân, tia điện và đếm ngược; vòng đỏ bán kính 4 ô gây 3 sát thương mỗi 0,6 giây; sau đó kiệt sức 4 giây. Hồi 40 giây. Bị động khi máu dưới 30%.
-- Người chơi tự hủy thức tỉnh bằng /thuctinhdongmau huy xacnhan để đổi dòng máu; tiến trình bị xóa, đồ dòng máu bị thu hồi.\n<!-- release-notes:end -->
+- Người chơi tự hủy thức tỉnh bằng /thuctinhdongmau huy xacnhan để đổi dòng máu; tiến trình bị xóa, đồ dòng máu bị thu hồi.\n- /thuctinhdongmau mở bảng chọn dòng máu: Băng Giá hoặc Adrenaline.\n<!-- release-notes:end -->

@@ -129,16 +129,62 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
                 p.sendMessage("§eHủy sẽ MẤT HẾT tiến trình và đồ dòng máu. Gõ §f/thuctinhdongmau huy xacnhan");
             else {
                 xoaDongMau(p);
-                p.sendMessage("§aĐã hủy dòng máu và thu hồi đồ. Thức tỉnh lại: §f/thuctinhdongmau [adrenaline]");
+                p.sendMessage("§aĐã hủy dòng máu và thu hồi đồ. Thức tỉnh lại: §f/thuctinhdongmau");
             }
             return true;
         }
         if (adrenaline.co(p)) { p.sendMessage("§cBạn đã mang dòng máu Adrenaline. Xem /menudongmau"); return true; }
         if (coBang(p)) { p.sendMessage("§cBạn đã thức tỉnh huyết mạch rồi. Xem /menudongmau"); return true; }
-        if (args.length > 0 && args[0].equalsIgnoreCase(Adrenaline.ID)) {
-            adrenaline.thucTinh(p);
-            return true;
-        }
+        if (args.length > 0 && args[0].equalsIgnoreCase(Adrenaline.ID)) adrenaline.thucTinh(p);
+        else if (args.length > 0 && args[0].equalsIgnoreCase(BLOODLINE_ID)) thucTinhBang(p);
+        else moChonMau(p);
+        return true;
+    }
+
+    private static final class ChonMau implements InventoryHolder {
+        Inventory inv;
+        @Override public Inventory getInventory() { return inv; }
+    }
+
+    private void moChonMau(Player p) {
+        ChonMau m = new ChonMau();
+        m.inv = Bukkit.createInventory(m, 27, "§8Chọn huyết mạch");
+        luaChon(m.inv, 11, 920001, "§b§lBăng Giá",
+                "§74 chiêu băng, mở dần theo lượt dùng.", "§7Luyện thêm sát thương bằng khối băng.");
+        luaChon(m.inv, 15, 920030, "§c§lAdrenaline",
+                "§7Bộc phát tốc độ, sức mạnh, kháng.", "§7Vòng đỏ đánh mọi kẻ địch quanh bạn.");
+        p.openInventory(m.inv);
+    }
+
+    private void luaChon(Inventory inv, int o, int model, String ten, String... mota) {
+        ItemStack it = new ItemStack(Material.PAPER);
+        ItemMeta meta = it.getItemMeta();
+        meta.setDisplayName(ten);
+        List<String> lore = new ArrayList<>(List.of(mota));
+        lore.add("§eBấm để thức tỉnh. Mỗi người một dòng máu.");
+        meta.setLore(lore);
+        meta.setCustomModelData(model);
+        it.setItemMeta(meta);
+        inv.setItem(o, it);
+    }
+
+    @EventHandler
+    public void onChonMau(InventoryClickEvent e) {
+        if (!(e.getView().getTopInventory().getHolder() instanceof ChonMau)) return;
+        e.setCancelled(true);
+        if (!(e.getWhoClicked() instanceof Player p) || (e.getRawSlot() != 11 && e.getRawSlot() != 15)) return;
+        p.closeInventory();
+        if (adrenaline.co(p) || coBang(p)) return; // đã thức tỉnh rồi
+        if (e.getRawSlot() == 11) thucTinhBang(p);
+        else adrenaline.thucTinh(p);
+    }
+
+    @EventHandler
+    public void onKeoChonMau(InventoryDragEvent e) {
+        if (e.getView().getTopInventory().getHolder() instanceof ChonMau) e.setCancelled(true);
+    }
+
+    private void thucTinhBang(Player p) {
         p.getPersistentDataContainer().set(key, PersistentDataType.STRING, "bang");
         dongBoTrangThai(p);
         PlayerData d = plugin.getDataManager().get(p);
@@ -151,7 +197,6 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
         p.playSound(p.getLocation(), Sound.BLOCK_GLASS_BREAK, 1f, 0.6f);
         BangVfx.thucTinh(plugin, p);
         p.sendMessage("§bDùng chiêu: §fcầm ô 1-4, giữ Shift + bấm F. Xem kỹ năng: §f/menudongmau");
-        return true;
     }
 
     private static final List<String> LENH_ADMIN =
@@ -268,6 +313,9 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
 
     @Override
     public List<String> onTabComplete(CommandSender sender, Command cmd, String alias, String[] args) {
+        if (cmd.getName().equalsIgnoreCase("thuctinhdongmau") && args.length == 1)
+            return java.util.stream.Stream.of(BLOODLINE_ID, Adrenaline.ID, "huy")
+                    .filter(x -> x.startsWith(args[0].toLowerCase())).toList();
         if (!cmd.getName().equalsIgnoreCase("dongmauadmin") || !sender.hasPermission("tutien.admin")) return List.of();
         List<String> goiY = switch (args.length) {
             case 1 -> LENH_ADMIN;
