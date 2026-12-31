@@ -133,7 +133,7 @@ public class HudManager {
             obj.setDisplaySlot(DisplaySlot.SIDEBAR);
             obj.numberFormat(NumberFormat.blank()); // ẩn cột số đỏ
         }
-        List<String> moi = List.of(
+        List<String> moi = new ArrayList<>(List.of(
                 "§7Tên: §f" + p.getName(),
                 "§7Cảnh giới: §a" + d.getRealmName() + " " + d.getRank(),
                 "§7Môn phái: §f" + (d.hasClass() ? d.getClassType().getDisplayName() : "chưa chọn"),
@@ -142,8 +142,10 @@ public class HudManager {
                 "§7Máu: §c" + Math.round(p.getHealth()) + "§7/§c" + Math.round(d.calculateMaxHealth()),
                 "§7Tiên Duyên: §e" + core.diem(d),
                 "§7Tháp: §dtầng " + d.getExtraInt("tg_thap", 0),
-                "§7Hạ gục: §f" + d.getKills());
+                "§7Hạ gục: §f" + d.getKills()));
+        if (plugin.getDongMau() != null) moi.addAll(plugin.getDongMau().dongThongTin(d));
         List<String> cu = lines.computeIfAbsent(id, k -> new ArrayList<>(Collections.nCopies(moi.size(), "")));
+        while (cu.size() < moi.size()) cu.add("");
         for (int i = 0; i < moi.size(); i++) {
             // Mã màu vô hình ở đuôi giữ cho mỗi dòng là duy nhất
             String dong = moi.get(i) + "§" + Integer.toHexString(i) + "§r";

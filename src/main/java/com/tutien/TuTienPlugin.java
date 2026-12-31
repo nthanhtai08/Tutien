@@ -279,6 +279,15 @@ public class TuTienPlugin extends JavaPlugin {
         com.tutien.vatpham.VatPhamManager vatPham = new com.tutien.vatpham.VatPhamManager(this, thanhThao);
         getServer().getPluginManager().registerEvents(vatPham, this);
         choDen.setVatPham(vatPham);
+        dongMau = new com.tutien.dongmau.DongMauManager(this);
+        getServer().getPluginManager().registerEvents(dongMau, this);
+        for (String lenh : new String[]{"thuctinhdongmau", "menudongmau", "testdongmau"})
+            getCommand(lenh).setExecutor(dongMau);
+        dongMauCore = new com.tutien.dongmau.DongMau(this);
+        getServer().getPluginManager().registerEvents(dongMauCore, this);
+        getCommand("thuctinhdongmau").setExecutor(dongMauCore);
+        getCommand("menudongmau").setExecutor(dongMauCore);
+        getCommand("dongmauadmin").setExecutor(dongMauCore);
         mythicMobsHook = new MythicMobsHook(this);
         itemsAdderEffectHook = new com.tutien.hooks.ItemsAdderEffectHook(this);
 
@@ -730,6 +739,10 @@ public class TuTienPlugin extends JavaPlugin {
     public com.tutien.coduyen.CoDuyenManager getCoDuyenManager() { return coDuyenManager; }
     public SkillManager         getSkillManager()        { return skillManager; }
     public PassiveSkillManager  getPassiveSkillManager() { return passiveSkillManager; }
+    private com.tutien.dongmau.DongMauManager dongMau;
+    public com.tutien.dongmau.DongMauManager getDongMau() { return dongMau; }
+    private com.tutien.dongmau.DongMau dongMauCore;
+    public com.tutien.dongmau.DongMau getDongMauCore() { return dongMauCore; }
     public SkillItemManager     getSkillItemManager()    { return skillItemManager; }
     public CombatListener       getCombatListener()      { return combatListener; }
     public BreakthroughManager  getBreakthroughManager() { return breakthroughManager; }

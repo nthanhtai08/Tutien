@@ -9,6 +9,16 @@ depend: []
 softdepend: [floodgate, Geyser-Spigot, LuckPerms, Vault, WorldEdit, WorldGuard, GriefPrevention, PlaceholderAPI, BetterHud, MythicMobs, AuraSkills, SimplePets, ItemsAdder, Citizens]
 
 commands:
+  testdongmau:
+    description: "Admin: lên cấp tối đa để thử"
+  dongmauadmin:
+    description: "Admin: tối đa hóa dòng máu và thông thạo kỹ năng"
+    usage: "/dongmauadmin max <người chơi>"
+    permission: tutien.admin
+  thuctinhdongmau:
+    description: Thức tỉnh huyết mạch
+  menudongmau:
+    description: Xem kỹ năng huyết mạch
   an:
     description: "Hệ thống Ấn"
     aliases: [seal, andao]

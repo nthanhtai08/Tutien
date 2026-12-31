@@ -73,13 +73,32 @@ for i in ids:
     ve(loai,TIER[int(t)-1]).save(f"{root}/assets/tutien/textures/item/{i}.png")
     ghi(f"{root}/assets/tutien/models/item/{i}.json",{"parent":"minecraft:item/generated","textures":{"layer0":f"tutien:item/{i}"}})
 so={i:BASE+n+1 for n,i in enumerate(ids)}; het=BASE+len(ids)+1
+# Dòng máu: vật phẩm Băng Tâm + biểu tượng bông tuyết trên thanh tiến trình
+def bong(n):
+    im=Image.new("RGBA",(n,n)); d=ImageDraw.Draw(im); a,m,b=0,n//2,n-1; c=(140,220,255,255)
+    for l in ((m,a,m,b),(a,m,b,m),(1,1,b-1,b-1),(1,b-1,b-1,1)): d.line(l,fill=c)
+    d.point((m,m),fill=(255,255,255,255)); return im
+bt=bong(15); bt2=Image.new("RGBA",(16,16)); bt2.paste(bt,(0,0))
+bt2.save(root+"/assets/tutien/textures/item/bang_tam.png")
+ghi(root+"/assets/tutien/models/item/bang_tam.json",{"parent":"minecraft:item/generated","textures":{"layer0":"tutien:item/bang_tam"}})
+an=Image.new("RGBA",(16,16)); ad=ImageDraw.Draw(an)
+ad.polygon([(5,1),(10,1),(11,3),(10,14),(5,14),(4,3)],fill=(226,207,151,255),outline=(63,40,28,255))
+ad.line([(6,4),(9,4),(7,6),(9,8),(6,10),(9,12)],fill=(174,35,43,255),width=1)
+ad.line([(4,3),(11,3)],fill=(191,47,44,255),width=1)
+an.save(root+"/assets/tutien/textures/item/an_phu.png")
+ghi(root+"/assets/tutien/models/item/an_phu.json",{"parent":"minecraft:item/generated","textures":{"layer0":"tutien:item/an_phu"}})
+os.makedirs(root+"/assets/tutien/textures/font")
+bong(9).save(root+"/assets/tutien/textures/font/bang.png")
+ghi(root+"/assets/minecraft/font/default.json",{"providers":[{"type":"bitmap","file":"tutien:font/bang.png","ascent":8,"height":9,"chars":["\ue000"]}]})
+so["bang_tam"]=920001
 # 1.21.1 - 1.21.3
-ghi(root+"/assets/minecraft/models/item/paper.json",{"parent":"minecraft:item/generated","textures":{"layer0":"minecraft:item/paper"},
-  "overrides":[{"predicate":{"custom_model_data":so[i]},"model":f"tutien:item/{i}"} for i in ids]+[{"predicate":{"custom_model_data":het},"model":"minecraft:item/paper"}]})
-# 1.21.4+
 m=lambda x:{"type":"minecraft:model","model":x}
+muc=[(so[i],f"tutien:item/{i}") for i in ids]+[(het,"minecraft:item/paper"),(920001,"tutien:item/bang_tam"),(920002,"minecraft:item/paper"),(920010,"tutien:item/an_phu")]
+ghi(root+"/assets/minecraft/models/item/paper.json",{"parent":"minecraft:item/generated","textures":{"layer0":"minecraft:item/paper"},
+  "overrides":[{"predicate":{"custom_model_data":n},"model":x} for n,x in muc]})
+# 1.21.4+
 ghi(root+"/assets/minecraft/items/paper.json",{"model":{"type":"minecraft:range_dispatch","property":"minecraft:custom_model_data","fallback":m("minecraft:item/paper"),
-  "entries":[{"threshold":so[i],"model":m(f"tutien:item/{i}")} for i in ids]+[{"threshold":het,"model":m("minecraft:item/paper")}]}})
+  "entries":[{"threshold":n,"model":m(x)} for n,x in muc]}})
 ghi(root+"/pack.mcmeta",{"pack":{"description":"TuTien - do custom","pack_format":34,"supported_formats":[34,99],"min_format":34,"max_format":99}})
 with zipfile.ZipFile("TuTien-resourcepack.zip","w",zipfile.ZIP_DEFLATED) as z:
     for d,_,fs in os.walk(root):

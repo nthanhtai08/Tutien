@@ -88,6 +88,7 @@ public abstract class Skill {
         plugin.debug("Skill result: player=" + player.getName() + ", skill=" + id + ", success=" + success);
         if (success) {
             if (plugin.getEffectEngine() != null) plugin.getEffectEngine().skillCast(player, id);
+            com.tutien.dongmau.ThanhBang.trinhDien(plugin, player);
         } else {
             // Nếu execute trả về false (hủy bỏ, không có mục tiêu, ...) thì hoàn lại hồi chiêu
             data.setSkillCooldown(id, 0);

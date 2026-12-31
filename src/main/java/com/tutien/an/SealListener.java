@@ -20,12 +20,14 @@ import java.util.*;
 public final class SealListener implements Listener, CommandExecutor, TabCompleter {
     private final SealManager m;
     private final NamespacedKey tokenKey;
+    private final NamespacedKey tokenUnlockedKey;
     private final Map<UUID, Long> lastClick = new HashMap<>();
     private final Map<String, Long> hitExp = new HashMap<>();
 
     public SealListener(SealManager m) {
         this.m = m;
         this.tokenKey = new NamespacedKey(m.plugin, "an_phu");
+        this.tokenUnlockedKey = new NamespacedKey(m.plugin, "an_phu_unlocked");
     }
 
     private boolean isToken(ItemStack i) {
@@ -71,6 +73,7 @@ public final class SealListener implements Listener, CommandExecutor, TabComplet
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
     public void onDrop(PlayerDropItemEvent e) {
         Player p = e.getPlayer();
+        if (isToken(e.getItemDrop().getItemStack())) { e.setCancelled(true); return; }
         if (!m.isActive(p) || m.profile(p).touch() || p.isSneaking()) return; // Shift+Q vẫn vứt đồ
         ItemStack dropped = e.getItemDrop().getItemStack();
         if (!usable(p, dropped) || !p.getInventory().getItemInMainHand().getType().isAir()) return;
@@ -146,6 +149,71 @@ public final class SealListener implements Listener, CommandExecutor, TabComplet
 
     // ---------- menu & lệnh ----------
 
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onTokenDeath(PlayerDeathEvent e) {
+        boolean found = false;
+        Iterator<ItemStack> drops = e.getDrops().iterator();
+        while (drops.hasNext()) {
+            if (!isToken(drops.next())) continue;
+            drops.remove();
+            found = true;
+        }
+        if (found) e.getEntity().getPersistentDataContainer().set(tokenUnlockedKey, PersistentDataType.BYTE, (byte) 1);
+    }
+
+    @EventHandler
+    public void onTokenRespawn(PlayerRespawnEvent e) {
+        Player p = e.getPlayer();
+        Bukkit.getScheduler().runTask(m.plugin, () -> {
+            if (!p.isOnline() || !p.getPersistentDataContainer().has(tokenUnlockedKey, PersistentDataType.BYTE)
+                    || hasToken(p)) return;
+            if (giveToken(p)) p.sendMessage("§eẤn Phù đã được khôi phục vào hotbar.");
+            else p.sendMessage("§eTúi đồ đầy; dùng /an item sau khi dọn chỗ để lấy lại Ấn Phù.");
+        });
+    }
+
+    private ItemStack token() {
+        ItemStack token = named(Material.PAPER, "§cẤn Phù");
+        ItemMeta meta = token.getItemMeta();
+        meta.setCustomModelData(920010);
+        meta.getPersistentDataContainer().set(tokenKey, PersistentDataType.BYTE, (byte) 1);
+        token.setItemMeta(meta);
+        return token;
+    }
+
+    private boolean hasToken(Player p) {
+        return Arrays.stream(p.getInventory().getStorageContents()).anyMatch(this::isToken);
+    }
+
+    private boolean giveToken(Player p) {
+        ItemStack customToken = token();
+        ItemStack[] contents = p.getInventory().getStorageContents();
+        for (int slot = 0; slot < contents.length; slot++) {
+            if (!isToken(contents[slot])) continue;
+            ItemMeta meta = contents[slot].getItemMeta();
+            if (contents[slot].getType() != Material.PAPER || !meta.hasCustomModelData()
+                    || meta.getCustomModelData() != 920010) p.getInventory().setItem(slot, customToken);
+            return true;
+        }
+        if (p.getInventory().getItem(8) == null || p.getInventory().getItem(8).getType().isAir()) {
+            p.getInventory().setItem(8, customToken);
+            return true;
+        }
+        for (int slot = 0; slot < 9; slot++) {
+            ItemStack current = p.getInventory().getItem(slot);
+            if (current == null || current.getType().isAir()) {
+                p.getInventory().setItem(slot, customToken);
+                return true;
+            }
+        }
+        return p.getInventory().addItem(customToken).isEmpty();
+    }
+
+    private boolean restoreToken(Player p) {
+        if (!p.getPersistentDataContainer().has(tokenUnlockedKey, PersistentDataType.BYTE)) return false;
+        return giveToken(p);
+    }
+
     private static ItemStack named(Material type, String name) {
         ItemStack i = new ItemStack(type);
         ItemMeta meta = i.getItemMeta();
@@ -175,7 +243,11 @@ public final class SealListener implements Listener, CommandExecutor, TabComplet
         switch (a.length == 0 ? "" : a[0].toLowerCase(Locale.ROOT)) {
             case "bat" -> m.activate(p);
             case "tat" -> m.deactivate(p);
-            case "menu" -> m.openMenu(p);
+            case "menu" -> {
+                if (p.getPersistentDataContainer().has(tokenUnlockedKey, PersistentDataType.BYTE) && !restoreToken(p))
+                    p.sendMessage("§eTúi đồ đầy; dùng /an item sau khi dọn chỗ để lấy lại Ấn Phù.");
+                m.openMenu(p);
+            }
             case "chon" -> {
                 String id = a.length > 1 ? a[1].toUpperCase(Locale.ROOT) : "";
                 Arrays.stream(SealType.values()).filter(t -> t.name().equals(id)).findFirst()
@@ -184,11 +256,9 @@ public final class SealListener implements Listener, CommandExecutor, TabComplet
             case "go" -> m.unequip(p);
             case "dotpha" -> m.breakthrough().start(p);
             case "item" -> {
-                ItemStack token = named(Material.BLAZE_ROD, "§cẤn Phù");
-                ItemMeta meta = token.getItemMeta();
-                meta.getPersistentDataContainer().set(tokenKey, PersistentDataType.BYTE, (byte) 1);
-                token.setItemMeta(meta);
-                if (!p.getInventory().containsAtLeast(token, 1)) p.getInventory().addItem(token);
+                p.getPersistentDataContainer().set(tokenUnlockedKey, PersistentDataType.BYTE, (byte) 1);
+                if (giveToken(p)) p.sendMessage("§aẤn Phù custom đã được đặt vào hotbar hoặc túi đồ.");
+                else p.sendMessage("§cTúi đồ đầy. Dọn chỗ rồi dùng lại /an item để nhận Ấn Phù.");
             }
             case "mode" -> {
                 String mode = a.length > 1 ? a[1].toLowerCase(Locale.ROOT) : "";

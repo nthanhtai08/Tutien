@@ -1,8 +1,27 @@
-# Bản chỉnh sửa (không phải bản gốc của tác giả)
+# TuTienPlugin — Changelog
+> Bản chỉnh sửa (không phải bản gốc của tác giả).
+
+## Ghi chú cho bản phát hành kế tiếp
+<!-- release-notes:start -->
+- Thêm VFX Dòng Máu Băng Giá: tia xoắn, sóng sương, khiên băng xoay, trận tuyết sáu cánh, cột băng khi thức tỉnh/tiến hóa.
+- Thêm BossBar tiến trình tu vi theo lượng Linh Khí, hiển thị dòng máu và màu tương ứng.
+- Hoàn thiện kỹ năng chủ động Băng Giá: mô tả khớp hiệu ứng, làm chậm/đóng băng mục tiêu và thêm hạt khi thi triển.
+- Mở kỹ năng 2/3/4 sau tổng cộng 50/100/150 lượt dùng; mỗi kỹ năng có thông thạo riêng và tiến hóa ở 100/200/300 lượt.
+- Thêm ba dạng tiến hóa cho từng kỹ năng, tăng sức mạnh/hiệu ứng theo dạng và lưu tiến trình riêng theo dòng máu để hỗ trợ mở rộng.
+- Đồng bộ trạng thái thức tỉnh và hiệu ứng; thêm lệnh admin `/dongmauadmin max <người chơi đang online>`.
+- Release dùng ghi chú trong `CHANGELOG.md`, kèm commit mới; webhook Discord có separator và accent color.
+<!-- release-notes:end -->
+
+## TuTienPlugin v7.16.7 — 2026-12-30
+- Hỗ trợ thao tác chạm trên kỹ năng chủ động Dòng Máu Băng Giá; chọn trong `/menudongmau` để nhận vật phẩm custom trên hotbar.
+- Vật phẩm kỹ năng Dòng Máu và Ấn Phù không rơi khi chết, được khôi phục khi hồi sinh và có thể lấy lại qua menu/lệnh.
+- Thêm custom model và texture Ấn Phù vào resource-pack generator.
+- Webhook build tổng hợp commit gần nhất, bỏ commit chỉ cập nhật README và gửi thông báo Discord dạng Components V2.
+
 - Thêm Thế Giới Tu Tiên (`tutien_gioi`) và NPC ngồi thiền dịch chuyển: `/ttadmin npc tao [ve]`, `/ttadmin npc xoa`.
 - Thêm phân hệ Tiên Giới (`/tiengioi`, `/tg`), xem `TIENGIOI.md`.
 
-# ⚔️ TuTienPlugin v7.7.5 — Changelog
+# ⚔️ TuTienPlugin v7.14.6 — Changelog
 
 ## 1. Cân Bằng Tốc Độ Tu Luyện & Hệ Thống Tư Chất
 - **Giảm tốc độ tu luyện tổng thể** (`config.yml`):
@@ -61,4 +80,4 @@
   - Gõ `/tutien` hoặc `/tutien menu` để mở giao diện tổng hợp truy cập nhanh tu luyện, đột phá, chọn Môn Phái (`/tutien chon`), chọn Đạo Hướng (`/tutien dao`), Tông Môn, Linh Sủng, Túi Tu Tiên, Pháp Bảo... mà không cần nhớ nhiều câu lệnh.
 
 ---
-- **Build Artifact**: `target/TuTienPlugin-free-7.7.5.jar`
+- **Build Artifact**: `target/TuTienPlugin-free-7.16.7.jar`
