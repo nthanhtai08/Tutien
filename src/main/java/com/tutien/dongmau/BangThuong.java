@@ -78,6 +78,26 @@ final class BangThuong {
                     w.spawnParticle(Particle.DUST, p.getLocation().add(Math.cos(a) * r, 0.1, Math.sin(a) * r),
                             1, 0, 0, 0, 0, i % 3 == 0 ? trang : xanh);
                 }
+                // kiểu Fuga: cung lửa giương ra, dây kéo dần về sau
+                Vector huong = p.getEyeLocation().getDirection();
+                Vector ngang = huong.clone().crossProduct(new Vector(0, 1, 0));
+                if (ngang.lengthSquared() < 0.001) ngang = new Vector(1, 0, 0);
+                ngang.normalize();
+                Vector len = ngang.clone().crossProduct(huong).normalize();
+                double dai = (1.2 + form * 0.3) * Math.min(1, phan * 1.5);
+                Location keo = o.clone().subtract(huong.clone().multiply(0.5 + phan * 1.3));
+                for (double k = -1; k <= 1; k += 0.1) {
+                    Location canhCung = o.clone().add(len.clone().multiply(k * dai))
+                            .add(huong.clone().multiply(0.6 - k * k * 0.9));
+                    w.spawnParticle(Particle.SOUL_FIRE_FLAME, canhCung, 1, 0.02, 0.02, 0.02, 0.005);
+                    if (t % 2 == 0) { // dây cung
+                        Location dau = o.clone().add(len.clone().multiply(k * dai))
+                                .subtract(huong.clone().multiply(0.3 * Math.abs(k)));
+                        Vector veKeo = keo.toVector().subtract(o.toVector()).multiply(1 - Math.abs(k));
+                        w.spawnParticle(Particle.DUST, dau.add(veKeo), 1, 0, 0, 0, 0, trang);
+                    }
+                }
+                w.spawnParticle(Particle.SOUL_FIRE_FLAME, keo, 3 + form, 0.1, 0.1, 0.1, 0.03);
                 if (t % 10 == 0) w.playSound(o, Sound.BLOCK_AMETHYST_BLOCK_CHIME, 1.5f, (float) (0.6 + phan));
                 if (t == TU - 1) ban(o);
             }
@@ -133,6 +153,7 @@ final class BangThuong {
                         w.spawnParticle(Particle.DUST, h, 1, 0, 0, 0, 0, i % 2 == 0 ? xanh : trang);
                     }
                 }
+                w.spawnParticle(Particle.SOUL_FIRE_FLAME, at, 25 + form * 12, 0.25, 0.25, 0.25, 0.12);
                 w.spawnParticle(Particle.SNOWFLAKE, at, 12 + form * 8, 0.3, 0.3, 0.3, 0.08);
                 w.spawnParticle(Particle.END_ROD, at, 3 + form * 2, 0.15, 0.15, 0.15, 0.04);
             }
@@ -301,6 +322,13 @@ final class BangThuong {
                     return;
                 }
                 double r = banKinh * t / 8.0;
+                for (double h = 0; h < t * (1 + form * 0.3); h += 0.35) { // cột lửa xoáy bốc lên
+                    double a = h * 1.8 + t, rc = 0.5 + form * 0.25 + h * 0.08;
+                    for (int i = 0; i < 3; i++)
+                        w.spawnParticle(Particle.SOUL_FIRE_FLAME,
+                                tam.clone().add(Math.cos(a + i * 2.1) * rc, h, Math.sin(a + i * 2.1) * rc),
+                                2, 0.1, 0.1, 0.1, 0.02);
+                }
                 int n = (int) (20 + r * 9);
                 for (int i = 0; i < n; i++) {
                     double a = i * Math.PI * 2 / n;
