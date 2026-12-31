@@ -48,7 +48,7 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
     private static final int[] BAT_TU_GIAY = {5, 8, 11, 15};
     private static final int[] MO_KHOA_SU_DUNG = {0, 0, 50, 100, 150};
     private static final String[] MO_TA = {
-            "Bắn tia băng xa 24 ô, gây sát thương, làm chậm và đóng băng mục tiêu.",
+            "Phóng thương băng phát nổ: hất văng, đóng băng và làm yếu kẻ địch.",
             "Nổ sương bán kính 5 ô, gây sát thương, làm chậm mạnh và đóng băng kẻ địch.",
             "Đóng băng trái tim, bất tử 5 giây; tiến hóa tối đa 15 giây.",
             "Đóng băng kẻ địch trong bán kính 8 ô, gây sát thương và làm chậm mạnh."
@@ -633,37 +633,37 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
     }
 
     private void bangTien(Player p, int form, LivingEntity chon) {
-        Location mat = p.getEyeLocation();
-        Vector huong = mat.getDirection();
-        p.getWorld().playSound(mat, Sound.BLOCK_GLASS_BREAK, 1f, 1.6f);
-        LivingEntity t = chon;
-        Location diem = null;
-        if (t == null) { // không bấm trực tiếp: khóa mục tiêu đang ngắm
-            var kq = p.getWorld().rayTrace(mat, huong, 24, FluidCollisionMode.NEVER, true, 0.6,
+        LivingEntity muc = chon;
+        if (muc == null) { // không bấm trực tiếp: khóa mục tiêu đang ngắm
+            Location mat = p.getEyeLocation();
+            var kq = p.getWorld().rayTrace(mat, mat.getDirection(), 32, FluidCollisionMode.NEVER, true, 0.6,
                     en -> en != p && en instanceof LivingEntity l && hopLe(p, l));
-            if (kq != null && kq.getHitEntity() instanceof LivingEntity l) t = l;
-            else diem = kq != null ? kq.getHitPosition().toLocation(p.getWorld())
-                    : mat.clone().add(huong.clone().multiply(24));
+            if (kq != null && kq.getHitEntity() instanceof LivingEntity l) muc = l;
         }
-        LivingEntity muc = t;
         double st = SAT_THUONG[0] * heSo(p, 0);
-        for (int i = 0; i <= form; i++) { // thanh đầu mang sát thương, còn lại để nhìn
-            ThanhBang.phong(plugin, viTriCong(p), muc, diem, form,
-                    i == 0 && muc != null ? () -> trungDon(p, muc, st, 1, 3, form) : null);
-        }
+        BangVfx.cong(plugin, p.getEyeLocation().add(p.getEyeLocation().getDirection()),
+                p.getEyeLocation().getDirection(), form);
+        BangThuong.phong(plugin, p, muc, form, l -> hopLe(p, l), (cho, dich) -> phatNo(p, cho, dich, st, form));
     }
 
-    /** Điểm ngẫu nhiên phía sau, trên đầu người thi triển; vướng tường thì dùng tầm mắt. */
-    private Location viTriCong(Player p) {
-        Location mat = p.getEyeLocation();
-        Vector truoc = mat.getDirection().setY(0);
-        if (truoc.lengthSquared() < 0.001) truoc = new Vector(0, 0, 1);
-        truoc.normalize();
-        Vector ben = new Vector(-truoc.getZ(), 0, truoc.getX());
-        Location cua = mat.clone().subtract(truoc.multiply(1.5))
-                .add(ben.multiply(Math.random() * 6 - 3))
-                .add(0, 0.3 + Math.random() * 2.2, 0);
-        return cua.getBlock().getType().isSolid() ? mat : cua;
+    /** Nổ Băng Thương: sát thương lan, hất văng, đóng băng và suy yếu. */
+    private void phatNo(Player p, Location tam, LivingEntity trucTiep, double st, int form) {
+        if (!p.isOnline() || !p.getWorld().equals(tam.getWorld())) return;
+        double banKinh = 2.5 + form * 1.2;
+        BangThuong.hieuUngNo(plugin, tam, banKinh, form);
+        for (var en : tam.getWorld().getNearbyEntities(tam, banKinh, banKinh, banKinh)) {
+            if (!(en instanceof LivingEntity t) || t == p || !hopLe(p, t)) continue;
+            if (giap.getOrDefault(t.getUniqueId(), 0L) > System.currentTimeMillis()) continue; // đang bất tử
+            trungDon(p, t, t == trucTiep ? st : st * 0.6, 2, 3, form);
+            hieuUng(t, "weakness", 1 + form / 2, 4 + form);
+            // vượt ngưỡng đóng băng: màn hình phủ tuyết và run như lún trong tuyết
+            t.setFreezeTicks(t.getMaxFreezeTicks() + 60 + form * 40);
+            Vector day = t.getLocation().toVector().subtract(tam.toVector()).setY(0);
+            if (day.lengthSquared() < 0.01) day = p.getLocation().getDirection().setY(0);
+            if (day.lengthSquared() < 0.01) day = new Vector(0, 0, 1);
+            t.setVelocity(day.normalize().multiply(0.8 + form * 0.4).setY(0.45 + form * 0.12));
+            if (form >= 2) BangVfx.gaiBang(plugin, t, form);
+        }
     }
 
     private void trungDon(Player p, LivingEntity t, double satThuong, int capCham, int giay, int form) {

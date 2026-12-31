@@ -3,8 +3,7 @@
 
 ## Ghi chú cho bản phát hành kế tiếp
 <!-- release-notes:start -->
-- Băng Giáp đổi thành Trái Tim Băng: đóng băng tim mình, bất tử 5/8/11/15 giây theo dạng tiến hóa, hồi chiêu 60 giây.
-- Hiệu ứng Băng Giá to và dày hơn, tăng mạnh theo dạng tiến hóa.
+- Băng Tiễn thành thương băng phát nổ: hất văng, đóng băng, suy yếu; bán kính nổ 2.5/3.7/4.9/6.1 ô theo dạng tiến hóa, hiệu ứng hạt dày hơn.
 <!-- release-notes:end -->
 
 ## TuTienPlugin v7.16.7 — 2026-12-30
