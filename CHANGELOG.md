@@ -3,7 +3,7 @@
 
 ## Ghi chú cho bản phát hành kế tiếp
 <!-- release-notes:start -->
-- Băng Tiễn tụ 3 giây thành mũi tên băng lớn dần (vẫn ngắm được), đuôi hạt khi bay, nổ làm khối văng lên (không phá địa hình).
+- Băng Tiễn tụ 3 giây thành mũi tên băng lớn dần (vẫn ngắm được), đuôi hạt khi bay, nổ phá khối xung quanh (không rơi đồ; chừa rương, bedrock, obsidian), thêm trận băng và gai băng.
 - Giết mob bằng Băng Tiễn, Sương Bộc hoặc Tuyệt Đối Linh Độ: chiêu đó +0.5 sát thương vĩnh viễn, không giới hạn.
 <!-- release-notes:end -->
 

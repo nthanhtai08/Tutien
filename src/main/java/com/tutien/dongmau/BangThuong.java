@@ -1,10 +1,14 @@
 package com.tutien.dongmau;
 
 import org.bukkit.*;
+import org.bukkit.block.Block;
+import org.bukkit.block.TileState;
+import org.bukkit.block.data.BlockData;
 import org.bukkit.entity.BlockDisplay;
 import org.bukkit.entity.Display;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
+import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.RayTraceResult;
@@ -69,6 +73,11 @@ final class BangThuong {
                         if (j == 0) w.spawnParticle(Particle.SNOWFLAKE, h, 1, 0, 0, 0, 0);
                     }
                 w.spawnParticle(Particle.END_ROD, o, 1 + (int) (phan * (2 + form)), 0.1, 0.1, 0.1, 0.05);
+                for (int i = 0; i < 24; i++) { // trận băng xoay dưới chân
+                    double a = i * Math.PI / 12 + t * 0.08, r = 1.2 + phan * (1 + form * 0.4);
+                    w.spawnParticle(Particle.DUST, p.getLocation().add(Math.cos(a) * r, 0.1, Math.sin(a) * r),
+                            1, 0, 0, 0, 0, i % 3 == 0 ? trang : xanh);
+                }
                 if (t % 10 == 0) w.playSound(o, Sound.BLOCK_AMETHYST_BLOCK_CHIME, 1.5f, (float) (0.6 + phan));
                 if (t == TU - 1) ban(o);
             }
@@ -81,6 +90,8 @@ final class BangThuong {
                 Vector dich = kq != null ? kq.getHitPosition()
                         : mat.toVector().add(mat.getDirection().multiply(48));
                 v = dich.subtract(o.toVector()).normalize();
+                w.spawnParticle(Particle.EXPLOSION, o, 1);
+                w.spawnParticle(Particle.SNOWFLAKE, o, 60 + form * 30, 0.2, 0.2, 0.2, 0.3);
                 w.playSound(o, Sound.ITEM_TRIDENT_THROW, 2f, 0.6f);
                 w.playSound(o, Sound.ENTITY_WITHER_SHOOT, 0.7f, 1.6f);
             }
@@ -186,25 +197,40 @@ final class BangThuong {
         ds.add(manh);
     }
 
-    /** Khối bay tung tóe: chỉ là bản sao hình ảnh, địa hình không bị phá. */
-    private static void vangKhoi(Plugin plugin, Location tam, double banKinh, int form) {
+    /** Phá khối thật quanh tâm nổ; khối bị phá văng lên thành mảnh vụn. */
+    private static void phaKhoi(Plugin plugin, Player p, Location tam, int form) {
+        var rnd = java.util.concurrent.ThreadLocalRandom.current();
+        double r = 2.5 + form * 0.8; // bán kính hố nổ
+        int n = (int) Math.ceil(r), toiDa = 20 + form * 10;
         List<BlockDisplay> ds = new ArrayList<>();
         List<Vector> van = new ArrayList<>();
-        var rnd = java.util.concurrent.ThreadLocalRandom.current();
-        for (int i = 0; i < 20 + form * 14; i++) {
-            double x = rnd.nextDouble(-banKinh, banKinh), z = rnd.nextDouble(-banKinh, banKinh);
-            for (int y = 2; y >= -3; y--) {
-                var khoi = tam.clone().add(x, y, z).getBlock();
-                if (!khoi.getType().isSolid() || khoi.getRelative(0, 1, 0).getType().isSolid()) continue;
-                ds.add(tam.getWorld().spawn(khoi.getLocation().add(0, 1, 0), BlockDisplay.class, b -> {
-                    b.setBlock(khoi.getBlockData());
-                    b.setTeleportDuration(1);
-                    b.setPersistent(false);
-                }));
-                van.add(new Vector(x / banKinh * 0.25, rnd.nextDouble(0.45, 0.8 + form * 0.12), z / banKinh * 0.25));
-                break;
-            }
-        }
+        for (int x = -n; x <= n; x++)
+            for (int y = -n; y <= n; y++)
+                for (int z = -n; z <= n; z++) {
+                    Block khoi = tam.clone().add(x, y, z).getBlock();
+                    double xa = khoi.getLocation().add(0.5, 0.5, 0.5).distance(tam);
+                    if (xa > r - rnd.nextDouble(0.8)) continue; // viền hố lởm chởm
+                    float cung = khoi.getType().getHardness();
+                    // bỏ qua khí, nước, lava, bedrock, obsidian và khối chứa đồ/dữ liệu
+                    if (khoi.isEmpty() || khoi.isLiquid() || cung < 0 || cung >= 50
+                            || khoi.getState() instanceof TileState) continue;
+                    // hỏi các plugin bảo vệ đất như khi người chơi tự đập
+                    BlockBreakEvent ev = new BlockBreakEvent(khoi, p);
+                    ev.setDropItems(false);
+                    ev.setExpToDrop(0);
+                    Bukkit.getPluginManager().callEvent(ev);
+                    if (ev.isCancelled()) continue;
+                    BlockData data = khoi.getBlockData();
+                    khoi.setType(Material.AIR);
+                    if (ds.size() < toiDa && rnd.nextInt(3) == 0) {
+                        ds.add(tam.getWorld().spawn(khoi.getLocation(), BlockDisplay.class, b -> {
+                            b.setBlock(data);
+                            b.setTeleportDuration(1);
+                            b.setPersistent(false);
+                        }));
+                        van.add(new Vector(x / r * 0.3, rnd.nextDouble(0.4, 0.75 + form * 0.1), z / r * 0.3));
+                    }
+                }
         new BukkitRunnable() {
             int t = 0;
 
@@ -223,10 +249,38 @@ final class BangThuong {
         }.runTaskTimer(plugin, 1L, 1L);
     }
 
-    /** Vụ nổ băng: chớp nổ, mảnh vỡ, sóng xung kích lan ra và cầu tuyết. Không phá khối. */
-    static void hieuUngNo(Plugin plugin, Location tam, double banKinh, int form) {
+    /** Gai băng trồi lên quanh hố rồi tan (chỉ là hình ảnh). */
+    private static void gaiBang(Plugin plugin, Location tam, double banKinh, int form) {
+        List<BlockDisplay> ds = new ArrayList<>();
+        int so = 8 + form * 3;
+        for (int i = 0; i < so; i++) {
+            double a = i * Math.PI * 2 / so, r = banKinh * (i % 2 == 0 ? 0.8 : 0.55);
+            float cao = 1.2f + form * 0.5f + (i % 3) * 0.4f;
+            Quaternionf nghieng = new Quaternionf().rotateY((float) -a).rotateZ(-0.35f);
+            ds.add(tam.getWorld().spawn(tam.clone().add(Math.cos(a) * r, -0.5, Math.sin(a) * r),
+                    BlockDisplay.class, b -> {
+                        b.setBlock(Material.PACKED_ICE.createBlockData());
+                        b.setBrightness(new Display.Brightness(15, 15));
+                        b.setPersistent(false);
+                        b.setTransformation(new Transformation(new Vector3f(), nghieng,
+                                new Vector3f(0.35f, cao, 0.35f), new Quaternionf()));
+                    }));
+        }
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            for (BlockDisplay d : ds) {
+                d.getWorld().spawnParticle(Particle.BLOCK, d.getLocation(), 20, 0.2, 0.5, 0.2,
+                        Material.PACKED_ICE.createBlockData());
+                d.remove();
+            }
+            tam.getWorld().playSound(tam, Sound.BLOCK_GLASS_BREAK, 1.5f, 1.2f);
+        }, 40L);
+    }
+
+    /** Vụ nổ băng: chớp nổ, mảnh vỡ, sóng xung kích lan ra và cầu tuyết. Phá khối quanh tâm. */
+    static void hieuUngNo(Plugin plugin, Player p, Location tam, double banKinh, int form) {
         World w = tam.getWorld();
-        vangKhoi(plugin, tam, banKinh, form);
+        phaKhoi(plugin, p, tam, form);
+        gaiBang(plugin, tam, banKinh, form);
         w.spawnParticle(form >= 2 ? Particle.EXPLOSION_EMITTER : Particle.EXPLOSION, tam, 1 + form);
         w.spawnParticle(Particle.SNOWFLAKE, tam, 150 + form * 120, 0.4, 0.4, 0.4, 0.35 + form * 0.08);
         w.spawnParticle(Particle.ITEM_SNOWBALL, tam, 60 + form * 40, banKinh / 3, 0.6, banKinh / 3, 0.2);

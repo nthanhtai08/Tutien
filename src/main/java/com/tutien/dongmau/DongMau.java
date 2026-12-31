@@ -666,7 +666,7 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
     private void phatNo(Player p, Location tam, LivingEntity trucTiep, double st, int form) {
         if (!p.isOnline() || !p.getWorld().equals(tam.getWorld())) return;
         double banKinh = 2.5 + form * 1.2;
-        BangThuong.hieuUngNo(plugin, tam, banKinh, form);
+        BangThuong.hieuUngNo(plugin, p, tam, banKinh, form);
         for (var en : tam.getWorld().getNearbyEntities(tam, banKinh, banKinh, banKinh)) {
             if (!(en instanceof LivingEntity t) || t == p || !hopLe(p, t)) continue;
             if (giap.getOrDefault(t.getUniqueId(), 0L) > System.currentTimeMillis()) continue; // đang bất tử
