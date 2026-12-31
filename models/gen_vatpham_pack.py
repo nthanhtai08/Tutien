@@ -115,6 +115,11 @@ def khoi(d):  # Khối băng luyện máu
     d.polygon([(14,4),(8,7),(8,14),(14,11)],fill=DAM)
     d.line([(3,7),(6,10)],fill=TRANG); d.line([(10,11),(12,8)],fill=NHAT); d.point([(6,3),(9,4)],fill=TRANG)
 for ten,f in (("bang_tam",tam),("dm_chieu1",tien),("dm_chieu2",ha),("dm_chieu3",tim),("dm_chieu4",khien),("dm_khoi_luyen",khoi)): dm(ten,f)
+def tia(d):  # Adrenaline: tim đỏ và tia sét
+    do_=(215,40,55,255)
+    d.ellipse((1,2,8,9),fill=do_); d.ellipse((7,2,14,9),fill=do_); d.polygon([(1,7),(14,7),(8,14),(7,14)],fill=do_)
+    d.polygon([(9,1),(4,9),(7,9),(6,15),(12,6),(9,6),(11,1)],fill=(255,225,60,255))
+dm("dm_adrenaline",tia)
 an=Image.new("RGBA",(16,16)); ad=ImageDraw.Draw(an)
 ad.polygon([(5,1),(10,1),(11,3),(10,14),(5,14),(4,3)],fill=(226,207,151,255),outline=(63,40,28,255))
 ad.line([(6,4),(9,4),(7,6),(9,8),(6,10),(9,12)],fill=(174,35,43,255),width=1)
@@ -147,7 +152,7 @@ for n,(ten,vat,goc) in enumerate(HE):
     goc_moi=m(f"minecraft:item/{vat}_goc")
     ghi(f"{root}/assets/minecraft/items/{vat}.json",{"model":{"type":"minecraft:range_dispatch","property":"minecraft:custom_model_data","fallback":goc_moi,
       "entries":[{"threshold":cmd,"model":m(f"tutien:item/he_{ten}")},{"threshold":cmd+1,"model":goc_moi}]}})
-muc=[(so[i],f"tutien:item/{i}") for i in ids]+[(het,"minecraft:item/paper"),(920001,"tutien:item/bang_tam"),(920002,"minecraft:item/paper"),(920010,"tutien:item/an_phu")]+[(920011+k,f"tutien:item/dm_chieu{k+1}") for k in range(4)]+[(920015,"minecraft:item/paper")]
+muc=[(so[i],f"tutien:item/{i}") for i in ids]+[(het,"minecraft:item/paper"),(920001,"tutien:item/bang_tam"),(920002,"minecraft:item/paper"),(920010,"tutien:item/an_phu")]+[(920011+k,f"tutien:item/dm_chieu{k+1}") for k in range(4)]+[(920015,"minecraft:item/paper"),(920030,"tutien:item/dm_adrenaline"),(920031,"minecraft:item/paper")]
 ghi(root+"/assets/minecraft/models/item/paper.json",{"parent":"minecraft:item/generated","textures":{"layer0":"minecraft:item/paper"},
   "overrides":[{"predicate":{"custom_model_data":n},"model":x} for n,x in muc]})
 # 1.21.4+

@@ -73,6 +73,7 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
     private boolean dangDanh, trung;
     private final KyBangHa kyBangHa;
     private final LuyenMau luyenMau;
+    private final Adrenaline adrenaline;
 
     public DongMau(TuTienPlugin plugin) {
         this.plugin = plugin;
@@ -85,6 +86,8 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
         Bukkit.getPluginManager().registerEvents(kyBangHa, plugin);
         this.luyenMau = new LuyenMau(plugin, this);
         Bukkit.getPluginManager().registerEvents(luyenMau, plugin);
+        this.adrenaline = new Adrenaline(plugin);
+        Bukkit.getPluginManager().registerEvents(adrenaline, plugin);
         Bukkit.getPluginManager().registerEvents(new NguyenTo(plugin), plugin);
     }
 
@@ -115,8 +118,17 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
     public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
         if (cmd.getName().equalsIgnoreCase("dongmauadmin")) return lenhAdmin(sender, args);
         if (!(sender instanceof Player p)) { sender.sendMessage("Chỉ dùng trong game."); return true; }
-        if (cmd.getName().equalsIgnoreCase("menudongmau")) { moMenu(p); return true; }
+        if (cmd.getName().equalsIgnoreCase("menudongmau")) {
+            if (adrenaline.co(p) && !coBang(p)) adrenaline.moMenu(p);
+            else moMenu(p);
+            return true;
+        }
+        if (adrenaline.co(p)) { p.sendMessage("§cBạn đã mang dòng máu Adrenaline. Xem /menudongmau"); return true; }
         if (coBang(p)) { p.sendMessage("§cBạn đã thức tỉnh huyết mạch rồi. Xem /menudongmau"); return true; }
+        if (args.length > 0 && args[0].equalsIgnoreCase(Adrenaline.ID)) {
+            adrenaline.thucTinh(p);
+            return true;
+        }
         p.getPersistentDataContainer().set(key, PersistentDataType.STRING, "bang");
         dongBoTrangThai(p);
         PlayerData d = plugin.getDataManager().get(p);
@@ -149,7 +161,7 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
             return true;
         }
         if (lenh.equals("xem")) {
-            sender.sendMessage("§b" + target.getName() + (coBang(target) ? ": Băng Giá" : ": chưa thức tỉnh"));
+            sender.sendMessage("§b" + target.getName() + (coBang(target) ? ": Băng Giá" : adrenaline.co(target) ? ": Adrenaline" : ": chưa thức tỉnh"));
             for (int i = 0; i < TEN.length; i++)
                 sender.sendMessage("§7" + (i + 1) + ". " + TEN[i] + ": §f" + thongThao(target, i) + "/" + MAX_THONG_THAO);
             return true;
