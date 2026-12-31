@@ -4,6 +4,13 @@
 ## Ghi chú cho bản phát hành kế tiếp
 <!-- release-notes:start -->
 - Thêm VFX Dòng Máu Băng Giá: tia xoắn, sóng sương, khiên băng xoay, trận tuyết sáu cánh, cột băng khi thức tỉnh/tiến hóa.
+- Thêm VFX bị động: gai băng (Băng Kích), vòng băng (Hàn Thể), vệt tuyết (Tuyết Hành), sóng sương (Băng Tâm).
+- Chiêu đánh Băng Giá phóng thanh băng từ cổng không gian, đuổi theo mục tiêu; chạm mới gây sát thương, đụng tường thì vỡ.
+- Băng Tiễn: chuột phải vào mục tiêu hoặc ngắm trong tầm 24 ô.
+- Sát thương chiêu Băng Giá tăng theo thông thạo (0 đến 300, tối đa x2): Băng Tiễn 6-12, Sương Bộc 5-10, Tuyệt Đối Linh Độ 10-20. Thay cho mức tăng theo dạng tiến hóa trước đây.
+- Băng Giáp phản đòn bằng thanh băng (3-6, tối đa 2 giây một lần); Băng Kích thêm 2 sát thương; Băng Tâm thêm 4 sát thương mỗi địch gần.
+- Menu và vật phẩm kỹ năng hiển thị sát thương.
+- Kỹ năng chủ động tu tiên mở cổng không gian và bắn thanh băng vào địch đang ngắm (chỉ hiệu ứng, không đổi sát thương).
 - Thêm BossBar tiến trình tu vi theo lượng Linh Khí, hiển thị dòng máu và màu tương ứng.
 - Hoàn thiện kỹ năng chủ động Băng Giá: mô tả khớp hiệu ứng, làm chậm/đóng băng mục tiêu và thêm hạt khi thi triển.
 - Mở kỹ năng 2/3/4 sau tổng cộng 50/100/150 lượt dùng; mỗi kỹ năng có thông thạo riêng và tiến hóa ở 100/200/300 lượt.
