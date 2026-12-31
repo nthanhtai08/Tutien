@@ -3,8 +3,9 @@
 
 ## Ghi chú cho bản phát hành kế tiếp
 <!-- release-notes:start -->
-- Băng Tiễn tụ 3 giây thành mũi tên băng lớn dần (vẫn ngắm được), đuôi hạt khi bay, nổ phá khối xung quanh (không rơi đồ; chừa rương, bedrock, obsidian), thêm trận băng và gai băng.
+- Băng Tiễn tụ 3 giây thành mũi tên băng lớn dần (vẫn ngắm được), đuôi hạt khi bay, nổ phá khối xung quanh (không rơi đồ; chừa rương, bedrock, obsidian), thêm trận băng.
 - Băng Tiễn có hiệu ứng kiểu Fuga: giương cung lửa xanh khi tụ, đuôi lửa khi bay, cột lửa xoáy khi nổ.
+- Trúng đích: cổng không gian xoay mở trên trời, 5 mũi băng khổng lồ từ cổng lao xuống (4 mũi vây quanh, mũi giữa kết liễu kèm sét), thêm hiệu ứng nổ, mảnh block văng cao hơn.
 - Giết mob bằng Băng Tiễn, Sương Bộc hoặc Tuyệt Đối Linh Độ: chiêu đó +0.5 sát thương vĩnh viễn, không giới hạn.
 <!-- release-notes:end -->
 
