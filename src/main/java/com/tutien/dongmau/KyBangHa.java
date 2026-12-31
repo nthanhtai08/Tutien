@@ -31,6 +31,10 @@ final class KyBangHa implements Listener {
     private final Map<Block, BlockData> khoiDong = new HashMap<>();
     private final Map<UUID, Dong> dong = new HashMap<>();
 
+    private static final int CHO_PHAN = 30; // giây chờ bị đánh
+    private final Map<UUID, Long> phanXa = new HashMap<>();
+    private boolean dangPhan;
+
     KyBangHa(Plugin plugin) {
         this.plugin = plugin;
     }
@@ -106,6 +110,65 @@ final class KyBangHa implements Listener {
         return d;
     }
 
+    void batPhanXa(Player p, Consumer<LivingEntity> giet) {
+        long han = System.currentTimeMillis() + CHO_PHAN * 1000L;
+        phanXa.put(p.getUniqueId(), han);
+        p.getWorld().playSound(p.getLocation(), Sound.BLOCK_BEACON_ACTIVATE, 1.5f, 1.6f);
+        new org.bukkit.scheduler.BukkitRunnable() {
+            int t = 0;
+
+            @Override
+            public void run() {
+                if (!p.isOnline() || p.isDead() || !Long.valueOf(han).equals(phanXa.get(p.getUniqueId()))
+                        || System.currentTimeMillis() > han) {
+                    phanXa.remove(p.getUniqueId(), han);
+                    cancel();
+                    return;
+                }
+                t++;
+                for (int i = 0; i < 3; i++) { // khiên băng xoay quanh người
+                    double a = t * 0.4 + i * Math.PI * 2 / 3;
+                    p.getWorld().spawnParticle(Particle.SOUL_FIRE_FLAME,
+                            p.getLocation().add(Math.cos(a), 1 + Math.sin(a * 0.5) * 0.7, Math.sin(a)), 1, 0, 0, 0, 0);
+                }
+            }
+        }.runTaskTimer(plugin, 0L, 2L);
+        this.gietPhan.put(p.getUniqueId(), giet);
+    }
+
+    private final Map<UUID, Consumer<LivingEntity>> gietPhan = new HashMap<>();
+
+    /** Phản Xạ Lạnh Giá: chặn đòn đầu tiên và trả nguyên sát thương cho kẻ đánh. */
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onPhan(EntityDamageByEntityEvent e) {
+        if (dangPhan || !(e.getEntity() instanceof Player p)
+                || phanXa.getOrDefault(p.getUniqueId(), 0L) < System.currentTimeMillis()) return;
+        Entity nguon = e.getDamager();
+        if (nguon instanceof Projectile dan && dan.getShooter() instanceof Entity ban) nguon = ban;
+        if (!(nguon instanceof LivingEntity ke) || ke == p || dong.containsKey(ke.getUniqueId())) return;
+        double st = e.getDamage(); // sát thương gốc của đòn đánh
+        e.setCancelled(true);
+        phanXa.remove(p.getUniqueId()); // chỉ phản một lần
+        Consumer<LivingEntity> giet = gietPhan.remove(p.getUniqueId());
+        p.getWorld().playSound(p.getLocation(), Sound.ITEM_SHIELD_BLOCK, 2f, 0.6f);
+        p.getWorld().spawnParticle(Particle.EXPLOSION, p.getLocation().add(0, 1, 0), 2);
+        p.sendActionBar("§b❄ Phản Xạ Lạnh Giá!");
+        Bukkit.getScheduler().runTask(plugin, () -> {
+            if (ke.isDead()) return;
+            ke.getWorld().spawnParticle(Particle.SNOWFLAKE, ke.getLocation().add(0, 1, 0), 120, 0.4, 0.8, 0.4, 0.1);
+            ke.setFreezeTicks(ke.getMaxFreezeTicks() + 100);
+            ke.addPotionEffect(new org.bukkit.potion.PotionEffect(org.bukkit.potion.PotionEffectType.SLOWNESS, 100, 3));
+            ke.addPotionEffect(new org.bukkit.potion.PotionEffect(org.bukkit.potion.PotionEffectType.WEAKNESS, 100, 1));
+            dangPhan = true; // tránh hai người cùng phản qua lại
+            try {
+                truMau(ke, p, st, giet);
+            } finally {
+                dangPhan = false;
+            }
+            chayMau(ke, p, giet);
+        });
+    }
+
     /** Đánh vào sinh vật đang đóng băng = đập nát khối băng. */
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onDap(EntityDamageByEntityEvent e) {
@@ -178,6 +241,8 @@ final class KyBangHa implements Listener {
     @EventHandler
     public void onThoat(PlayerQuitEvent e) {
         tha(e.getPlayer().getUniqueId());
+        phanXa.remove(e.getPlayer().getUniqueId());
+        gietPhan.remove(e.getPlayer().getUniqueId());
     }
 
     @EventHandler

@@ -43,7 +43,7 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
         @Override public Inventory getInventory() { return inv; }
     }
 
-    private static final String[] TEN = {"Băng Tiễn", "Kỷ Băng Hà", "Trái Tim Băng", "Tuyệt Đối Linh Độ"};
+    private static final String[] TEN = {"Băng Tiễn", "Kỷ Băng Hà", "Trái Tim Băng", "Phản Xạ Lạnh Giá"};
     private static final int[] HOI = {5, 12, 60, 60};
     private static final int[] BAT_TU_GIAY = {5, 8, 11, 15};
     private static final int[] MO_KHOA_SU_DUNG = {0, 0, 50, 100, 150};
@@ -51,13 +51,13 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
             "Phóng thương băng phát nổ: hất văng, đóng băng và làm yếu kẻ địch.",
             "Đóng băng bán kính 10 ô trong 10 giây. Đập băng: mất 30% máu và chảy máu III.",
             "Đóng băng trái tim, bất tử 5 giây; tiến hóa tối đa 15 giây.",
-            "Đóng băng kẻ địch trong bán kính 8 ô, gây sát thương và làm chậm mạnh."
+            "Trong 30 giây, chặn đòn đầu tiên và phản nguyên sát thương, gây đóng băng, chảy máu, suy yếu."
     };
     private static final String[][] DANG_TIEN_HOA = {
             {"Băng Tiễn", "Băng Liên Tiễn", "Hàn Nguyệt Tiễn", "Vĩnh Đông Tiễn"},
             {"Kỷ Băng Hà", "Kỷ Băng Hà II", "Kỷ Băng Hà III", "Kỷ Băng Hà IV"},
             {"Trái Tim Băng", "Tinh Thể Băng Tâm", "Hàn Băng Chi Tâm", "Vĩnh Đông Bất Diệt Tâm"},
-            {"Tuyệt Đối Linh Độ", "Băng Lao Tuyệt Đối", "Vĩnh Dạ Băng Phong", "Cực Hàn Diệt Thế"}
+            {"Phản Xạ Lạnh Giá", "Phản Xạ Lạnh Giá II", "Phản Xạ Lạnh Giá III", "Phản Xạ Lạnh Giá IV"}
     };
     private static final int MAX_THONG_THAO = 300;
     private static final double[] SAT_THUONG = {6, 5, 0, 10};
@@ -551,6 +551,7 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
 
     private String dongSatThuong(Player p, int skill) {
         if (skill == 1) return "§7Đập băng: §c30% máu + chảy máu III";
+        if (skill == 3) return "§7Phản lại: §c100% sát thương nhận";
         return SAT_THUONG[skill] == 0 ? "§7Bất tử: §b" + BAT_TU_GIAY[dangTienHoa(thongThao(p, skill))] + " giây"
                 : "§7Sát thương: §c" + Math.round(dame(p, skill) * 10) / 10.0 + " §7(mob đã giết: " + soGiet(p, skill) + ")";
     }
@@ -600,15 +601,9 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
                 BangVfx.traiTim(plugin, p, seconds, form);
             }
             case 3 -> {
-                int radius = 8 + form;
-                no(p, radius, form);
-                BangVfx.linhVuc(plugin, p, radius, form);
-                double st = dame(p, 3);
-                for (LivingEntity t : quanh(p, radius))
-                {
-                    BangVfx.gaiBang(plugin, t, form);
-                    danhChieu(p, t, 3, st, 6, 3, form);
-                }
+                kyBangHa.batPhanXa(p, t -> p.getPersistentDataContainer()
+                        .set(killKey(3), PersistentDataType.INTEGER, soGiet(p, 3) + 1));
+                p.sendTitle("§b❄ PHẢN XẠ LẠNH GIÁ", "§fChờ đòn đánh trong 30 giây", 5, 30, 10);
             }
         }
         ghiNhanSuDung(p, o);
