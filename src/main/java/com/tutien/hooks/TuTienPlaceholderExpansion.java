@@ -28,6 +28,10 @@ public class TuTienPlaceholderExpansion extends PlaceholderExpansion {
         // dang xem hologram), ma la 1 danh sach chung toan server - nen
         // xu ly truoc, khong phu thuoc op co null hay khong.
         String lower = params.toLowerCase();
+        if (lower.equals("rank_icon")) {
+            var online = op.getPlayer();
+            return online == null ? "" : com.tutien.nametag.RankIcon.of(plugin, online);
+        }
         if (lower.startsWith("ban_")) return resolveBanBoard(lower);
         if (lower.startsWith("tongmon_top_")) return resolveTongMonTop(lower);
 

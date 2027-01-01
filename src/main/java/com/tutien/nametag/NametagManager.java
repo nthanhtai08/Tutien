@@ -70,18 +70,28 @@ public class NametagManager {
     }
 
     private void updateTag(Player player, PlayerData data) {
-        if (!data.hasClass()) return;
-        String rc     = data.getStage().getRealmColor();
-        String sc     = data.getStage().getColor();
-        String abbrev = abbrev(data.getRealmName());
-        String icon   = data.getClassType().getColor() + data.getClassType().getIcon();
-
-        // Prefix trên đầu: [DeTu] TênNguoiChoi
-        String prefix  = rc + "[" + sc + abbrev + rc + "] ";
-        String suffix  = " " + icon;
-
-        // Team ID theo cảnh giới
-        String teamId = "tt_" + data.getStage().ordinal() + "_" + data.getClassType().ordinal();
+        String rank = RankIcon.of(plugin, player);
+        String prefix, suffix, teamId;
+        if (data.hasClass()) {
+            String rc     = data.getStage().getRealmColor();
+            String sc     = data.getStage().getColor();
+            String abbrev = abbrev(data.getRealmName());
+            String icon   = data.getClassType().getColor() + data.getClassType().getIcon();
+            // Prefix trên đầu: (icon rank) [DeTu] TênNguoiChoi
+            prefix = rank + rc + "[" + sc + abbrev + rc + "] ";
+            suffix = " " + icon;
+            teamId = "tt_" + data.getStage().ordinal() + "_" + data.getClassType().ordinal();
+        } else {
+            if (rank.isEmpty()) {
+                removePlayer(player);
+                return;
+            }
+            prefix = rank;
+            suffix = "";
+            teamId = "tt_rank";
+        }
+        // Mỗi icon rank một team riêng, nếu không người sau sẽ đè prefix người trước
+        teamId += "_" + Integer.toHexString(rank.hashCode());
         Team team = getOrCreateTeam(teamId, prefix, suffix);
 
         // Remove player khỏi team cũ
@@ -100,12 +110,17 @@ public class NametagManager {
     }
 
     private void updateTabName(Player player, PlayerData data) {
-        if (!data.hasClass() || data.getStage() == null) return;
+        if (!data.hasClass() || data.getStage() == null) {
+            String rank = RankIcon.of(plugin, player);
+            player.playerListName(rank.isEmpty() ? null
+                    : LegacyComponentSerializer.legacySection().deserialize(rank + "§f" + player.getName()));
+            return;
+        }
         String rc     = data.getStage().getRealmColor();
         String sc     = data.getStage().getColor();
         String abbrev = abbrev(data.getRealmName());
         String icon   = data.getClassType().getColor() + data.getClassType().getIcon();
-        String listName = rc + "[" + sc + abbrev + rc + "] §f" + player.getName() + " " + icon;
+        String listName = RankIcon.of(plugin, player) + rc + "[" + sc + abbrev + rc + "] §f" + player.getName() + " " + icon;
         try {
             player.playerListName(LegacyComponentSerializer.legacySection().deserialize(listName));
         } catch (Exception e) {
@@ -125,6 +140,8 @@ public class NametagManager {
                     PlayerData data = plugin.getDataManager().get(p);
                     if (data == null) continue;
                     sendActionBar(p, data);
+                    // người chưa chọn class vẫn cần thấy icon rank
+                    if (!data.hasClass() && System.currentTimeMillis() % 10000 < 2200) updateTag(p, data);
                     // Re-apply tag mỗi 10 giây
                     if (System.currentTimeMillis() % 10000 < 2200) updateTag(p, data);
                 }
@@ -136,7 +153,7 @@ public class NametagManager {
             @Override public void run() {
                 for (Player p : Bukkit.getOnlinePlayers()) {
                     PlayerData data = plugin.getDataManager().get(p);
-                    if (data != null && data.hasClass()) updateTabName(p, data);
+                    if (data != null) updateTabName(p, data);
                 }
             }
         }.runTaskTimer(plugin, 60L, 200L);

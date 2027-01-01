@@ -2209,3 +2209,18 @@ auto-update:
   enabled: true
   check-hours: 6
   auto-restart: false   # true = tự restart sau 60s (server phải có script restart)
+
+# ------------------------------------------------------------------------------
+# Icon rank theo group LuckPerms (hiện trên đầu và TAB). Xếp trên = ưu tiên hơn.
+# \uE101..\uE104 là icon pixel trong resource pack TuTien (owner, admin, mod, vip).
+# Không dùng resource pack thì thay bằng chữ, vd: "&c[ADMIN]"
+# Placeholder cho plugin chat: %tutien_rank_icon%
+# ------------------------------------------------------------------------------
+rank-icon:
+  enabled: true
+  default: ""
+  ranks:
+    - {group: owner, icon: "\uE101"}
+    - {group: admin, icon: "\uE102"}
+    - {group: mod,   icon: "\uE103"}
+    - {group: vip,   icon: "\uE104"}

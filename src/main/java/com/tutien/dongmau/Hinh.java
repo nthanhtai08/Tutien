@@ -26,6 +26,10 @@ final class Hinh {
             TRAN_DO = 940020, TRAN_BANG = 940021, TRAN_VANG = 940022, SET_DO = 940023, SET_VANG = 940024,
             SET_XANH = 940025, CAU_LUA = 940026, CONG_TIM = 940027, CONG_DO = 940028, CANH_VANG = 940029,
             TRAI_TIM = 940030, COT_SANG = 940031;
+    // Model khối 3D, sinh bởi models/gen_3d_pack.py
+    static final int THUONG_3D = 940040, GAI_A = 940041, GAI_B = 940042, KHIEN_3D = 940043, MANH_3D = 940044,
+            DONG_HO = 940045, TUYET_3D = 940046, TIM_3D = 940047, SET_3D = 940048, VONG_3D = 940049,
+            MAU_3D = 940050, NUT_3D = 940051, TRAN_3D = 940052, NAM_3D = 940053;
 
     static final Vector LEN = new Vector(0, 1, 0);
 
@@ -37,10 +41,14 @@ final class Hinh {
     private static void hat(Location l, int model, int sl) {
         World w = l.getWorld();
         switch (model) {
-            case VET_BANG, VONG_BANG, CHOP_BANG, BONG_TUYET, KHUNG_BANG, KIEM_BANG, THUONG_BANG, TRAN_BANG -> {
+            case VET_BANG, VONG_BANG, CHOP_BANG, BONG_TUYET, KHUNG_BANG, KIEM_BANG, THUONG_BANG, TRAN_BANG,
+                    THUONG_3D, GAI_A, GAI_B, DONG_HO, TUYET_3D -> {
                 w.spawnParticle(Particle.SNOWFLAKE, l, sl, 0.35, 0.35, 0.35, 0.04);
                 w.spawnParticle(Particle.END_ROD, l, Math.max(1, sl / 4), 0.2, 0.2, 0.2, 0.05);
             }
+            case KHIEN_3D, MANH_3D, MAU_3D -> { } // nhiều mảnh cùng lúc, không kèm hạt
+            case TIM_3D, SET_3D, TRAN_3D, NUT_3D -> w.spawnParticle(Particle.DUST, l, sl, 0.4, 0.4, 0.4, 0,
+                    new Particle.DustOptions(Color.fromRGB(220, 20, 35), 1.5f));
             case CAT_THE_GIOI, CAT_NHO, VONG_KO, CHOP_KO, TAM_CHAN, NUT_KO, TAY_MO, TAY_NAM, CONG_TIM -> {
                 w.spawnParticle(Particle.REVERSE_PORTAL, l, sl, 0.35, 0.35, 0.35, 0.06);
                 w.spawnParticle(Particle.DUST, l, Math.max(1, sl / 2), 0.4, 0.4, 0.4, 0,
@@ -130,7 +138,7 @@ final class Hinh {
         if (it == null || !it.hasItemMeta()) return;
         int model = it.getItemMeta().getCustomModelData();
         // mảnh khiên và bông tuyết di chuyển liên tục nên không kéo vệt
-        if (model != TAM_CHAN && model != BONG_TUYET) hat(l, model, 6);
+        if (model != TAM_CHAN && model != BONG_TUYET && model != TUYET_3D) hat(l, model, 6);
     }
 
     static void bo(Plugin pl, Entity d, long sau) {
@@ -178,6 +186,21 @@ final class Hinh {
                 ItemDisplay d = tao(s, nut, q, co * 1.6f);
                 bo(pl, d, 40);
             }
+        }
+    }
+
+    /** Mảnh khối 3D văng ra rồi nhỏ dần. */
+    static void vo(Plugin pl, Location l, int model, int sl, double xa, float co) {
+        for (int i = 0; i < sl; i++) {
+            Vector h = new Vector(Vfx.ngau(1), Vfx.ngau(0.8) + 0.25, Vfx.ngau(1) + 0.01).normalize();
+            Quaternionf q = quay(h, vuongGoc(h));
+            ItemDisplay d = tao(l, model, q, co);
+            Location den = l.clone().add(h.multiply(xa * (0.5 + Math.random() * 0.5)));
+            pl.getServer().getScheduler().runTaskLater(pl, () -> {
+                toi(d, den, 7);
+                doi(d, q, co * 0.2f, co * 0.2f, co * 0.2f, 7);
+            }, 2L);
+            bo(pl, d, 10L);
         }
     }
 

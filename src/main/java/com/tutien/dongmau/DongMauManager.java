@@ -25,15 +25,15 @@ import java.util.*;
 public class DongMauManager implements Listener, CommandExecutor {
 
     private static final int CAP_MAX = 10;
-    private static final String[] TEN = {"Băng Tiễn", "Sương Bộc", "Băng Giáp", "Tuyệt Đối Linh Độ",
+    private static final String[] TEN = {"Đóng Băng Khung Hình", "Mũi Thương Băng Giá", "Gai Băng", "Khiên Băng",
             "Hàn Thể", "Băng Kích", "Tuyết Hành", "Băng Tâm"};
     private static final int[] MO_KHOA = {1, 2, 4, 6, 1, 3, 5, 7};
-    private static final int[] HOI = {5, 12, 25, 60};
+    private static final int[] HOI = {30, 12, 20, 35};
     private static final String[] MO_TA = {
-            "Bắn tia băng xa 24 ô, gây sát thương, làm chậm và đóng băng mục tiêu",
-            "Nổ sương bán kính 5 ô, gây sát thương, làm chậm mạnh và đóng băng kẻ địch",
-            "Tạo giáp 8 giây, giảm sát thương và làm chậm kẻ tấn công",
-            "Đóng băng kẻ địch trong bán kính 8 ô, gây sát thương và làm chậm mạnh",
+            "Đóng băng mọi thứ trong bán kính 10 ô",
+            "Ném thương băng ghim địch, 6 thương đâm theo",
+            "Gai băng đâm lên 15 ô phía trước, xiên giữ và cứa máu",
+            "3 khiên băng đỡ 3 đòn",
             "Miễn rét cóng, giảm 50% sát thương lửa",
             "Đòn đánh thường có 25% làm chậm địch 2 giây",
             "Chạy nhanh hơn trên tuyết và băng",
@@ -237,6 +237,7 @@ public class DongMauManager implements Listener, CommandExecutor {
             String dongMau = thucTinh(d)
                     ? "§b❄ Dòng máu: Băng Giá §7cấp " + cap(d)
                     : laAdrenaline(p) ? "§c⚡ Dòng máu: Adrenaline"
+                    : "khonggian".equals(p.getPersistentDataContainer().get(new NamespacedKey(plugin, "dongmau"), PersistentDataType.STRING)) ? "§5✦ Dòng máu: Không Gian"
                     : "§7Dòng máu: Chưa thức tỉnh";
             String tuVi = d.isPhamNhan()
                     ? "§8| §aTu vi: §7Phàm Nhân"
