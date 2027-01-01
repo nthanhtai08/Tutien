@@ -18,7 +18,6 @@ src/main/java/com/tutien/element/BanMenhElement.java
 src/main/java/com/tutien/element/BanMenhElementManager.java
 src/main/java/com/tutien/hooks/AuraSkillsHook.java
 src/main/java/com/tutien/hooks/MythicMobsHook.java
-src/main/java/com/tutien/hooks/ItemsAdderEffectHook.java
 src/main/java/com/tutien/hooks/TuTienPlaceholderExpansion.java
 src/main/java/com/tutien/hooks/SimplePetsHook.java
 src/main/java/com/tutien/hooks/LuckPermsHook.java

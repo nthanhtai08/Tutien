@@ -150,14 +150,43 @@ ghi(root+"/assets/minecraft/font/default.json",{"providers":[{"type":"bitmap","f
 so["bang_tam"]=920001
 # 1.21.1 - 1.21.3
 m=lambda x:{"type":"minecraft:model","model":x}
-# 5 hệ (/he), trước đây dùng ItemsAdder. Thứ tự phải khớp enum He trong NguyenTo.java.
-# (tên, vật liệu, parent gốc của Minecraft)
-HE=[("hoa","blaze_rod","minecraft:item/handheld"),("dien","lightning_rod","minecraft:block/lightning_rod"),
-    ("thien","feather","minecraft:item/generated"),("phong","phantom_membrane","minecraft:item/generated"),
-    ("cong","amethyst_shard","minecraft:item/generated")]
-for n,(ten,vat,goc) in enumerate(HE):
+# 5 hệ (/he). Thứ tự phải khớp enum He trong NguyenTo.java.
+# (tên, vật liệu, parent gốc của Minecraft, màu)
+HE=[("hoa","blaze_rod","minecraft:item/handheld",(255,92,28,255)),
+    ("dien","lightning_rod","minecraft:block/lightning_rod",(255,225,48,255)),
+    ("thien","feather","minecraft:item/generated",(235,245,255,255)),
+    ("phong","phantom_membrane","minecraft:item/generated",(85,220,150,255)),
+    ("cong","amethyst_shard","minecraft:item/generated",(190,90,255,255))]
+
+def ve_he(ten, mau):
+    im=Image.new("RGBA",(16,16)); d=ImageDraw.Draw(im)
+    toi=tuple(int(c*.48) for c in mau[:3])+(255,)
+    sang=tuple(min(255,int(c*1.25)) for c in mau[:3])+(255,)
+    if ten=="hoa":
+        d.polygon([(8,1),(10,5),(13,6),(11,9),(12,13),(8,15),(4,13),(4,9),(6,7)],fill=toi)
+        d.polygon([(8,3),(9,7),(11,8),(10,11),(11,13),(7,13),(6,11),(7,8)],fill=mau)
+        d.polygon([(8,6),(9,9),(8,12),(7,10)],fill=sang)
+    elif ten=="dien":
+        d.polygon([(9,1),(4,9),(7,9),(5,15),(12,6),(9,6)],fill=toi)
+        d.polygon([(9,2),(5,8),(8,8),(6,13),(11,6),(8,6)],fill=mau)
+        d.point((8,4),fill=sang); d.point((7,10),fill=sang)
+    elif ten=="thien":
+        d.polygon([(8,1),(13,6),(10,8),(13,12),(8,15),(3,12),(6,8),(3,6)],fill=toi)
+        d.polygon([(8,2),(11,6),(9,8),(11,11),(8,13),(5,11),(7,8),(5,6)],fill=mau)
+        d.line([(8,3),(8,13)],fill=sang); d.point((8,6),fill=sang)
+    elif ten=="phong":
+        d.polygon([(2,5),(8,7),(14,3),(12,8),(15,11),(8,9),(3,14),(5,9)],fill=toi)
+        d.polygon([(3,5),(8,7),(13,4),(11,8),(13,10),(8,9),(4,12),(6,8)],fill=mau)
+        d.line([(5,6),(9,7),(12,5)],fill=sang)
+    else:
+        d.polygon([(8,1),(12,4),(14,8),(11,12),(8,15),(5,12),(2,8),(4,4)],fill=toi)
+        d.polygon([(8,2),(11,5),(12,8),(10,11),(8,13),(6,11),(4,8),(5,5)],fill=mau)
+        d.polygon([(8,4),(10,7),(8,11),(6,7)],fill=sang)
+    return im
+
+for n,(ten,vat,goc,mau) in enumerate(HE):
     cmd=930001+n
-    shutil.copy(f"itemsadder/contents/tutien/textures/item/{ten}.png",f"{root}/assets/tutien/textures/item/he_{ten}.png")
+    ve_he(ten,mau).save(f"{root}/assets/tutien/textures/item/he_{ten}.png")
     ghi(f"{root}/assets/tutien/models/item/he_{ten}.json",{"parent":"minecraft:item/handheld" if ten=="hoa" else "minecraft:item/generated","textures":{"layer0":f"tutien:item/he_{ten}"}})
     cu={"parent":goc}
     if not goc.startswith("minecraft:block/"): cu["textures"]={"layer0":f"minecraft:item/{vat}"}
@@ -180,7 +209,7 @@ ghi(root+"/assets/minecraft/items/paper.json",{"model":{"type":"minecraft:range_
 MAU=[(255,110,30),(255,230,50),(240,245,255),(140,165,255),(220,90,240)]
 goc={"parent":"minecraft:item/generated","textures":{"layer0":"minecraft:item/prismarine_shard"}}
 ov=[];en=[]
-for n,((ten,_,_),c) in enumerate(zip(HE,MAU)):
+for n,((ten,_,_,_),c) in enumerate(zip(HE,MAU)):
     im=Image.new("RGBA",(16,16)); d=ImageDraw.Draw(im)
     d.polygon([(9,1),(13,6),(8,14),(3,11),(5,5)],fill=c+(255,),outline=(35,25,35,255))
     d.line([(9,3),(6,10)],fill=(255,255,255,255))

@@ -41,9 +41,7 @@ public class PhaBaoManager {
     // ========================
 
     public ItemStack createPhaBao(PhaBaoType type, PhaBaoTier tier) {
-        ItemStack item = resolveItemsAdderItem(type.getItemsAdderId());
-        if (item == null) item = new ItemStack(type.getMaterial());
-        else item = item.clone();
+        ItemStack item = new ItemStack(type.getMaterial());
         applyTierMetadata(item, type, tier);
         return item;
     }
@@ -89,20 +87,6 @@ public class PhaBaoManager {
         lore.add("§7Cầm trên tay chính hoặc off-hand để nhận buff.");
         meta.setLore(lore);
         item.setItemMeta(meta);
-    }
-
-    private ItemStack resolveItemsAdderItem(String id) {
-        if (id == null || id.isBlank() || plugin.getServer().getPluginManager().getPlugin("ItemsAdder") == null) return null;
-        try {
-            Class<?> customStack = Class.forName("dev.lone.itemsadder.api.CustomStack");
-            Object result = customStack.getMethod("getInstance", String.class).invoke(null, id);
-            if (result == null) return null;
-            Object stack = result.getClass().getMethod("getItemStack").invoke(result);
-            return stack instanceof ItemStack item ? item.clone() : null;
-        } catch (ReflectiveOperationException | LinkageError ex) {
-            plugin.getLogger().fine("ItemsAdder skin không khả dụng cho Pháp Bảo " + id + ": " + ex.getMessage());
-            return null;
-        }
     }
 
     /**

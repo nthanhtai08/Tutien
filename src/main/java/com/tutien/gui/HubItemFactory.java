@@ -8,7 +8,6 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
 import java.io.File;
-import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -31,7 +30,6 @@ public final class HubItemFactory {
         Material material = fallback;
         String name = fallbackName;
         List<String> lore = new ArrayList<>(fallbackLore == null ? List.of() : fallbackLore);
-        String iaId = "";
         int modelData = 0;
         if (s != null) {
             Material configured = Material.matchMaterial(s.getString("material", fallback.name()));
@@ -39,11 +37,9 @@ public final class HubItemFactory {
             name = s.getString("display-name", name).replace('&', '§');
             lore = new ArrayList<>(s.getStringList("lore"));
             for (int i = 0; i < lore.size(); i++) lore.set(i, lore.get(i).replace('&', '§'));
-            iaId = s.getString("itemsadder-id", "").trim();
             modelData = Math.max(0, s.getInt("custom-model-data", 0));
         }
-        ItemStack stack = resolveItemsAdder(iaId);
-        if (stack == null) stack = new ItemStack(material);
+        ItemStack stack = new ItemStack(material);
         ItemMeta meta = stack.getItemMeta();
         if (meta != null) {
             if (name != null && !name.isBlank()) meta.setDisplayName(name);
@@ -54,18 +50,4 @@ public final class HubItemFactory {
         return stack;
     }
 
-    private ItemStack resolveItemsAdder(String id) {
-        if (id == null || id.isBlank() || plugin.getServer().getPluginManager().getPlugin("ItemsAdder") == null) return null;
-        try {
-            Class<?> customStack = Class.forName("dev.lone.itemsadder.api.CustomStack");
-            Method getInstance = customStack.getMethod("getInstance", String.class);
-            Object result = getInstance.invoke(null, id);
-            if (result == null) return null;
-            Object item = result.getClass().getMethod("getItemStack").invoke(result);
-            return item instanceof ItemStack stack ? stack.clone() : null;
-        } catch (ReflectiveOperationException | LinkageError ex) {
-            plugin.getLogger().fine("Không thể tải ItemsAdder GUI item '" + id + "': " + ex.getMessage());
-            return null;
-        }
-    }
 }

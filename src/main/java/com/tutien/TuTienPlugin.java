@@ -144,7 +144,6 @@ public class TuTienPlugin extends JavaPlugin {
     private com.tutien.worldboss.WorldBossManager worldBossManager;
     private com.tutien.season.SeasonManager       seasonManager;
     private com.tutien.banboard.BanBoardManager banBoardManager;
-    private com.tutien.hooks.ItemsAdderEffectHook itemsAdderEffectHook;
 
     // ── New v4 systems ──
     private com.tutien.karma.KarmaManager    karmaManager;
@@ -291,7 +290,6 @@ public class TuTienPlugin extends JavaPlugin {
         getCommand("dongmauadmin").setExecutor(dongMauCore);
         getCommand("catbohuyetmach").setExecutor(dongMauCore);
         mythicMobsHook = new MythicMobsHook(this);
-        itemsAdderEffectHook = new com.tutien.hooks.ItemsAdderEffectHook(this);
 
         // ── Boss Tối Thượng (world boss tự động, cần MythicMobsHook ở trên) ──
         worldBossManager = new com.tutien.worldboss.WorldBossManager(this);
@@ -806,7 +804,6 @@ public class TuTienPlugin extends JavaPlugin {
     public com.tutien.worldboss.WorldBossManager getWorldBossManager() { return worldBossManager; }
     public com.tutien.season.SeasonManager       getSeasonManager()    { return seasonManager; }
     public com.tutien.banboard.BanBoardManager getBanBoardManager() { return banBoardManager; }
-    public com.tutien.hooks.ItemsAdderEffectHook getItemsAdderEffectHook() { return itemsAdderEffectHook; }
     public boolean hasMythicMobs() { return mythicMobsHook != null && mythicMobsHook.isAvailable(); }
 
     // ── New v4 system getters ──
