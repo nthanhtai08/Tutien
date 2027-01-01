@@ -31,7 +31,7 @@ final class NguyenTo implements Listener {
         HOA("§c§lHỏa Thiên Thạch", Material.BLAZE_ROD, 15),
         DIEN("§e§lLôi Liên Hoàn", Material.LIGHTNING_ROD, 12),
         THIEN("§f§lThiên Sứ Giáng Trần", Material.FEATHER, 30),
-        PHONG("§a§lCuồng Phong", Material.PHANTOM_MEMBRANE, 10),
+        PHONG("§9§lCửu Thiên Thần Lôi", Material.PHANTOM_MEMBRANE, 15),
         CONG("§d§lVạn Môn Trận", Material.AMETHYST_SHARD, 25);
 
         final String ten;
@@ -182,15 +182,23 @@ final class NguyenTo implements Listener {
         He he = He.valueOf(ten);
         Player p = e.getPlayer();
         if (p.hasCooldown(he.vat)) return;
+        LivingEntity muc = chiDinh(p);
+        if (he == He.PHONG && muc == null) {
+            p.sendActionBar("§cHãy ngắm thẳng vào mục tiêu (tối đa 30 ô).");
+            return;
+        }
+        ItemMeta ten2 = vp.getItemMeta();
+        ten2.setDisplayName(he.ten); // cập nhật tên đồ cũ
+        vp.setItemMeta(ten2);
         p.setCooldown(he.vat, he.hoi * 20);
-        p.sendActionBar(he.ten);
+        p.sendActionBar(he.ten + " §7· sát thương +" + Math.round((heSo(p) - 1) * 100) + "%");
         vongTran(p, he);
         switch (he) {
-            case HOA -> hoa(p);
-            case DIEN -> dien(p);
-            case THIEN -> thien(p);
-            case PHONG -> phong(p);
-            case CONG -> cong(p);
+            case HOA -> hoa(p, muc);
+            case DIEN -> dien(p, muc);
+            case THIEN -> thien(p, muc);
+            case PHONG -> thienLoi(p, muc);
+            case CONG -> cong(p, muc);
         }
     }
 
@@ -209,7 +217,7 @@ final class NguyenTo implements Listener {
             case HOA -> Color.ORANGE;
             case DIEN -> Color.YELLOW;
             case THIEN -> Color.WHITE;
-            case PHONG -> Color.LIME;
+            case PHONG -> Color.fromRGB(150, 170, 255);
             case CONG -> Color.FUCHSIA;
         };
         Particle.DustOptions bui = new Particle.DustOptions(mau, 1.5f);
@@ -235,11 +243,90 @@ final class NguyenTo implements Listener {
         }.runTaskTimer(plugin, 0L, 1L);
     }
 
+    // ===== CỨ ĐÁNH LÀ TĂNG SÁT THƯƠNG =====
+    private static final double CONG_MOI_DON = 0.02, CONG_TOI_DA = 1.0;
+    private static final long GIU_CHUOI = 10_000;
+    private final java.util.Map<java.util.UUID, double[]> chuoi = new java.util.HashMap<>(); // {thưởng, lúc đánh cuối}
+
+    private double heSo(Player p) {
+        double[] c = chuoi.get(p.getUniqueId());
+        return c == null || System.currentTimeMillis() - c[1] > GIU_CHUOI ? 1 : 1 + c[0];
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onCongDon(org.bukkit.event.entity.EntityDamageByEntityEvent e) {
+        if (!(e.getDamager() instanceof Player p) || !(e.getEntity() instanceof LivingEntity t)
+                || t instanceof ArmorStand || e.getDamage() <= 0) return;
+        double thuong = Math.min(CONG_TOI_DA, heSo(p) - 1 + CONG_MOI_DON);
+        chuoi.put(p.getUniqueId(), new double[]{thuong, System.currentTimeMillis()});
+    }
+
+    @EventHandler
+    public void onRoi(PlayerQuitEvent e) {
+        chuoi.remove(e.getPlayer().getUniqueId());
+    }
+
+    private static boolean hopLe(Player p, LivingEntity x) {
+        if (x == p || x.isDead() || x instanceof ArmorStand || x.hasMetadata("NPC") || x.isInvulnerable()
+                || (x instanceof Tameable t && p.equals(t.getOwner()))) return false;
+        return !(x instanceof Player o) || (p.getWorld().getPVP() && o.getGameMode() != GameMode.CREATIVE
+                && o.getGameMode() != GameMode.SPECTATOR);
+    }
+
+    /** Mục tiêu đang được ngắm, không xuyên tường. */
+    private static LivingEntity chiDinh(Player p) {
+        var hit = p.getWorld().rayTrace(p.getEyeLocation(), p.getEyeLocation().getDirection(), 30,
+                FluidCollisionMode.NEVER, true, 0.6, x -> x instanceof LivingEntity l && hopLe(p, l));
+        return hit != null && hit.getHitEntity() instanceof LivingEntity l ? l : null;
+    }
+
+    private void danh(Player p, LivingEntity x, double goc) {
+        if (!p.isOnline() || x.isDead() || !x.getWorld().equals(p.getWorld())) return;
+        x.setNoDamageTicks(0);
+        x.damage(goc * heSo(p), p);
+    }
+
+    private void sau(long tick, Runnable r) {
+        Bukkit.getScheduler().runTaskLater(plugin, r, tick);
+    }
+
+    // ===== CỬU THIÊN THẦN LÔI: 15 đạo sét dồn vào một mục tiêu =====
+    private void thienLoi(Player p, LivingEntity muc) {
+        World w = muc.getWorld();
+        Particle.DustOptions loi = Vfx.mau(245, 250, 255, 1.8f), vien = Vfx.mau(110, 130, 255, 1.2f);
+        Vfx.chay(plugin, 2, 40, t -> { // mây lôi và trận đồ bám theo mục tiêu
+            if (muc.isDead() || !muc.getWorld().equals(w)) return;
+            Location chan = muc.getLocation().add(0, 0.1, 0), troi = chan.clone().add(0, 11, 0);
+            Vfx.tranDo(chan, 3.2, t * 0.15, 8, vien, loi);
+            Vfx.cong(troi, Vfx.LEN, 4, t * 0.3, vien, loi);
+            w.spawnParticle(Particle.LARGE_SMOKE, troi, 60, 2.5, 0.3, 2.5, 0.01);
+            w.spawnParticle(Particle.ELECTRIC_SPARK, troi, 40, 2.5, 0.4, 2.5, 0.3);
+        });
+        for (int i = 0; i < 15; i++) {
+            int dao = i;
+            sau(8 + i * 4L, () -> {
+                if (muc.isDead() || !muc.getWorld().equals(w) || !p.isOnline()) return;
+                Location dich = muc.getLocation().add(0, muc.getHeight() / 2, 0);
+                Location tu = dich.clone().add(Vfx.ngau(3), 11, Vfx.ngau(3));
+                for (int k = 0; k < (dao == 14 ? 6 : 2); k++) Vfx.set(tu, dich, 0.8, loi, vien);
+                w.strikeLightningEffect(muc.getLocation());
+                Vfx.vong(muc.getLocation().add(0, 0.2, 0), Vfx.LEN, 1.2 + (dao % 3) * 0.6, 0, vien);
+                w.spawnParticle(Particle.ELECTRIC_SPARK, dich, 60, 0.3, 0.5, 0.3, 0.9);
+                if (dao == 14) { // đạo cuối nổ lớn
+                    w.spawnParticle(Particle.EXPLOSION_EMITTER, dich, 3, 1, 0.5, 1);
+                    Vfx.cau(dich, 3.5, 0, 220, vien);
+                    w.playSound(dich, Sound.ENTITY_LIGHTNING_BOLT_THUNDER, 4f, 0.5f);
+                }
+                danh(p, muc, dao == 14 ? 8 : 3);
+            });
+        }
+    }
+
     /** 10 cổng vây quanh người chơi, lần lượt bắn đạn vào địch. */
-    private void cong(Player p) {
+    private void cong(Player p, LivingEntity chon) {
         World w = p.getWorld();
         Location goc = p.getLocation();
-        List<LivingEntity> dich = quanh(p, goc, 24);
+        List<LivingEntity> dich = chon != null ? List.of(chon) : quanh(p, goc, 24);
         Location ngam = p.getEyeLocation().add(p.getEyeLocation().getDirection().multiply(15));
         Location[] cua = new Location[10];
         for (int i = 0; i < 10; i++) {
@@ -254,7 +341,7 @@ final class NguyenTo implements Listener {
 
             @Override
             public void run() {
-                if (++t > 90 || !p.isOnline() || p.isDead() || !p.getWorld().equals(w)) {
+                if (++t > 100 || !p.isOnline() || p.isDead() || !p.getWorld().equals(w)) {
                     cancel();
                     return;
                 }
@@ -271,10 +358,10 @@ final class NguyenTo implements Listener {
                         }
                         w.spawnParticle(Particle.REVERSE_PORTAL, cua[i], 4, 0.2, 0.2, 0.2, 0.02);
                     }
-                if (t >= 25 && (t - 25) % 4 == 0 && (t - 25) / 4 < 10) {
-                    int i = (t - 25) / 4;
+                if (t >= 25 && (t - 25) % 3 == 0 && (t - 25) / 3 < 20) {
+                    int lan = (t - 25) / 3, i = lan % 10;
                     List<LivingEntity> song = dich.stream().filter(x -> !x.isDead() && x.getWorld().equals(w)).toList();
-                    LivingEntity muc = song.isEmpty() ? null : song.get(i % song.size());
+                    LivingEntity muc = song.isEmpty() ? null : song.get(lan % song.size());
                     ban(p, cua[i].clone(), muc, ngam, ngoc);
                 }
             }
@@ -298,8 +385,7 @@ final class NguyenTo implements Listener {
                     w.spawnParticle(Particle.END_ROD, o, 50, 0.1, 0.1, 0.1, 0.4);
                     w.playSound(o, Sound.ENTITY_GENERIC_EXPLODE, 1f, 1.5f);
                     for (LivingEntity x : quanh(p, o, 2.5)) {
-                        x.setNoDamageTicks(0);
-                        x.damage(5, p);
+                        danh(p, x, 3);
                     }
                     cancel();
                     return;
@@ -317,32 +403,59 @@ final class NguyenTo implements Listener {
     private static List<LivingEntity> quanh(Player p, Location tam, double r) {
         return tam.getWorld().getNearbyEntities(tam, r, r, r).stream()
                 .filter(x -> x instanceof LivingEntity && x != p && !(x instanceof ArmorStand)
-                        && !(x instanceof Tameable t && p.equals(t.getOwner())))
+                        && hopLe(p, (LivingEntity) x))
                 .map(x -> (LivingEntity) x).toList();
     }
 
-    private void hoa(Player p) {
+    // ===== MƯA THIÊN THẠCH: 14 viên nhỏ rồi 1 viên khổng lồ =====
+    private void hoa(Player p, LivingEntity muc) {
         var hit = p.getWorld().rayTraceBlocks(p.getEyeLocation(), p.getEyeLocation().getDirection(), 30);
-        Location dich = hit != null ? hit.getHitPosition().toLocation(p.getWorld())
+        Location diem = hit != null ? hit.getHitPosition().toLocation(p.getWorld())
                 : p.getEyeLocation().add(p.getEyeLocation().getDirection().multiply(20));
+        World w = p.getWorld();
+        java.util.function.Supplier<Location> tam = () -> // bám theo mục tiêu nếu có
+                muc != null && !muc.isDead() && muc.getWorld().equals(w) ? muc.getLocation() : diem.clone();
+        Particle.DustOptions cam = Vfx.mau(255, 120, 20, 1.6f), vang = Vfx.mau(255, 220, 60, 1.2f);
+        Vfx.chay(plugin, 2, 40, t -> {
+            Location c = tam.get();
+            Vfx.tranDo(c.clone().add(0, 0.2, 0), 6, t * 0.1, 7, cam, vang);
+            Vfx.cong(c.clone().add(0, 16, 0), Vfx.LEN, 6, t * 0.25, cam, vang);
+        });
+        for (int i = 0; i < 15; i++) {
+            boolean cuoi = i == 14;
+            sau(10 + i * 4L + (cuoi ? 10 : 0), () -> {
+                Location c = tam.get();
+                if (!cuoi) c.add(Vfx.ngau(3.5), 0, Vfx.ngau(3.5));
+                thienThach(p, c, cuoi);
+            });
+        }
+    }
+
+    private void thienThach(Player p, Location dich, boolean lon) {
         World w = dich.getWorld();
+        double co = lon ? 2.4 : 1;
+        Vector lech = new Vector(Vfx.ngau(6), 16, Vfx.ngau(6));
         new BukkitRunnable() {
             int t = 0;
 
             @Override
             public void run() {
-                if (++t <= 20) {
-                    Location o = dich.clone().add((20 - t) * 0.4, (20 - t) * 0.9, 0);
-                    w.spawnParticle(Particle.FLAME, o, 120, 0.8, 0.8, 0.8, 0.05);
-                    w.spawnParticle(Particle.LAVA, o, 15, 0.5, 0.5, 0.5);
-                    w.spawnParticle(Particle.LARGE_SMOKE, o, 20, 0.6, 0.6, 0.6, 0.02);
+                if (++t <= 12) {
+                    Location o = dich.clone().add(lech.clone().multiply(1 - t / 12.0));
+                    Vfx.cau(o, 0.7 * co, t, (int) (40 * co), Vfx.mau(90, 30, 10, 2f));
+                    w.spawnParticle(Particle.FLAME, o, (int) (45 * co), 0.4 * co, 0.4 * co, 0.4 * co, 0.06);
+                    w.spawnParticle(Particle.LAVA, o, (int) (6 * co), 0.3, 0.3, 0.3);
+                    w.spawnParticle(Particle.LARGE_SMOKE, o.clone().add(lech.clone().multiply(0.08)),
+                            (int) (10 * co), 0.4, 0.4, 0.4, 0.02);
                     return;
                 }
-                w.spawnParticle(Particle.EXPLOSION_EMITTER, dich, 4, 2, 0.5, 2);
-                w.spawnParticle(Particle.FLAME, dich, 400, 0.5, 0.5, 0.5, 0.6);
-                w.playSound(dich, Sound.ENTITY_GENERIC_EXPLODE, 3f, 0.6f);
-                for (LivingEntity x : quanh(p, dich, 6)) {
-                    x.damage(14, p);
+                w.spawnParticle(Particle.EXPLOSION_EMITTER, dich, lon ? 8 : 1, co, 0.5, co);
+                w.spawnParticle(Particle.FLAME, dich, (int) (100 * co), 0.3, 0.3, 0.3, 0.35 * co);
+                Vfx.chay(plugin, 1, 8, k -> Vfx.vong(dich.clone().add(0, 0.25, 0), Vfx.LEN, k * 0.7 * co, 0,
+                        Vfx.mau(255, 120, 20, 1.6f)));
+                w.playSound(dich, Sound.ENTITY_GENERIC_EXPLODE, lon ? 4f : 1.5f, lon ? 0.5f : 1f);
+                for (LivingEntity x : quanh(p, dich, lon ? 7 : 3)) {
+                    danh(p, x, lon ? 12 : 4);
                     x.setFireTicks(100);
                 }
                 cancel();
@@ -350,34 +463,58 @@ final class NguyenTo implements Listener {
         }.runTaskTimer(plugin, 0L, 1L);
     }
 
-    private void dien(Player p) {
-        Location truoc = p.getEyeLocation();
-        int so = 0;
-        for (LivingEntity x : quanh(p, p.getLocation(), 12)) {
-            if (++so > 6) break;
-            Location sau = x.getLocation().add(0, x.getHeight() / 2, 0);
-            Vector v = sau.toVector().subtract(truoc.toVector());
-            for (double k = 0; k < 1; k += 0.04)
-                p.getWorld().spawnParticle(Particle.ELECTRIC_SPARK, truoc.clone().add(v.clone().multiply(k)),
-                        3, 0.1, 0.1, 0.1, 0.02);
-            x.getWorld().strikeLightningEffect(x.getLocation());
-            x.damage(10, p);
-            x.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 60, 4));
-            truoc = sau;
+    // ===== LÔI LIÊN HOÀN: giật từ mục tiêu chỉ định sang 5 kẻ khác, 3 đợt =====
+    private void dien(Player p, LivingEntity muc) {
+        List<LivingEntity> ds = new java.util.ArrayList<>(quanh(p, muc != null ? muc.getLocation() : p.getLocation(), 12));
+        if (muc != null) {
+            ds.remove(muc);
+            ds.add(0, muc);
         }
+        List<LivingEntity> chon = ds.subList(0, Math.min(6, ds.size()));
+        Particle.DustOptions loi = Vfx.mau(255, 255, 220, 1.4f), vien = Vfx.mau(255, 210, 30, 1f);
+        for (int dot = 0; dot < 3; dot++)
+            sau(dot * 8L, () -> {
+                if (!p.isOnline()) return;
+                Location truoc = p.getEyeLocation();
+                for (LivingEntity x : chon) {
+                    if (x.isDead() || !x.getWorld().equals(truoc.getWorld())) continue;
+                    Location sauDo = x.getLocation().add(0, x.getHeight() / 2, 0);
+                    Vfx.set(truoc, sauDo, 0.7, loi, vien);
+                    Vfx.tranDo(x.getLocation().add(0, 0.15, 0), 1.6, System.currentTimeMillis() / 200.0, 6, vien, loi);
+                    x.getWorld().strikeLightningEffect(x.getLocation());
+                    x.getWorld().spawnParticle(Particle.ELECTRIC_SPARK, sauDo, 50, 0.3, 0.5, 0.3, 0.6);
+                    danh(p, x, 4);
+                    x.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 60, 4));
+                    truoc = sauDo;
+                }
+            });
     }
 
-    private void thien(Player p) {
+    private void thien(Player p, LivingEntity muc) {
         var max = p.getAttribute(Compat.MAX_HEALTH);
         if (max != null) p.setHealth(Math.min(max.getValue(), p.getHealth() + 8));
         p.addPotionEffect(new PotionEffect(PotionEffectType.ABSORPTION, 200, 1));
         p.addPotionEffect(new PotionEffect(PotionEffectType.SLOW_FALLING, 200, 0));
         p.setVelocity(new Vector(0, 0.8, 0));
         p.getWorld().playSound(p.getLocation(), Sound.BLOCK_BEACON_POWER_SELECT, 2f, 1.5f);
-        for (LivingEntity x : quanh(p, p.getLocation(), 7)) {
-            x.damage(8, p);
-            x.addPotionEffect(new PotionEffect(PotionEffectType.GLOWING, 100, 0));
-        }
+        // 12 cột sáng giáng xuống mục tiêu chỉ định (không có thì đánh mọi kẻ quanh mình)
+        Particle.DustOptions trang = Vfx.mau(255, 255, 240, 1.7f), vangKim = Vfx.mau(255, 215, 90, 1.2f);
+        for (int i = 0; i < 12; i++)
+            sau(5 + i * 4L, () -> {
+                if (!p.isOnline() || p.isDead()) return;
+                List<LivingEntity> ds = muc != null ? List.of(muc) : quanh(p, p.getLocation(), 7);
+                for (LivingEntity x : ds) {
+                    if (x.isDead() || !x.getWorld().equals(p.getWorld())) continue;
+                    Location chan = x.getLocation(), troi = chan.clone().add(0, 12, 0);
+                    Vfx.duong(troi, chan, 0.25, trang);
+                    Vfx.xoanOc(chan, 1.4, 8, System.currentTimeMillis() / 120.0, 3, vangKim);
+                    Vfx.tranDo(chan.clone().add(0, 0.15, 0), 2.4, System.currentTimeMillis() / 300.0, 6, vangKim, trang);
+                    Vfx.cong(troi, Vfx.LEN, 2.2, System.currentTimeMillis() / 150.0, vangKim, trang);
+                    x.getWorld().spawnParticle(Particle.END_ROD, chan.clone().add(0, 1, 0), 50, 0.3, 0.6, 0.3, 0.3);
+                    danh(p, x, 3);
+                    x.addPotionEffect(new PotionEffect(PotionEffectType.GLOWING, 100, 0));
+                }
+            });
         new BukkitRunnable() {
             int t = 0;
 
@@ -401,30 +538,5 @@ final class NguyenTo implements Listener {
                 }
             }
         }.runTaskTimer(plugin, 0L, 2L);
-    }
-
-    private void phong(Player p) {
-        Location tam = p.getLocation();
-        for (LivingEntity x : quanh(p, tam, 7)) {
-            x.damage(6, p);
-            x.setVelocity(new Vector(0, 1.4, 0));
-        }
-        tam.getWorld().playSound(tam, Sound.ENTITY_PHANTOM_FLAP, 3f, 0.5f);
-        new BukkitRunnable() {
-            int t = 0;
-
-            @Override
-            public void run() {
-                if (++t > 30) {
-                    cancel();
-                    return;
-                }
-                for (double h = 0; h < 8; h += 0.4) {
-                    double a = h * 1.5 + t * 0.6, r = 1 + h * 0.5;
-                    tam.getWorld().spawnParticle(Particle.CLOUD,
-                            tam.clone().add(Math.cos(a) * r, h, Math.sin(a) * r), 2, 0.1, 0.1, 0.1, 0.01);
-                }
-            }
-        }.runTaskTimer(plugin, 0L, 1L);
     }
 }

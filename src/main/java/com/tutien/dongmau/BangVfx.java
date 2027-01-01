@@ -39,11 +39,88 @@ final class BangVfx {
         }
     }
 
+    private static void canhBang(Player p, Vector nhin, int form, int t) {
+        Vector ngang = new Vector(-nhin.getZ(), 0, nhin.getX());
+        Location lung = p.getLocation().add(0, 1.3, 0).subtract(nhin.clone().multiply(0.45));
+        double vay = Math.sin(t * 0.4) * 0.25;
+        for (int ben = -1; ben <= 1; ben += 2)
+            for (int long_ = 0; long_ < 4 + form; long_++) {
+                double dai = 2.4 - long_ * 0.25;
+                Location dau = lung.clone().add(ngang.clone().multiply(ben * dai))
+                        .add(0, 1.1 - long_ * 0.42 + vay, 0);
+                Vfx.duong(lung, dau, 0.22, long_ % 2 == 0 ? NHAT : DAM);
+            }
+    }
+
+    /** Lúc tụ và bắn Băng Tiễn: cổng lớn sau lưng, trận đồ dưới chân, hạt hút vào tay. */
+    static void tuTien(Plugin plugin, Player p, int form) {
+        chay(plugin, p, 15, t -> {
+            Vector h = p.getLocation().getDirection().normalize();
+            Location sau = p.getEyeLocation().subtract(h.clone().multiply(1.6));
+            Vfx.cong(sau, h, 1.2 + form * 0.45 + t * 0.04, t * 0.35, DAM, NHAT);
+            for (int i = 0; i < 2 + form; i++) { // cổng phụ bay quanh
+                double g = t * 0.2 + i * Math.PI * 2 / (2 + form);
+                Location o = sau.clone().add(Math.cos(g) * 2.6, Math.sin(g) * 1.6 + 0.4, Math.sin(g) * 0.4);
+                Vfx.cong(o, h, 0.45, -t * 0.5, NHAT, DAM);
+            }
+            Vfx.tranDo(p.getLocation().add(0, 0.1, 0), 2.4 + form * 0.4, t * 0.15, 6, DAM, NHAT);
+            Location tay = p.getEyeLocation().add(h.clone().multiply(1.3));
+            for (int i = 0; i < 14; i++)
+                Vfx.duong(tay.clone().add(Vfx.ngau(2), Vfx.ngau(2), Vfx.ngau(2)), tay, 0.9, NHAT);
+        });
+    }
+
+    /** Điểm Băng Tiễn nổ: cầu băng giãn nở, tinh thể sáu cánh và cổng hút. */
+    static void noTien(Plugin plugin, Location tam, double r, int form) {
+        Vfx.chay(plugin, 1, 14, t -> {
+            double rr = r * (t + 1) / 14.0;
+            Vfx.cau(tam, rr, t * 0.4, 90 + form * 30, t % 2 == 0 ? NHAT : DAM);
+            Vfx.tranDo(tam, rr * 1.3, t * 0.2, 6, DAM, NHAT);
+            for (int i = 0; i < 6; i++) {
+                double g = i * Math.PI / 3;
+                Vfx.duong(tam, tam.clone().add(Math.cos(g) * rr * 1.5, Math.sin(t * 0.3) * 0.5, Math.sin(g) * rr * 1.5), 0.3, NHAT);
+            }
+            tam.getWorld().spawnParticle(Particle.SNOWFLAKE, tam, 60, rr / 2, rr / 2, rr / 2, 0.15);
+            tam.getWorld().spawnParticle(Particle.END_ROD, tam, 20, 0.2, 0.2, 0.2, 0.35);
+        });
+        Vfx.chay(plugin, 2, 10, t -> Vfx.cong(tam.clone().add(0, 0.2, 0), Vfx.LEN, r * 0.8, t * 0.5, DAM, NHAT));
+    }
+
+    /** Kỷ Băng Hà: đại trận bông tuyết, vòng băng quét, cột băng và cổng trời đổ tuyết. */
+    static void kyBangHa(Plugin plugin, Player p, double r, int form) {
+        Location tam = p.getLocation().add(0, 0.15, 0);
+        chay(plugin, p, 30, t -> {
+            double rr = r * Math.min(1, (t + 1) / 12.0);
+            Vfx.tranDo(tam, rr, t * 0.07, 6 + form * 2, DAM, NHAT);
+            Vfx.vong(tam.clone().add(0, 0.6, 0), Vfx.LEN, r * ((t % 10) + 1) / 10.0, 0, NHAT);
+            Vfx.cong(tam.clone().add(0, 7 + form, 0), Vfx.LEN, 3 + form, t * 0.2, DAM, NHAT);
+            for (int i = 0; i < 6 + form * 2; i++) {
+                double g = i * Math.PI * 2 / (6 + form * 2) - t * 0.04;
+                Location cot = tam.clone().add(Math.cos(g) * rr, 0, Math.sin(g) * rr);
+                Vfx.duong(cot, cot.clone().add(0, 1.5 + form + Math.sin(t * 0.4 + i), 0), 0.35, DAM);
+                cot.getWorld().spawnParticle(Particle.END_ROD, cot, 2, 0.1, 0.6, 0.1, 0.03);
+            }
+            tam.getWorld().spawnParticle(Particle.SNOWFLAKE, tam.clone().add(0, 4, 0), 150, rr / 2, 1.5, rr / 2, 0.03);
+        });
+    }
+
+    /** Phản đòn thành công: khiên vỡ tung và trận đồ bùng lên. */
+    static void vaPhan(Plugin plugin, Player p) {
+        Location tam = p.getLocation().add(0, 1, 0);
+        Vfx.chay(plugin, 1, 12, t -> {
+            Vfx.cau(tam, 1 + t * 0.35, t * 0.5, 110, t % 2 == 0 ? NHAT : DAM);
+            Vfx.tranDo(tam.clone().add(0, -0.9, 0), 1 + t * 0.4, t * 0.3, 6, DAM, NHAT);
+            tam.getWorld().spawnParticle(Particle.BLOCK, tam, 30, 1, 1, 1, Material.BLUE_ICE.createBlockData());
+        });
+    }
+
     /** Vòng sương lan dần từ chân người thi triển. */
     static void song(Plugin plugin, Player p, double banKinh, int form) {
         Location tam = p.getLocation().add(0, 0.2, 0);
         chay(plugin, p, 8, t -> {
             double r = banKinh * (t + 1) / 8.0;
+            Vfx.tranDo(tam, r, t * 0.2, 6, DAM, NHAT);
+            Vfx.cau(tam, r, t * 0.3, 60, NHAT);
             vong(tam, r, 0, NHAT);
             if (form >= 2) vong(tam.clone().add(0, 0.8, 0), r * 0.8, 0.2, DAM);
         });
@@ -53,6 +130,12 @@ final class BangVfx {
     static void traiTim(Plugin plugin, Player p, int giay, int form) {
         Particle.DustOptions to = new Particle.DustOptions(Color.fromRGB(80, 200, 255), 1.6f + form * 0.3f);
         chay(plugin, p, giay * 10, t -> {
+            Location giua = p.getLocation().add(0, 1, 0);
+            Vfx.cau(giua, 1.5 + form * 0.2, t * 0.2, 50 + form * 15, NHAT); // kén băng
+            Vfx.tranDo(p.getLocation().add(0, 0.1, 0), 2.2 + form * 0.5, t * 0.1, 6, DAM, NHAT);
+            Vector nhin = p.getLocation().getDirection().setY(0);
+            if (nhin.lengthSquared() > 0.01) canhBang(p, nhin.normalize(), form, t);
+            if (t % 3 == 0) Vfx.cong(p.getLocation().add(0, 4.6 + form * 0.4, 0), Vfx.LEN, 1.2 + form * 0.3, t * 0.25, DAM, NHAT);
             double co = (0.05 + form * 0.018) * (t % 10 < 2 ? 1.25 : 1.0); // nhịp đập
             double yaw = Math.toRadians(p.getLocation().getYaw());
             Location tam = p.getLocation().add(0, 3.0 + form * 0.25, 0);
@@ -102,6 +185,9 @@ final class BangVfx {
     /** Cột băng xoắn bay lên khi thức tỉnh hoặc tiến hóa. */
     static void thucTinh(Plugin plugin, Player p) {
         chay(plugin, p, 25, t -> {
+            Vfx.tranDo(p.getLocation().add(0, 0.1, 0), Math.min(4, 0.5 + t * 0.3), t * 0.12, 6, DAM, NHAT);
+            if (t % 2 == 0) Vfx.cong(p.getLocation().add(0, 3.4, 0), Vfx.LEN, 1.8, t * 0.3, DAM, NHAT);
+            Vfx.xoanOc(p.getLocation(), 2.0 - t * 0.05, 3.2, t * 0.4, 4, NHAT);
             double y = t * 0.11;
             for (int i = 0; i < 3; i++) {
                 double a = t * 0.5 + i * Math.PI * 2 / 3;

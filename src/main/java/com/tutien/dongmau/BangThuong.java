@@ -36,6 +36,7 @@ final class BangThuong {
         List<Manh> ten = dungTen(viTriTu(p), form);
         Particle.DustOptions xanh = new Particle.DustOptions(Color.fromRGB(70, 180, 255), 1.3f + form * 0.3f);
         Particle.DustOptions trang = new Particle.DustOptions(Color.fromRGB(215, 250, 255), 1.0f + form * 0.2f);
+        BangVfx.tuTien(plugin, p, form);
         new BukkitRunnable() {
             int t = 0;
             Location at;
@@ -385,6 +386,7 @@ final class BangThuong {
 
     /** Vụ nổ băng: chớp nổ, mảnh vỡ, sóng xung kích lan ra và cầu tuyết. Phá khối quanh tâm. */
     static void hieuUngNo(Plugin plugin, Player p, Location tam, double banKinh, int form) {
+        BangVfx.noTien(plugin, tam, banKinh, form);
         World w = tam.getWorld();
         // phá từ mặt đất dưới chân mục tiêu, không phải giữa thân nó
         RayTraceResult dat = w.rayTraceBlocks(tam, new Vector(0, -1, 0), 6, FluidCollisionMode.NEVER, true);

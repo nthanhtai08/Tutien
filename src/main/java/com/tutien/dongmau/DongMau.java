@@ -87,6 +87,7 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
         this.luyenMau = new LuyenMau(plugin, this);
         Bukkit.getPluginManager().registerEvents(luyenMau, plugin);
         this.adrenaline = new Adrenaline(plugin);
+        adrenaline.ganLuyenMau(luyenMau);
         Bukkit.getPluginManager().registerEvents(adrenaline, plugin);
         Bukkit.getPluginManager().registerEvents(new NguyenTo(plugin), plugin);
     }
@@ -228,6 +229,11 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
             sender.sendMessage("§cKhông tìm thấy người chơi đang online: " + args[1]);
             return true;
         }
+        if (adrenaline.co(target) && !lenh.equals("reset") && !lenh.equals("thuctinh") && !lenh.equals("cap")) {
+            Integer c = args.length > 2 ? soHoacNull(args[2]) : null;
+            Integer d2 = args.length > 3 ? soHoacNull(args[3]) : null;
+            return adrenaline.admin(sender, target, lenh, c, d2) || huongDan(sender);
+        }
         if (lenh.equals("xem")) {
             sender.sendMessage("§b" + target.getName() + (coBang(target) ? ": Băng Giá" : adrenaline.co(target) ? ": Adrenaline" : ": chưa thức tỉnh"));
             for (int i = 0; i < TEN.length; i++)
@@ -299,6 +305,7 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
         p.closeInventory();
         luyenMau.dung(p.getUniqueId());
         adrenaline.thuHoi(p);
+        adrenaline.xoaTienTrinh(p);
         kyBangHa.huyPhanXa(p);
         for (Inventory tui : new Inventory[]{p.getInventory(), p.getEnderChest()})
             for (int i = 0; i < tui.getSize(); i++)
@@ -399,7 +406,7 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
         dat(m, 21, Material.PRISMARINE_SHARD, "§3Băng Kích", "Đánh gần có 25% làm chậm và thêm 2 sát thương", "Bị động", an);
         dat(m, 23, Material.HEART_OF_THE_SEA, "§3Băng Tâm", "Máu dưới 30%: hồi phục, kháng, hấp thụ và làm chậm, dựng gai băng (4 sát thương) quanh địch gần; hồi 60s", "Bị động", an);
         dat(m, 25, Material.LEATHER_BOOTS, "§3Tuyết Hành", "Chạy nhanh hơn trên tuyết và băng", "Bị động", an);
-        ItemStack congCu = luyenMau.congCu();
+        ItemStack congCu = luyenMau.congCu(false);
         m.inv.setItem(15, congCu);
         p.openInventory(m.inv);
     }
@@ -461,13 +468,7 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
             p.sendMessage("§cBạn cần thức tỉnh huyết mạch trước.");
             return;
         }
-        for (ItemStack i : p.getInventory().getContents())
-            if (luyenMau.laCongCu(i)) {
-                p.sendMessage("§eBạn đã có công cụ luyện máu trong túi.");
-                return;
-            }
-        if (!p.getInventory().addItem(luyenMau.congCu()).isEmpty()) p.sendMessage("§cTúi đồ đầy.");
-        else p.sendMessage("§bĐã nhận Khối Băng Luyện Máu.");
+        luyenMau.nhan(p, false);
     }
 
     private NamespacedKey luyenKey(int skill) {
@@ -485,7 +486,24 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
     }
 
     void lamMoi(Player p) {
-        restoreSkillItems(p);
+        if (adrenaline.co(p)) adrenaline.khoiPhuc(p);
+        else restoreSkillItems(p);
+    }
+
+    boolean laAdrenaline(Player p) {
+        return adrenaline.co(p);
+    }
+
+    /** Một nhịp luyện máu cho người đang ngồi trên khối. */
+    String luyenTick(Player p, double moiLan) {
+        ItemStack cam = p.getInventory().getItemInMainHand();
+        if (adrenaline.co(p)) return adrenaline.luyenTick(p, cam, moiLan);
+        Integer chieu = getSkillItemIndex(cam);
+        if (chieu == null || !daMoKhoa(p, chieu)) return "§7Cầm chiêu cần luyện trên tay chính.";
+        if (chieu == 2) return "§7Trái Tim Băng là chiêu bất tử, không thể luyện.";
+        double tong = congLuyen(p, chieu, moiLan);
+        p.getWorld().spawnParticle(Particle.SNOWFLAKE, p.getLocation().add(0, 1, 0), 20, 0.4, 0.5, 0.4, 0.02);
+        return "§b❄ Luyện máu: +" + Math.round(tong * 10) / 10.0 + " sát thương";
     }
 
     @EventHandler
@@ -736,6 +754,7 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
             case 0 -> bangTien(p, form, mucTieu);
             case 1 -> {
                 no(p, 10, form);
+                BangVfx.kyBangHa(plugin, p, 10, form);
                 BangVfx.suongBoc(plugin, p, 10, form);
                 List<LivingEntity> ds = quanh(p, 10);
                 ds.removeIf(t -> giap.getOrDefault(t.getUniqueId(), 0L) > System.currentTimeMillis());

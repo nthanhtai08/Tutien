@@ -120,6 +120,24 @@ def tia(d):  # Adrenaline: tim đỏ và tia sét
     d.ellipse((1,2,8,9),fill=do_); d.ellipse((7,2,14,9),fill=do_); d.polygon([(1,7),(14,7),(8,14),(7,14)],fill=do_)
     d.polygon([(9,1),(4,9),(7,9),(6,15),(12,6),(9,6),(11,1)],fill=(255,225,60,255))
 dm("dm_adrenaline",tia)
+DO_,DOD,VG,TR=(215,40,55,255),(120,10,25,255),(255,205,60,255),(255,245,235,255)
+def a1(d):  # Thức Tỉnh: vương miện lửa đỏ
+    d.polygon([(2,13),(1,4),(5,8),(8,1),(11,8),(14,4),(13,13)],fill=DO_); d.polygon([(4,12),(8,5),(11,12)],fill=VG); d.line([(3,14),(12,14)],fill=DOD,width=2)
+def a2(d):  # Nhịp Tim: tim và đường điện tim
+    d.ellipse((1,2,8,9),fill=DO_); d.ellipse((7,2,14,9),fill=DO_); d.polygon([(1,7),(14,7),(8,14),(7,14)],fill=DO_)
+    d.line([(1,8),(5,8),(6,4),(9,12),(10,8),(14,8)],fill=TR)
+def a3(d):  # Cú Đấm Nghiêm Túc
+    d.rectangle((3,5,12,12),fill=VG); d.rectangle((3,3,11,6),fill=(255,230,150,255))
+    for x in (5,7,9): d.line([(x,3),(x,6)],fill=DOD)
+    d.rectangle((5,13,11,14),fill=DO_); d.line([(1,1),(2,3)],fill=TR); d.line([(14,1),(13,3)],fill=TR); d.line([(15,7),(13,7)],fill=TR)
+def a4(d):  # Kẻ Săn Mồi: ba vết cào và mắt đỏ
+    d.ellipse((1,1,14,14),fill=(35,5,20,255))
+    for k in (0,4,8): d.line([(2+k,12),(6+k,3)],fill=DO_,width=2)
+    d.point([(4,4),(11,11)],fill=VG)
+def khoi_mau(d):
+    d.polygon([(8,1),(14,4),(8,7),(1,4)],fill=(230,70,70,255)); d.polygon([(1,4),(8,7),(8,14),(1,11)],fill=DO_)
+    d.polygon([(14,4),(8,7),(8,14),(14,11)],fill=DOD); d.line([(3,7),(6,10)],fill=TR); d.line([(10,11),(12,8)],fill=VG)
+for ten,f in (("ad_chieu1",a1),("ad_chieu2",a2),("ad_chieu3",a3),("ad_chieu4",a4),("ad_khoi_luyen",khoi_mau)): dm(ten,f)
 an=Image.new("RGBA",(16,16)); ad=ImageDraw.Draw(an)
 ad.polygon([(5,1),(10,1),(11,3),(10,14),(5,14),(4,3)],fill=(226,207,151,255),outline=(63,40,28,255))
 ad.line([(6,4),(9,4),(7,6),(9,8),(6,10),(9,12)],fill=(174,35,43,255),width=1)
@@ -152,14 +170,14 @@ for n,(ten,vat,goc) in enumerate(HE):
     goc_moi=m(f"minecraft:item/{vat}_goc")
     ghi(f"{root}/assets/minecraft/items/{vat}.json",{"model":{"type":"minecraft:range_dispatch","property":"minecraft:custom_model_data","fallback":goc_moi,
       "entries":[{"threshold":cmd,"model":m(f"tutien:item/he_{ten}")},{"threshold":cmd+1,"model":goc_moi}]}})
-muc=[(so[i],f"tutien:item/{i}") for i in ids]+[(het,"minecraft:item/paper"),(920001,"tutien:item/bang_tam"),(920002,"minecraft:item/paper"),(920010,"tutien:item/an_phu")]+[(920011+k,f"tutien:item/dm_chieu{k+1}") for k in range(4)]+[(920015,"minecraft:item/paper"),(920030,"tutien:item/dm_adrenaline"),(920031,"minecraft:item/paper")]
+muc=[(so[i],f"tutien:item/{i}") for i in ids]+[(het,"minecraft:item/paper"),(920001,"tutien:item/bang_tam"),(920002,"minecraft:item/paper"),(920010,"tutien:item/an_phu")]+[(920011+k,f"tutien:item/dm_chieu{k+1}") for k in range(4)]+[(920015,"minecraft:item/paper"),(920030,"tutien:item/dm_adrenaline"),(920031,"minecraft:item/paper")]+[(920032+k,f"tutien:item/ad_chieu{k+1}") for k in range(4)]+[(920036,"minecraft:item/paper")]
 ghi(root+"/assets/minecraft/models/item/paper.json",{"parent":"minecraft:item/generated","textures":{"layer0":"minecraft:item/paper"},
   "overrides":[{"predicate":{"custom_model_data":n},"model":x} for n,x in muc]})
 # 1.21.4+
 ghi(root+"/assets/minecraft/items/paper.json",{"model":{"type":"minecraft:range_dispatch","property":"minecraft:custom_model_data","fallback":m("minecraft:item/paper"),
   "entries":[{"threshold":n,"model":m(x)} for n,x in muc]}})
 # Mảnh nguyên tố (CustomModelData 930101-930105) trên prismarine_shard
-MAU=[(255,110,30),(255,230,50),(240,245,255),(90,230,120),(220,90,240)]
+MAU=[(255,110,30),(255,230,50),(240,245,255),(140,165,255),(220,90,240)]
 goc={"parent":"minecraft:item/generated","textures":{"layer0":"minecraft:item/prismarine_shard"}}
 ov=[];en=[]
 for n,((ten,_,_),c) in enumerate(zip(HE,MAU)):
@@ -181,6 +199,17 @@ ghi(root+"/assets/minecraft/models/item/packed_ice.json",{**pg,"overrides":[{"pr
 ghi(root+"/assets/minecraft/models/item/packed_ice_goc.json",pg)
 ghi(root+"/assets/minecraft/items/packed_ice.json",{"model":{"type":"minecraft:range_dispatch","property":"minecraft:custom_model_data","fallback":m("minecraft:item/packed_ice_goc"),
   "entries":[{"threshold":920020,"model":m("tutien:item/dm_khoi_luyen")},{"threshold":920021,"model":m("minecraft:item/packed_ice_goc")}]}})
+# Khối Huyết Luyện trên nether_wart_block (CustomModelData 920040)
+nw={"parent":"minecraft:block/nether_wart_block"}
+ghi(root+"/assets/minecraft/models/item/nether_wart_block.json",{**nw,"overrides":[{"predicate":{"custom_model_data":920040},"model":"tutien:item/ad_khoi_luyen"},{"predicate":{"custom_model_data":920041},"model":"minecraft:item/nether_wart_block_goc"}]})
+ghi(root+"/assets/minecraft/models/item/nether_wart_block_goc.json",nw)
+ghi(root+"/assets/minecraft/items/nether_wart_block.json",{"model":{"type":"minecraft:range_dispatch","property":"minecraft:custom_model_data","fallback":m("minecraft:item/nether_wart_block_goc"),
+  "entries":[{"threshold":920040,"model":m("tutien:item/ad_khoi_luyen")},{"threshold":920041,"model":m("minecraft:item/nether_wart_block_goc")}]}})
+def loi_(d):  # Cửu Thiên Thần Lôi (thay icon gió)
+    d.ellipse((1,1,14,14),fill=(40,45,110,255))
+    d.polygon([(10,1),(4,8),(7,8),(5,15),(12,6),(9,6),(12,1)],fill=(245,250,255,255))
+    d.line([(2,10),(4,12)],fill=(140,165,255,255)); d.line([(12,10),(14,8)],fill=(140,165,255,255))
+dm("he_phong",loi_)
 ghi(root+"/pack.mcmeta",{"pack":{"description":"TuTien - do custom","pack_format":34,"supported_formats":[34,99],"min_format":34,"max_format":99}})
 with zipfile.ZipFile("TuTien-resourcepack.zip","w",zipfile.ZIP_DEFLATED) as z:
     for d,_,fs in os.walk(root):

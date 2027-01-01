@@ -43,7 +43,7 @@ final class LuyenMau implements Listener {
     }
 
     static boolean laKhoi(Block b) {
-        return b != null && b.getType() == Material.PACKED_ICE
+        return b != null && (b.getType() == Material.PACKED_ICE || b.getType() == Material.NETHER_WART_BLOCK)
                 && b.getChunk().getPersistentDataContainer().has(khoaKhoi(b), PersistentDataType.STRING);
     }
 
@@ -51,17 +51,28 @@ final class LuyenMau implements Listener {
         return dangNgoi.containsKey(p.getUniqueId());
     }
 
-    ItemStack congCu() {
-        ItemStack it = new ItemStack(Material.PACKED_ICE);
+    ItemStack congCu(boolean mau) {
+        ItemStack it = new ItemStack(mau ? Material.NETHER_WART_BLOCK : Material.PACKED_ICE);
         ItemMeta m = it.getItemMeta();
-        m.setDisplayName("§b❄ Khối Băng Luyện Máu");
+        m.setDisplayName(mau ? "§c⚡ Khối Huyết Luyện" : "§b❄ Khối Băng Luyện Máu");
         m.setLore(List.of("§7Đặt xuống, chuột phải để ngồi.",
-                "§7Cầm chiêu cần luyện: +0,2 sát thương mỗi 0,5 giây.",
+                "§7Cầm chiêu cần luyện, mỗi 0,5 giây được cộng thêm.",
                 "§7Shift để đứng dậy, đập khối để cất."));
-        m.setCustomModelData(920020);
+        m.setCustomModelData(mau ? 920040 : 920020);
         m.getPersistentDataContainer().set(khoaDo, PersistentDataType.BYTE, (byte) 1);
         it.setItemMeta(m);
         return it;
+    }
+
+    /** Lấy khối từ menu, mỗi người giữ tối đa một khối trong túi. */
+    void nhan(Player p, boolean mau) {
+        for (ItemStack i : p.getInventory().getContents())
+            if (laCongCu(i)) {
+                p.sendMessage("§eBạn đã có công cụ luyện máu trong túi.");
+                return;
+            }
+        if (!p.getInventory().addItem(congCu(mau)).isEmpty()) p.sendMessage("§cTúi đồ đầy.");
+        else p.sendMessage("§aĐã nhận khối luyện máu.");
     }
 
     boolean laCongCu(ItemStack it) {
@@ -89,11 +100,12 @@ final class LuyenMau implements Listener {
             return;
         }
         e.setDropItems(false);
+        boolean mau = b.getType() == Material.NETHER_WART_BLOCK;
         b.getChunk().getPersistentDataContainer().remove(khoaKhoi(b));
         b.setType(Material.AIR); // không để lại nước
-        // Người đã hủy dòng máu Băng thì khối biến mất, không trả lại đồ.
-        if (!dm.daMoKhoa(p, 0)) return;
-        for (ItemStack du : p.getInventory().addItem(congCu()).values()) p.getWorld().dropItem(p.getLocation(), du);
+        // Người đã bỏ dòng máu tương ứng thì khối biến mất, không trả lại đồ.
+        if (!(mau ? dm.laAdrenaline(p) : dm.daMoKhoa(p, 0))) return;
+        for (ItemStack du : p.getInventory().addItem(congCu(mau)).values()) p.getWorld().dropItem(p.getLocation(), du);
     }
 
     @EventHandler(priority = EventPriority.HIGH)
@@ -127,17 +139,22 @@ final class LuyenMau implements Listener {
                 dung(id);
                 continue;
             }
-            Integer chieu = dm.getSkillItemIndex(p.getInventory().getItemInMainHand());
-            if (chieu == null || !dm.daMoKhoa(p, chieu)) {
-                p.sendActionBar("§7Cầm chiêu cần luyện trên tay chính.");
-            } else if (chieu == 2) {
-                p.sendActionBar("§7Trái Tim Băng không có sát thương để luyện.");
-            } else {
-                double tong = dm.congLuyen(p, chieu, MOI_LAN);
-                p.sendActionBar("§b❄ Luyện máu: +" + Math.round(tong * 10) / 10.0 + " sát thương");
-                p.getWorld().spawnParticle(Particle.SNOWFLAKE, p.getLocation().add(0, 1, 0), 8, 0.4, 0.5, 0.4, 0.01);
-            }
+            p.sendActionBar(dm.luyenTick(p, MOI_LAN));
+            vfxLuyen(g.khoi());
         }
+    }
+
+    private int pha;
+
+    private void vfxLuyen(Block b) {
+        pha++;
+        boolean mau = b.getType() == Material.NETHER_WART_BLOCK;
+        Particle.DustOptions a = mau ? Vfx.mau(255, 25, 40, 1f) : Vfx.mau(60, 150, 255, 1f);
+        Particle.DustOptions c = mau ? Vfx.mau(20, 0, 0, 1f) : Vfx.mau(190, 240, 255, 0.9f);
+        Location chan = b.getLocation().add(0.5, 1.05, 0.5);
+        Vfx.tranDo(chan, 2.2, pha * 0.35, mau ? 5 : 6, a, c);
+        Vfx.cong(chan.clone().add(0, 2.8, 0), Vfx.LEN, 1.1, pha * 0.6, a, c);
+        Vfx.xoanOc(chan, 1.2, 2.6, pha * 0.5, 3, a);
     }
 
     void dung(UUID id) {

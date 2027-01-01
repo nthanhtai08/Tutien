@@ -132,6 +132,15 @@ final class KyBangHa implements Listener {
                     return;
                 }
                 t++;
+                Location giua = p.getLocation().add(0, 1, 0);
+                org.bukkit.util.Vector nhin = p.getLocation().getDirection().setY(0);
+                if (nhin.lengthSquared() > 0.01) // khiên cổng trước mặt
+                    Vfx.cong(giua.clone().add(nhin.normalize().multiply(1.3)), nhin, 0.9, t * 0.3,
+                            Vfx.mau(60, 150, 255, 1f), Vfx.mau(200, 245, 255, 0.8f));
+                Vfx.vong(giua, new org.bukkit.util.Vector(Math.sin(t * 0.1), 1, Math.cos(t * 0.1)), 1.3, t * 0.2,
+                        Vfx.mau(150, 225, 255, 0.8f));
+                if (t % 2 == 0) Vfx.tranDo(p.getLocation().add(0, 0.1, 0), 1.8, t * 0.1, 6,
+                        Vfx.mau(60, 150, 255, 0.9f), Vfx.mau(190, 240, 255, 0.7f));
                 for (int i = 0; i < 3; i++) { // khiên băng xoay quanh người
                     double a = t * 0.4 + i * Math.PI * 2 / 3;
                     p.getWorld().spawnParticle(Particle.SOUL_FIRE_FLAME,
@@ -160,6 +169,7 @@ final class KyBangHa implements Listener {
         p.getWorld().playSound(p.getLocation(), Sound.ITEM_SHIELD_BLOCK, 2f, 0.6f);
         p.getWorld().spawnParticle(Particle.EXPLOSION, p.getLocation().add(0, 1, 0), 2);
         p.sendActionBar("§b❄ Phản Xạ Lạnh Giá!");
+        BangVfx.vaPhan(plugin, p);
         Bukkit.getScheduler().runTask(plugin, () -> {
             if (ke.isDead()) return;
             ke.getWorld().spawnParticle(Particle.SNOWFLAKE, ke.getLocation().add(0, 1, 0), 120, 0.4, 0.8, 0.4, 0.1);
