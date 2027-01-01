@@ -208,31 +208,46 @@ final class BangVfx {
 
     /** Cột băng xoắn bay lên khi thức tỉnh hoặc tiến hóa. */
     static void thucTinh(Plugin plugin, Player p) {
-        Location l = p.getLocation();
-        Hinh.tran(plugin, l, Hinh.TRAN_BANG, 10f, 50);
-        Hinh.va(plugin, l.clone().add(0, 1, 0), Hinh.CHOP_BANG, Hinh.VONG_BANG, 0, 5f);
-        Hinh.no(plugin, l.clone().add(0, 2.5, 0), Hinh.BONG_TUYET, Hinh.doiMat(p.getLocation().getDirection().setY(0.001)), 0.5f, 7f, 20);
+        Hinh.tran(plugin, p.getLocation(), Hinh.TRAN_BANG, 10f, 50);
+        Hinh.va(plugin, p.getLocation().add(0, 1, 0), Hinh.CHOP_BANG, Hinh.VONG_BANG, 0, 5f);
+        Khoi.gai(plugin, p.getLocation(), 2.2, 12, 3, 0.5f, Material.PACKED_ICE, Color.AQUA, 35);
+        Khoi.vong(plugin, p.getLocation().add(0, 0.3, 0), Vfx.LEN, 0.5, 5, 0.3f, Material.SEA_LANTERN, Color.AQUA, 16);
+        chay(plugin, p, 25, t -> {
+            Vfx.tranDo(p.getLocation().add(0, 0.1, 0), Math.min(4, 0.5 + t * 0.3), t * 0.12, 6, DAM, NHAT);
+            if (t % 2 == 0) Vfx.cong(p.getLocation().add(0, 3.4, 0), Vfx.LEN, 1.8, t * 0.3, DAM, NHAT);
+            Vfx.xoanOc(p.getLocation(), 2.0 - t * 0.05, 3.2, t * 0.4, 4, NHAT);
+            double y = t * 0.11;
+            for (int i = 0; i < 3; i++) {
+                double a = t * 0.5 + i * Math.PI * 2 / 3;
+                Location at = p.getLocation().add(Math.cos(a) * 1.1, y, Math.sin(a) * 1.1);
+                dust(at, i == 0 ? DAM : NHAT);
+                p.getWorld().spawnParticle(Particle.END_ROD, at, 1, 0, 0, 0, 0);
+            }
+            if (t == 24) vong(p.getLocation().add(0, 2.7, 0), 1.6, 0, DAM);
+        });
     }
 
     /** Băng Kích: gai băng đâm chéo vào mục tiêu. */
     static void kich(LivingEntity t) {
-        var pl = org.bukkit.plugin.java.JavaPlugin.getProvidingPlugin(BangVfx.class);
-        Hinh.no(pl, t.getLocation().add(0, 1, 0), Hinh.BONG_TUYET,
-                Hinh.nam(Vfx.ngau(3)), 0.3f, 2f, 7);
+        Location tam = t.getLocation().add(0, 1, 0);
+        for (double d = -0.6; d <= 0.6; d += 0.15) {
+            dust(tam.clone().add(d, d, 0), NHAT);
+            dust(tam.clone().add(0, -d, d), DAM);
+        }
+        t.getWorld().spawnParticle(Particle.SNOWFLAKE, tam, 12, 0.3, 0.4, 0.3, 0.08);
     }
 
     /** Hàn Thể: vòng băng ôm người khi chặn tê cóng hoặc giảm lửa. */
     static void hanThe(Player p) {
-        var pl = org.bukkit.plugin.java.JavaPlugin.getProvidingPlugin(BangVfx.class);
-        Hinh.no(pl, p.getLocation().add(0, 1, 0), Hinh.BONG_TUYET,
-                Hinh.nam(Vfx.ngau(3)), 0.3f, 2f, 7);
+        vong(p.getLocation().add(0, 0.9, 0), 0.7, 0, NHAT);
     }
 
     /** Tuyết Hành: vệt tuyết dưới chân, ẩn khi người chơi đang tàng hình. */
     static void tuyetHanh(Player p) {
-        var pl = org.bukkit.plugin.java.JavaPlugin.getProvidingPlugin(BangVfx.class);
-        Hinh.no(pl, p.getLocation().add(0, 0.1, 0), Hinh.BONG_TUYET,
-                Hinh.nam(Vfx.ngau(3)), 0.3f, 1.2f, 7);
+        if (p.isInvisible() || p.getGameMode() == GameMode.SPECTATOR) return;
+        Location chan = p.getLocation().add(0, 0.1, 0);
+        p.getWorld().spawnParticle(Particle.SNOWFLAKE, chan, 4, 0.25, 0.05, 0.25, 0.01);
+        dust(chan, NHAT);
     }
 
     /** Cổng không gian: hai vòng xoáy ngược chiều, mặt cổng quay về hướng bắn. */

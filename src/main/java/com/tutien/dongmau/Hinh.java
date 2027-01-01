@@ -29,6 +29,30 @@ final class Hinh {
 
     static final Vector LEN = new Vector(0, 1, 0);
 
+    static Plugin pl() {
+        return org.bukkit.plugin.java.JavaPlugin.getProvidingPlugin(Hinh.class);
+    }
+
+    /** Hạt đi kèm, chọn màu theo loại hình. */
+    private static void hat(Location l, int model, int sl) {
+        World w = l.getWorld();
+        switch (model) {
+            case VET_BANG, VONG_BANG, CHOP_BANG, BONG_TUYET, KHUNG_BANG, KIEM_BANG, THUONG_BANG, TRAN_BANG -> {
+                w.spawnParticle(Particle.SNOWFLAKE, l, sl, 0.35, 0.35, 0.35, 0.04);
+                w.spawnParticle(Particle.END_ROD, l, Math.max(1, sl / 4), 0.2, 0.2, 0.2, 0.05);
+            }
+            case CAT_THE_GIOI, CAT_NHO, VONG_KO, CHOP_KO, TAM_CHAN, NUT_KO, TAY_MO, TAY_NAM, CONG_TIM -> {
+                w.spawnParticle(Particle.REVERSE_PORTAL, l, sl, 0.35, 0.35, 0.35, 0.06);
+                w.spawnParticle(Particle.DUST, l, Math.max(1, sl / 2), 0.4, 0.4, 0.4, 0,
+                        new Particle.DustOptions(Color.fromRGB(140, 50, 230), 1.4f));
+            }
+            default -> {
+                w.spawnParticle(Particle.CRIT, l, sl, 0.35, 0.35, 0.35, 0.25);
+                w.spawnParticle(Particle.ELECTRIC_SPARK, l, Math.max(1, sl / 3), 0.25, 0.25, 0.25, 0.15);
+            }
+        }
+    }
+
     static ItemStack vat(int model) {
         ItemStack it = new ItemStack(Material.FLINT);
         ItemMeta m = it.getItemMeta();
@@ -102,6 +126,11 @@ final class Hinh {
         if (!d.isValid()) return;
         d.setTeleportDuration(tick);
         d.teleport(sach(l));
+        ItemStack it = d.getItemStack();
+        if (it == null || !it.hasItemMeta()) return;
+        int model = it.getItemMeta().getCustomModelData();
+        // mảnh khiên và bông tuyết di chuyển liên tục nên không kéo vệt
+        if (model != TAM_CHAN && model != BONG_TUYET) hat(l, model, 6);
     }
 
     static void bo(Plugin pl, Entity d, long sau) {
@@ -111,6 +140,7 @@ final class Hinh {
     /** Hình nở từ cỡ "tu" đến "den" trong "tick" rồi biến mất. */
     static void no(Plugin pl, Location l, int model, Quaternionf q, float tu, float den, int tick) {
         ItemDisplay d = tao(l, model, q, tu);
+        hat(l, model, (int) Math.min(30, 4 + den * 3));
         pl.getServer().getScheduler().runTaskLater(pl, () -> doi(d, q, den, den, den, tick), 2L);
         bo(pl, d, tick + 3L);
     }

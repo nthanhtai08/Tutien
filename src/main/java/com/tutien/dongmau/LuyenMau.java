@@ -147,14 +147,16 @@ final class LuyenMau implements Listener {
     private int pha;
 
     private void vfxLuyen(Block b) {
+        Hinh.tran(pl, b.getLocation().add(0.5, 1.02, 0.5),
+                b.getType() == Material.NETHER_WART_BLOCK ? Hinh.TRAN_DO : Hinh.TRAN_BANG, 3.6f, 11);
         pha++;
         boolean mau = b.getType() == Material.NETHER_WART_BLOCK;
-        Location chan = b.getLocation().add(0.5, 1.02, 0.5);
-        Hinh.tran(pl, chan, mau ? Hinh.TRAN_DO : Hinh.TRAN_BANG, 3.6f, 11);
-        Hinh.no(pl, chan.clone().add(0, 3, 0), mau ? Hinh.CONG_DO : Hinh.BONG_TUYET, Hinh.nam(pha * 0.5), 1.6f, 2.2f, 8);
-        double g = pha * 1.3;
-        Location a = chan.clone().add(Math.cos(g) * 1.3, 0, Math.sin(g) * 1.3);
-        Hinh.noi(pl, a, chan.clone().add(0, 2.4, 0), mau ? Hinh.SET_DO : Hinh.SET_XANH, 0.9f, 6);
+        Particle.DustOptions a = mau ? Vfx.mau(255, 25, 40, 1f) : Vfx.mau(60, 150, 255, 1f);
+        Particle.DustOptions c = mau ? Vfx.mau(20, 0, 0, 1f) : Vfx.mau(190, 240, 255, 0.9f);
+        Location chan = b.getLocation().add(0.5, 1.05, 0.5);
+        Vfx.tranDo(chan, 2.2, pha * 0.35, mau ? 5 : 6, a, c);
+        Vfx.cong(chan.clone().add(0, 2.8, 0), Vfx.LEN, 1.1, pha * 0.6, a, c);
+        Vfx.xoanOc(chan, 1.2, 2.6, pha * 0.5, 3, a);
     }
 
     void dung(UUID id) {

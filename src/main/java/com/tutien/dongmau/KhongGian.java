@@ -118,7 +118,8 @@ final class KhongGian implements Listener {
     }
 
     private ItemStack item(Player p, int i) {
-        ItemStack it = Hinh.vat(940101 + i);
+        ItemStack it = new ItemStack(new Material[]{Material.NETHER_STAR, Material.ECHO_SHARD,
+                Material.HEART_OF_THE_SEA, Material.QUARTZ}[i]);
         ItemMeta m = it.getItemMeta();
         m.setDisplayName("§5✦ " + TEN[i] + (dang(p, i) > 0 ? " §d+" + dang(p, i) : ""));
         m.setLore(List.of("§7" + MO_TA[i], "§7Thông thạo: §d" + so(p, "tt" + i) + "/" + MAX_TT,
