@@ -120,6 +120,8 @@ final class KyBangHa implements Listener {
         long han = System.currentTimeMillis() + CHO_PHAN * 1000L;
         phanXa.put(p.getUniqueId(), han);
         p.getWorld().playSound(p.getLocation(), Sound.BLOCK_BEACON_ACTIVATE, 1.5f, 1.6f);
+        Khoi.quanh(plugin, p, 6, 1.4, Material.LIGHT_BLUE_STAINED_GLASS, Color.AQUA, CHO_PHAN * 20,
+                () -> Long.valueOf(han).equals(phanXa.get(p.getUniqueId())));
         new org.bukkit.scheduler.BukkitRunnable() {
             int t = 0;
 

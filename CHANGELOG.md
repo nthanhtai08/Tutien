@@ -3,6 +3,10 @@
 
 ## Ghi chú cho bản phát hành kế tiếp
 <!-- release-notes:start -->
+- Sửa Hắc Thiểm: đấm được khi đang cầm vật phẩm chiêu, đấm hụt vẫn ra đủ 4 đoạn; mỗi đoạn một VFX khối 3D riêng.
+- Kẻ Săn Mồi: vòm kính đen bao kín, nhốt mọi người và sinh vật bên trong, gây mù, chậm, yếu.
+- Chiêu Băng: thêm gai băng, mảnh băng bay quanh, vòng xung kích.
+- Lôi Liên Hoàn: luôn giáng sét ở điểm ngắm, thêm tia sét nối giữa các mục tiêu.
 - Vật phẩm 5 hệ chuyển từ ItemsAdder sang resource pack TuTien. Người có quyền tutien.admin dùng được /he.
 - Người chơi tự kiếm đồ hệ: quái thù địch 20% rơi mảnh (trừ quái lồng spawn), mỗi 5 phút 15% có mảnh trên mặt đất. Gom 32 mảnh cùng hệ rồi chuột phải để ghép.
 - Khối Băng Luyện Máu trong /menudongmau: ngồi và cầm chiêu, mỗi 0,5 giây +0,2 sát thương. Đập khối để cất.

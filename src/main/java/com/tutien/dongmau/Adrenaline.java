@@ -70,6 +70,7 @@ final class Adrenaline implements Listener {
         long batTuDen, thucTinhDen, nhipTimDen, tuLucDen, tuLucTu, combo, baKhiDen;
         double nangLuong;
         boolean cuCuoi;
+        long lanDon, boQuaVung;
         int doan;
     }
 
@@ -77,6 +78,7 @@ final class Adrenaline implements Listener {
         Location tam;
         long den;
         double r;
+        List<org.bukkit.entity.BlockDisplay> khoi = new ArrayList<>();
         final Set<UUID> nhot = new HashSet<>();
     }
 
@@ -280,7 +282,7 @@ final class Adrenaline implements Listener {
     /** Gỡ mọi trạng thái (khi bỏ dòng máu, chết, thoát). */
     void thuHoi(Player p) {
         trangThai.remove(p.getUniqueId());
-        vom.remove(p.getUniqueId());
+        xoaVom(vom.remove(p.getUniqueId()));
         datChiSo(p, 0);
     }
 
@@ -421,6 +423,7 @@ final class Adrenaline implements Listener {
                 || LuyenMau.laKhoi(e.getClickedBlock())) return; // bấm khối luyện là để ngồi
         e.setCancelled(true);
         Player p = e.getPlayer();
+        trangThai(p).boQuaVung = System.currentTimeMillis() + 300; // chuột phải không tính là đấm
         if (!co(p)) {
             p.sendMessage("§cBạn không mang dòng máu Adrenaline.");
             return;
@@ -583,11 +586,8 @@ final class Adrenaline implements Listener {
         s.nangLuong = 0;
 
         int doan = 0;
-        if (s.thucTinhDen > now && tayHoacVuKhi(p.getInventory().getItemInMainHand().getType())) {
-            if (now - s.combo > 4000) s.doan = 0;
-            s.combo = now;
-            doan = s.doan + 1;
-            s.doan = doan % 4;
+        if (s.thucTinhDen > now && camDam(p) && now - s.lanDon >= 300) {
+            doan = doanKe(s, now);
             satThuong += HAC_THIEM[doan - 1] * heSo(p, 0) + 0.5 * soGiet(p, 0);
         }
         double chiSo = (max != null && p.getHealth() < max.getValue() * 0.5 ? BI_DONG_CHI_SO : 0)
@@ -607,11 +607,41 @@ final class Adrenaline implements Listener {
         }
     }
 
+    /** Tay không, vũ khí hoặc chính vật phẩm chiêu đều đấm được. */
+    private boolean camDam(Player p) {
+        ItemStack it = p.getInventory().getItemInMainHand();
+        return tayHoacVuKhi(it.getType()) || laChieu(it);
+    }
+
+    private int doanKe(TrangThai s, long now) {
+        if (now - s.combo > 4000) s.doan = 0;
+        s.combo = s.lanDon = now;
+        int doan = s.doan + 1;
+        s.doan = doan % 4;
+        return doan;
+    }
+
+    /** Vung tay mà đòn thường không trúng: vẫn tung đoạn đấm kế tiếp (kèm VFX). */
+    private void vungHacThiem(Player p, TrangThai s, long now) {
+        if (s.thucTinhDen <= now || s.boQuaVung > now || now - s.lanDon < 300 || !camDam(p)) return;
+        var hit = p.getWorld().rayTraceEntities(p.getEyeLocation(), p.getEyeLocation().getDirection(), 4, 0.6,
+                x -> x instanceof LivingEntity l && hopLe(p, l));
+        LivingEntity t = hit != null && hit.getHitEntity() instanceof LivingEntity l ? l : null;
+        if (t == null && p.getTargetBlockExact(4) != null) return; // đang đào khối
+        int doan = doanKe(s, now);
+        if (t != null && danh(p, t, (HAC_THIEM[doan - 1] * heSo(p, 0) + 0.5 * soGiet(p, 0)) * (1 + chiSoThucTinh(p))))
+            themGiet(p, 0, t);
+        hacThiem(p, t, doan);
+    }
+
     private void hacThiem(Player p, LivingEntity t, int doan) {
-        AdrenalineVfx.hacThiem(plugin, t.getLocation().add(0, 1, 0), doan);
+        Location cham = t != null ? t.getLocation().add(0, t.getHeight() / 2, 0)
+                : p.getEyeLocation().add(p.getEyeLocation().getDirection().multiply(3));
+        AdrenalineVfx.nam(plugin, p, cham, doan);
+        AdrenalineVfx.hacThiem(plugin, cham, doan);
         p.sendActionBar("§8§l⚡ §4§lHẮC THIỂM §f" + doan + "/4");
         if (doan == 4) p.sendTitle("§4§l黒閃", "§8§lHẮC THIỂM", 0, 14, 6);
-        else t.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 12, 6)); // khựng đòn
+        else if (t != null) t.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 12, 6)); // khựng đòn
         Vector huong = p.getLocation().getDirection().setY(0);
         if (huong.lengthSquared() < 0.01) huong = new Vector(0, 0, 1);
         huong.normalize();
@@ -619,14 +649,14 @@ final class Adrenaline implements Listener {
         // trễ 1 tick để không bị lực đẩy mặc định ghi đè
         Bukkit.getScheduler().runTask(plugin, () -> {
             if (!p.isOnline()) return;
-            if (doan <= 2) day(t, new Vector(0, -0.8 * doan, 0));
-            else if (doan == 4) day(t, nem.clone().multiply(3.5).setY(1.0));
+            if (t != null && doan <= 2) day(t, new Vector(0, -0.8 * doan, 0));
+            else if (t != null && doan == 4) day(t, nem.clone().multiply(3.5).setY(1.0));
             if (doan >= 3)
-                for (LivingEntity o : quanh(p, t.getLocation(), doan == 3 ? 5 : 4)) {
+                for (LivingEntity o : quanh(p, cham, doan == 3 ? 5 : 4)) {
                     if (o.equals(t) || !danh(p, o, doan == 3 ? 8 : 12)) continue;
-                    day(o, huongRa(t.getLocation(), o).multiply(1.3).setY(0.5));
+                    day(o, huongRa(cham, o).multiply(1.3).setY(0.5));
                 }
-            if (doan == 3) day(t, new Vector(0, -1, 0));
+            if (doan == 3 && t != null) day(t, new Vector(0, -1, 0));
         });
     }
 
@@ -678,7 +708,12 @@ final class Adrenaline implements Listener {
         Player p = e.getPlayer();
         TrangThai s = trangThai.get(p.getUniqueId());
         long now = System.currentTimeMillis();
-        if (s == null || s.tuLucDen <= now || s.tuLucTu > now || !co(p)) return;
+        if (s == null || !co(p)) return;
+        if (s.tuLucDen <= now) {
+            vungHacThiem(p, s, now);
+            return;
+        }
+        if (s.tuLucTu > now) return;
         s.tuLucDen = 0;
         damNghiemTuc(p);
     }
@@ -752,9 +787,20 @@ final class Adrenaline implements Listener {
         v.tam = p.getLocation().clone();
         v.den = System.currentTimeMillis() + (VOM_GIAY + dang(p, 3)) * 1000L;
         v.r = banKinhVom(p);
-        for (LivingEntity t : quanh(p, v.tam, v.r - 0.5))
-            if (danh(p, t, 1)) v.nhot.add(t.getUniqueId()); // chỉ nhốt mục tiêu được phép đánh
-        vom.put(p.getUniqueId(), v);
+        for (Entity en : v.tam.getWorld().getNearbyEntities(v.tam, v.r, v.r, v.r)) {
+            // nhốt mọi người và mọi sinh vật bên trong, trừ chủ chiêu và thú của họ
+            if (!(en instanceof LivingEntity t) || en.equals(p) || !trong(v, en.getLocation())
+                    || t instanceof ArmorStand || t.hasMetadata("NPC") || t.isInvulnerable()
+                    || (t instanceof Tameable pet && p.equals(pet.getOwner()))) continue;
+            if (t instanceof Player o && (!p.getWorld().getPVP() || o.getGameMode() == GameMode.CREATIVE
+                    || o.getGameMode() == GameMode.SPECTATOR)) continue;
+            if (danh(p, t, 1)) v.nhot.add(t.getUniqueId()); // vùng được bảo vệ thì không nhốt
+        }
+        xoaVom(vom.put(p.getUniqueId(), v));
+        v.khoi = Khoi.vom(plugin, v.tam, v.r);
+        Khoi.vong(plugin, v.tam.clone().add(0, 0.3, 0), new Vector(0, 1, 0), 1, v.r, 0.4f,
+                Material.REDSTONE_BLOCK, Color.RED, 16);
+        p.playSound(p.getLocation(), Sound.BLOCK_END_PORTAL_SPAWN, 0.8f, 0.6f);
         p.sendTitle("§4§lKẺ SĂN MỒI", "§7Không ai thoát được", 5, 30, 10);
         p.playSound(p.getLocation(), Sound.ENTITY_WARDEN_ROAR, 2f, 1.2f);
         AdrenalineVfx.songXungLuc(plugin, v.tam, v.r);
@@ -769,6 +815,7 @@ final class Adrenaline implements Listener {
             Player chu = Bukkit.getPlayer(muc.getKey());
             if (chu == null || chu.isDead() || v.den <= now || !chu.getWorld().equals(v.tam.getWorld())
                     || chu.getLocation().distanceSquared(v.tam) > v.r * v.r * 2.25) {
+                xoaVom(v);
                 it.remove();
                 continue;
             }
@@ -778,6 +825,7 @@ final class Adrenaline implements Listener {
                         || !t.getWorld().equals(v.tam.getWorld())) continue;
                 t.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, 30, 0));
                 t.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 30, 2));
+                t.addPotionEffect(new PotionEffect(PotionEffectType.WEAKNESS, 30, 1));
                 double xa = t.getLocation().distance(v.tam);
                 if (xa > v.r + 2) t.teleport(v.tam);
                 else if (xa > v.r - 1) t.setVelocity(huongRa(v.tam, t).multiply(-0.8).setY(0.2));
@@ -791,6 +839,10 @@ final class Adrenaline implements Listener {
                     t.setVelocity(huongRa(v.tam, t).multiply(0.9).setY(0.3));
             }
         }
+    }
+
+    private static void xoaVom(Vom v) {
+        if (v != null) v.khoi.forEach(Entity::remove);
     }
 
     /** Người bị nhốt không dùng ngọc ender, quả chorus hay lệnh dịch chuyển để thoát. */

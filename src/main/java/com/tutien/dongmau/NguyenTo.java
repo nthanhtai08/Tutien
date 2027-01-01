@@ -465,29 +465,47 @@ final class NguyenTo implements Listener {
 
     // ===== LÔI LIÊN HOÀN: giật từ mục tiêu chỉ định sang 5 kẻ khác, 3 đợt =====
     private void dien(Player p, LivingEntity muc) {
-        List<LivingEntity> ds = new java.util.ArrayList<>(quanh(p, muc != null ? muc.getLocation() : p.getLocation(), 12));
+        var hit = p.getWorld().rayTraceBlocks(p.getEyeLocation(), p.getEyeLocation().getDirection(), 30);
+        Location ngam = muc != null ? muc.getLocation()
+                : hit != null ? hit.getHitPosition().toLocation(p.getWorld())
+                : p.getEyeLocation().add(p.getEyeLocation().getDirection().multiply(15));
+        List<LivingEntity> ds = new java.util.ArrayList<>(quanh(p, ngam, 12));
         if (muc != null) {
             ds.remove(muc);
             ds.add(0, muc);
         }
         List<LivingEntity> chon = ds.subList(0, Math.min(6, ds.size()));
-        Particle.DustOptions loi = Vfx.mau(255, 255, 220, 1.4f), vien = Vfx.mau(255, 210, 30, 1f);
-        for (int dot = 0; dot < 3; dot++)
+        for (int dot = 0; dot < 3; dot++) {
+            int d = dot;
             sau(dot * 8L, () -> {
-                if (!p.isOnline()) return;
-                Location truoc = p.getEyeLocation();
+                if (!p.isOnline() || !p.getWorld().equals(ngam.getWorld())) return;
+                // luôn có sét giáng ở điểm ngắm và xung quanh, kể cả khi không có địch
+                loiGiang(ngam, 0.35f);
+                for (int i = 0; i < 3; i++) loiGiang(ngam.clone().add(Vfx.ngau(5), 0, Vfx.ngau(5)), 0.2f);
+                Location truoc = p.getLocation().add(0, 1.2, 0);
                 for (LivingEntity x : chon) {
-                    if (x.isDead() || !x.getWorld().equals(truoc.getWorld())) continue;
-                    Location sauDo = x.getLocation().add(0, x.getHeight() / 2, 0);
-                    Vfx.set(truoc, sauDo, 0.7, loi, vien);
-                    Vfx.tranDo(x.getLocation().add(0, 0.15, 0), 1.6, System.currentTimeMillis() / 200.0, 6, vien, loi);
-                    x.getWorld().strikeLightningEffect(x.getLocation());
-                    x.getWorld().spawnParticle(Particle.ELECTRIC_SPARK, sauDo, 50, 0.3, 0.5, 0.3, 0.6);
+                    if (x.isDead() || !x.getWorld().equals(p.getWorld())) continue;
+                    Location giua = x.getLocation().add(0, x.getHeight() / 2, 0);
+                    Khoi.set(plugin, truoc, giua, 0.14f, Material.SEA_LANTERN, Material.YELLOW_STAINED_GLASS,
+                            Color.YELLOW, 8);
+                    loiGiang(x.getLocation(), d == 2 ? 0.35f : 0.2f);
                     danh(p, x, 4);
                     x.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 60, 4));
-                    truoc = sauDo;
+                    truoc = giua;
                 }
             });
+        }
+    }
+
+    /** Một đạo sét to từ trời xuống: tia khối, vòng xung kích, tia lửa điện và tiếng sấm. */
+    private void loiGiang(Location dat, float day) {
+        World w = dat.getWorld();
+        Khoi.set(plugin, dat.clone().add(Vfx.ngau(2), 14, Vfx.ngau(2)), dat, day, Material.SEA_LANTERN,
+                Material.YELLOW_STAINED_GLASS, Color.YELLOW, 9);
+        Khoi.vong(plugin, dat.clone().add(0, 0.2, 0), Vfx.LEN, 0.2, 1 + day * 6, 0.16f, Material.GLOWSTONE,
+                Color.YELLOW, 9);
+        w.strikeLightningEffect(dat);
+        w.spawnParticle(Particle.ELECTRIC_SPARK, dat.clone().add(0, 0.5, 0), 40, 0.4, 0.4, 0.4, 0.7);
     }
 
     private void thien(Player p, LivingEntity muc) {

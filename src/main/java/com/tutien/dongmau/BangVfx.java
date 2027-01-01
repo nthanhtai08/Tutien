@@ -72,6 +72,9 @@ final class BangVfx {
 
     /** Điểm Băng Tiễn nổ: cầu băng giãn nở, tinh thể sáu cánh và cổng hút. */
     static void noTien(Plugin plugin, Location tam, double r, int form) {
+        Khoi.no(plugin, tam, r * 1.1, 0.3f + form * 0.08f, 14 + form * 5, Material.PACKED_ICE, Color.AQUA, 14);
+        Khoi.vong(plugin, tam, Vfx.LEN, 0.3, r * 1.5, 0.25f, Material.SEA_LANTERN, Color.AQUA, 12);
+        Khoi.gai(plugin, tam.clone().add(0, -1, 0), r * 0.7, 8 + form * 2, 1.8 + form * 0.5, 0.4f, Material.BLUE_ICE, null, 24);
         Vfx.chay(plugin, 1, 14, t -> {
             double rr = r * (t + 1) / 14.0;
             Vfx.cau(tam, rr, t * 0.4, 90 + form * 30, t % 2 == 0 ? NHAT : DAM);
@@ -88,6 +91,20 @@ final class BangVfx {
 
     /** Kỷ Băng Hà: đại trận bông tuyết, vòng băng quét, cột băng và cổng trời đổ tuyết. */
     static void kyBangHa(Plugin plugin, Player p, double r, int form) {
+        Location nen = p.getLocation().add(0, 0.2, 0);
+        for (int song = 1; song <= 3; song++) { // ba đợt gai băng lan ra
+            int s = song;
+            plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
+                Khoi.gai(plugin, nen, r * s / 3.2, 8 + s * 6, 1.2 + s * 0.7 + form * 0.4, 0.55f,
+                        s == 2 ? Material.BLUE_ICE : Material.PACKED_ICE, null, 50 - s * 5);
+                Khoi.vong(plugin, nen, Vfx.LEN, 0.5, r * s / 3.0, 0.3f, Material.SEA_LANTERN, Color.AQUA, 14);
+            }, s * 5L - 5);
+        }
+        for (int i = 0; i < 12 + form * 4; i++) { // băng nhọn rơi từ trời
+            Location duoi = nen.clone().add(Vfx.ngau(r * 0.8), 0, Vfx.ngau(r * 0.8));
+            plugin.getServer().getScheduler().runTaskLater(plugin, () -> Khoi.tia(plugin,
+                    duoi.clone().add(0, 7, 0), duoi, 0.25f, Material.PACKED_ICE, Color.AQUA, 9), 2L + i * 2L);
+        }
         Location tam = p.getLocation().add(0, 0.15, 0);
         chay(plugin, p, 30, t -> {
             double rr = r * Math.min(1, (t + 1) / 12.0);
@@ -106,6 +123,9 @@ final class BangVfx {
 
     /** Phản đòn thành công: khiên vỡ tung và trận đồ bùng lên. */
     static void vaPhan(Plugin plugin, Player p) {
+        Location giuaNguoi = p.getLocation().add(0, 1, 0);
+        Khoi.no(plugin, giuaNguoi, 3.5, 0.3f, 22, Material.LIGHT_BLUE_STAINED_GLASS, Color.AQUA, 14);
+        Khoi.vong(plugin, giuaNguoi, Vfx.LEN, 0.5, 5, 0.25f, Material.SEA_LANTERN, Color.AQUA, 12);
         Location tam = p.getLocation().add(0, 1, 0);
         Vfx.chay(plugin, 1, 12, t -> {
             Vfx.cau(tam, 1 + t * 0.35, t * 0.5, 110, t % 2 == 0 ? NHAT : DAM);
@@ -116,6 +136,7 @@ final class BangVfx {
 
     /** Vòng sương lan dần từ chân người thi triển. */
     static void song(Plugin plugin, Player p, double banKinh, int form) {
+        Khoi.vong(plugin, p.getLocation().add(0, 0.3, 0), Vfx.LEN, 0.5, banKinh, 0.25f, Material.PACKED_ICE, Color.AQUA, 14);
         Location tam = p.getLocation().add(0, 0.2, 0);
         chay(plugin, p, 8, t -> {
             double r = banKinh * (t + 1) / 8.0;
@@ -128,6 +149,9 @@ final class BangVfx {
 
     /** Trái tim băng đập trên đầu và mảnh băng quay quanh người; tiến hóa càng cao càng lớn. */
     static void traiTim(Plugin plugin, Player p, int giay, int form) {
+        long han = System.currentTimeMillis() + giay * 1000L;
+        Khoi.quanh(plugin, p, 8 + form * 2, 1.3, Material.PACKED_ICE, Color.AQUA, giay * 20, () -> System.currentTimeMillis() < han);
+        Khoi.gai(plugin, p.getLocation(), 1.6, 10, 1.6 + form * 0.4, 0.35f, Material.BLUE_ICE, null, 30);
         Particle.DustOptions to = new Particle.DustOptions(Color.fromRGB(80, 200, 255), 1.6f + form * 0.3f);
         chay(plugin, p, giay * 10, t -> {
             Location giua = p.getLocation().add(0, 1, 0);
@@ -184,6 +208,8 @@ final class BangVfx {
 
     /** Cột băng xoắn bay lên khi thức tỉnh hoặc tiến hóa. */
     static void thucTinh(Plugin plugin, Player p) {
+        Khoi.gai(plugin, p.getLocation(), 2.2, 12, 3, 0.5f, Material.PACKED_ICE, Color.AQUA, 35);
+        Khoi.vong(plugin, p.getLocation().add(0, 0.3, 0), Vfx.LEN, 0.5, 5, 0.3f, Material.SEA_LANTERN, Color.AQUA, 16);
         chay(plugin, p, 25, t -> {
             Vfx.tranDo(p.getLocation().add(0, 0.1, 0), Math.min(4, 0.5 + t * 0.3), t * 0.12, 6, DAM, NHAT);
             if (t % 2 == 0) Vfx.cong(p.getLocation().add(0, 3.4, 0), Vfx.LEN, 1.8, t * 0.3, DAM, NHAT);

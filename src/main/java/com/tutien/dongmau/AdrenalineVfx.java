@@ -138,38 +138,58 @@ final class AdrenalineVfx {
     private static final Particle.DustOptions LOI = Vfx.mau(5, 0, 0, 1.9f);
     private static final Particle.DustOptions VIEN = Vfx.mau(255, 10, 30, 1.0f);
 
-    /** Đoạn Hắc Thiểm 1-4: tia chớp đen viền đỏ bùng từ điểm chạm, càng về sau càng lớn. */
+    private static final Color DO_VIEN = Color.fromRGB(255, 0, 25);
+
+    /** Vệt nắm đấm lao từ vai tới điểm chạm, đổi tay theo từng đoạn. */
+    static void nam(Plugin plugin, Player p, Location cham, int doan) {
+        Vector h = p.getLocation().getDirection().setY(0);
+        if (h.lengthSquared() < 0.01) h = new Vector(0, 0, 1);
+        h.normalize();
+        double ben = doan % 2 == 0 ? -0.5 : 0.5;
+        Location vai = p.getLocation().add(-h.getZ() * ben, 1.3, h.getX() * ben);
+        for (int i = 0; i < 3; i++)
+            Khoi.tia(plugin, vai.clone().add(Vfx.ngau(0.2), Vfx.ngau(0.2), Vfx.ngau(0.2)), cham, 0.07f,
+                    i == 0 ? Material.BLACK_CONCRETE : Material.REDSTONE_BLOCK, DO_VIEN, 5);
+    }
+
+    /** Bốn đoạn Hắc Thiểm, mỗi đoạn một hình riêng: nổ gai, chém chữ X, cột giáng, đại bùng nổ. */
     static void hacThiem(Plugin plugin, Location tam, int doan) {
         World w = tam.getWorld();
-        Vfx.chay(plugin, 1, 5 + doan, t -> {
-            for (int i = 0; i < 3 + doan * 2; i++)
-                Vfx.set(tam, tam.clone().add(ngau(1.5 + doan), ngau(1 + doan * 0.7), ngau(1.5 + doan)),
-                        0.35 + doan * 0.1, LOI, VIEN);
-            Vfx.vong(tam, new Vector(ngau(1), 1, ngau(1)), 0.4 + t * 0.35 * doan, 0, t % 2 == 0 ? LOI : VIEN);
-            w.spawnParticle(Particle.SQUID_INK, tam, 8 * doan, 0.1, 0.1, 0.1, 0.1 * doan);
-            w.spawnParticle(Particle.ELECTRIC_SPARK, tam, 15 * doan, 0.2, 0.2, 0.2, 0.6);
-        });
-        w.spawnParticle(Particle.CRIT, tam, 60 * doan, 0.2, 0.2, 0.2, 0.6 + doan * 0.25);
-        w.spawnParticle(Particle.SWEEP_ATTACK, tam, doan * 2, 0.6, 0.6, 0.6);
+        Material den = Material.BLACK_CONCRETE, doDam = Material.REDSTONE_BLOCK;
+        Vector nhin = new Vector(Vfx.ngau(0.4), 0.15, 1);
+        Location chan = tam.clone().add(0, -0.9, 0);
+        Khoi.no(plugin, tam, 0.9 + doan * 0.5, 0.1f + doan * 0.03f, 6 + doan * 4, den, DO_VIEN, 7 + doan);
+        switch (doan) {
+            case 1 -> Khoi.vong(plugin, chan, Vfx.LEN, 0.2, 2, 0.14f, doDam, DO_VIEN, 9);
+            case 2 -> {
+                for (int i = -1; i <= 1; i += 2)
+                    Khoi.set(plugin, tam.clone().add(-2, 1.8 * i, Vfx.ngau(1)), tam.clone().add(2, -1.8 * i, Vfx.ngau(1)),
+                            0.18f, den, Material.RED_STAINED_GLASS, DO_VIEN, 9);
+                Khoi.vong(plugin, tam, nhin, 0.3, 2.4, 0.14f, doDam, DO_VIEN, 10);
+            }
+            case 3 -> {
+                Khoi.set(plugin, tam.clone().add(0, 8, 0), chan, 0.35f, den, Material.RED_STAINED_GLASS, DO_VIEN, 11);
+                Khoi.gai(plugin, chan, 2.2, 10, 2.2, 0.35f, den, DO_VIEN, 16);
+                Khoi.vong(plugin, chan, Vfx.LEN, 0.5, 5, 0.25f, doDam, DO_VIEN, 12);
+            }
+            default -> {
+                for (int i = 0; i < 9; i++) {
+                    double g = Math.PI * 2 * i / 9;
+                    Khoi.set(plugin, tam, tam.clone().add(Math.cos(g) * 6, Vfx.ngau(2.5) + 1, Math.sin(g) * 6),
+                            0.22f, den, Material.RED_STAINED_GLASS, DO_VIEN, 14);
+                }
+                Khoi.vong(plugin, chan, Vfx.LEN, 0.5, 8, 0.35f, doDam, DO_VIEN, 16);
+                Khoi.vong(plugin, tam, nhin, 0.5, 5, 0.3f, den, DO_VIEN, 14);
+                Khoi.gai(plugin, chan, 3.5, 16, 3, 0.45f, den, DO_VIEN, 22);
+                w.spawnParticle(Particle.EXPLOSION_EMITTER, tam, 2, 0.5, 0.3, 0.5);
+                w.spawnParticle(Particle.SONIC_BOOM, tam, 2, 0.4, 0.4, 0.4);
+                w.playSound(tam, Sound.ENTITY_GENERIC_EXPLODE, 2f, 0.5f);
+            }
+        }
+        w.spawnParticle(Particle.ELECTRIC_SPARK, tam, 12 * doan, 0.2, 0.2, 0.2, 0.6);
+        w.spawnParticle(Particle.CRIT, tam, 20 * doan, 0.2, 0.2, 0.2, 0.6);
         w.playSound(tam, Sound.ENTITY_LIGHTNING_BOLT_IMPACT, 1.4f, 1.8f - doan * 0.3f);
-        w.playSound(tam, Sound.ITEM_TRIDENT_THUNDER, 0.8f, 1.6f - doan * 0.2f);
         w.playSound(tam, Sound.ENTITY_PLAYER_ATTACK_CRIT, 2f, 0.5f);
-        if (doan <= 2)
-            for (double y = 3.5; y >= 0; y -= 0.4)
-                vong(tam.clone().add(0, y - 0.8, 0), 0.6 + doan * 0.3, y % 0.8 < 0.4 ? DEN : DO);
-        if (doan >= 3) {
-            w.spawnParticle(Particle.EXPLOSION, tam, 4 * doan, 1.5, 0.8, 1.5);
-            songXungLuc(plugin, tam.clone().add(0, -1, 0), doan == 3 ? 6 : 11);
-            Vfx.chay(plugin, 2, 6, t -> Vfx.cong(tam, new Vector(0, 1, 0), 1.5 + doan * 0.6, t * 0.7, LOI, VIEN));
-        }
-        if (doan == 4) {
-            w.spawnParticle(Particle.EXPLOSION_EMITTER, tam, 4, 0.8, 0.5, 0.8);
-            w.spawnParticle(Particle.SONIC_BOOM, tam, 4, 0.6, 0.6, 0.6);
-            w.spawnParticle(Particle.FIREWORK, tam, 250, 0.2, 0.2, 0.2, 0.7);
-            Vfx.cau(tam, 3, 0, 200, LOI);
-            Vfx.cau(tam, 4, 0.5, 200, VIEN);
-            w.playSound(tam, Sound.ENTITY_GENERIC_EXPLODE, 2f, 0.5f);
-        }
     }
 
     /** Bá khí lúc thức tỉnh: cầu xung lực, sét đen đỏ phóng quanh, cổng máu dưới chân. */
