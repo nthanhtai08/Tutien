@@ -1,0 +1,183 @@
+package com.tutien.dongmau;
+
+import org.bukkit.*;
+import org.bukkit.entity.*;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.plugin.Plugin;
+import org.bukkit.scheduler.BukkitRunnable;
+import org.bukkit.util.Transformation;
+import org.bukkit.util.Vector;
+import org.joml.Matrix3f;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
+
+import java.util.function.IntPredicate;
+
+/** VFX tự vẽ: ItemDisplay dùng model trong resource pack TuTien-VFX (models/gen_vfx_pack.py). */
+final class Hinh {
+    private Hinh() {}
+
+    // Thứ tự phải khớp danh sách ds trong gen_vfx_pack.py
+    static final int CAT_THE_GIOI = 940001, CAT_NHO = 940002, VET_BANG = 940003, VONG_TRANG = 940004,
+            VONG_BANG = 940005, VONG_KO = 940006, CHOP_VANG = 940007, CHOP_BANG = 940008, CHOP_KO = 940009,
+            BONG_TUYET = 940010, KHUNG_BANG = 940011, TAM_CHAN = 940012, NUT_DO = 940013, NUT_KO = 940014,
+            KIEM_BANG = 940015, THUONG_BANG = 940016, TAY_MO = 940017, TAY_NAM = 940018, NAM_DAM = 940019,
+            TRAN_DO = 940020, TRAN_BANG = 940021, TRAN_VANG = 940022, SET_DO = 940023, SET_VANG = 940024,
+            SET_XANH = 940025, CAU_LUA = 940026, CONG_TIM = 940027, CONG_DO = 940028, CANH_VANG = 940029,
+            TRAI_TIM = 940030, COT_SANG = 940031;
+
+    static final Vector LEN = new Vector(0, 1, 0);
+
+    static ItemStack vat(int model) {
+        ItemStack it = new ItemStack(Material.FLINT);
+        ItemMeta m = it.getItemMeta();
+        m.setCustomModelData(model);
+        it.setItemMeta(m);
+        return it;
+    }
+
+    private static Location sach(Location l) {
+        return new Location(l.getWorld(), l.getX(), l.getY(), l.getZ());
+    }
+
+    private static Vector3f f(Vector v) {
+        return new Vector3f((float) v.getX(), (float) v.getY(), (float) v.getZ());
+    }
+
+    static Vector vuongGoc(Vector v) {
+        Vector n = v.clone().crossProduct(LEN);
+        if (n.lengthSquared() < 1e-4) n = new Vector(1, 0, 0);
+        return n.normalize();
+    }
+
+    /** Quay model: trục Y của hình trỏ theo "len", trục X trỏ theo "ngang". */
+    static Quaternionf quay(Vector len, Vector ngang) {
+        Vector3f y = f(len).normalize();
+        Vector3f x = f(ngang);
+        x.sub(new Vector3f(y).mul(x.dot(y)));
+        if (x.lengthSquared() < 1e-4f) x = f(vuongGoc(len));
+        x.normalize();
+        Vector3f z = new Vector3f(x).cross(y);
+        return new Quaternionf().setFromNormalized(new Matrix3f(x, y, z));
+    }
+
+    /** Tấm nằm ngang trên mặt đất (cho texture dạng đứng như vòng, bông tuyết). */
+    static Quaternionf nam(double goc) {
+        return quay(new Vector(Math.cos(goc), 0, Math.sin(goc)), new Vector(-Math.sin(goc), 0, Math.cos(goc)));
+    }
+
+    /** Tấm đứng, mặt quay theo hướng h. */
+    static Quaternionf doiMat(Vector h) {
+        Vector ngang = vuongGoc(h);
+        return quay(ngang.clone().crossProduct(h).normalize(), ngang);
+    }
+
+    private static Transformation dang(Quaternionf q, float x, float y, float z) {
+        return new Transformation(new Vector3f(), new Quaternionf(q), new Vector3f(x, y, z), new Quaternionf());
+    }
+
+    static ItemDisplay tao(Location l, int model, Quaternionf q, float x, float y, float z) {
+        return l.getWorld().spawn(sach(l), ItemDisplay.class, d -> {
+            d.setItemStack(vat(model));
+            d.setPersistent(false);
+            d.setBrightness(new Display.Brightness(15, 15));
+            d.setViewRange(3f);
+            d.setTransformation(dang(q, x, y, z));
+        });
+    }
+
+    static ItemDisplay tao(Location l, int model, Quaternionf q, float co) {
+        return tao(l, model, q, co, co, co);
+    }
+
+    static void doi(ItemDisplay d, Quaternionf q, float x, float y, float z, int tick) {
+        if (!d.isValid()) return;
+        d.setInterpolationDelay(0);
+        d.setInterpolationDuration(tick);
+        d.setTransformation(dang(q, x, y, z));
+    }
+
+    static void toi(ItemDisplay d, Location l, int tick) {
+        if (!d.isValid()) return;
+        d.setTeleportDuration(tick);
+        d.teleport(sach(l));
+    }
+
+    static void bo(Plugin pl, Entity d, long sau) {
+        pl.getServer().getScheduler().runTaskLater(pl, d::remove, sau);
+    }
+
+    /** Hình nở từ cỡ "tu" đến "den" trong "tick" rồi biến mất. */
+    static void no(Plugin pl, Location l, int model, Quaternionf q, float tu, float den, int tick) {
+        ItemDisplay d = tao(l, model, q, tu);
+        pl.getServer().getScheduler().runTaskLater(pl, () -> doi(d, q, den, den, den, tick), 2L);
+        bo(pl, d, tick + 3L);
+    }
+
+    /** Trận đồ nằm trên đất, xoay dần trong "tick". */
+    static void tran(Plugin pl, Location l, int model, float co, int tick) {
+        ItemDisplay d = tao(l.clone().add(0, 0.06, 0), model, nam(0), 0.3f);
+        chay(pl, tick, t -> {
+            if (t % 4 == 1) doi(d, nam(t * 0.06), co, co, co, 4);
+            return true;
+        }, d::remove);
+    }
+
+    /** Tia sét / cột sáng nối hai điểm. */
+    static void noi(Plugin pl, Location tu, Location den, int model, float day, int song) {
+        Vector v = den.toVector().subtract(tu.toVector());
+        double dai = v.length();
+        if (dai < 0.1) return;
+        Location giua = tu.clone().add(v.clone().multiply(0.5));
+        bo(pl, tao(giua, model, quay(v, vuongGoc(v)), day, (float) dai, day), song);
+    }
+
+    /** Va chạm: chớp sáng, hai vòng xung kích và vết nứt đất. */
+    static void va(Plugin pl, Location l, int chop, int vong, int nut, float co) {
+        Vector ngau = new Vector(Vfx.ngau(1), Vfx.ngau(1), Vfx.ngau(1) + 0.01);
+        no(pl, l, chop, doiMat(ngau), co * 0.3f, co * 1.4f, 5);
+        no(pl, l, chop, doiMat(vuongGoc(ngau)), co * 0.3f, co, 7);
+        no(pl, l, vong, nam(Vfx.ngau(3)), co * 0.2f, co * 2f, 9);
+        no(pl, l, vong, doiMat(ngau), co * 0.2f, co * 1.3f, 7);
+        if (nut > 0) {
+            var dat = l.getWorld().rayTraceBlocks(l, new Vector(0, -1, 0), 4, FluidCollisionMode.NEVER, true);
+            if (dat != null) {
+                Location s = dat.getHitPosition().toLocation(l.getWorld()).add(0, 0.03 + Vfx.ngau(0.01), 0);
+                Quaternionf q = new Quaternionf().rotationY((float) Vfx.ngau(3));
+                ItemDisplay d = tao(s, nut, q, co * 1.6f);
+                bo(pl, d, 40);
+            }
+        }
+    }
+
+    /** Chạy mỗi tick cho tới khi buoc trả về false hoặc hết "lan". */
+    static void chay(Plugin pl, int lan, IntPredicate buoc, Runnable xong) {
+        new BukkitRunnable() {
+            int t = 0;
+
+            @Override
+            public void run() {
+                if (t >= lan || !buoc.test(t++)) {
+                    cancel();
+                    xong.run();
+                }
+            }
+        }.runTaskTimer(pl, 1L, 1L);
+    }
+
+    static boolean hopLe(Player p, Entity e) {
+        if (!(e instanceof LivingEntity t) || e == p || t.isDead() || t.isInvulnerable()
+                || t instanceof ArmorStand || t.hasMetadata("NPC")) return false;
+        if (t instanceof Tameable pet && p.equals(pet.getOwner())) return false;
+        return !(t instanceof Player o) || (p.getWorld().getPVP()
+                && o.getGameMode() != GameMode.CREATIVE && o.getGameMode() != GameMode.SPECTATOR);
+    }
+
+    static java.util.List<LivingEntity> quanh(Player p, Location tam, double r) {
+        java.util.List<LivingEntity> ds = new java.util.ArrayList<>();
+        for (Entity e : tam.getWorld().getNearbyEntities(tam, r, r, r))
+            if (hopLe(p, e)) ds.add((LivingEntity) e);
+        return ds;
+    }
+}

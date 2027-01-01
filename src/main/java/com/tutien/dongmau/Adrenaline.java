@@ -508,19 +508,17 @@ final class Adrenaline implements Listener {
             double chiSo = (tiLe < 0.5 ? BI_DONG_CHI_SO : 0) + (thuc ? THUC_TINH_CHI_SO : 0);
             datChiSo(p, chiSo);
             if (thuc) {
-                AdrenalineVfx.haoQuang(p, nhip);
+                AdrenalineVfx.haoQuang(plugin, p, nhip);
                 if (nhip % 20 == 0)
                     p.sendActionBar("§4⚡ Thức tỉnh: " + ((s.thucTinhDen - now) / 1000 + 1) + "s");
             } else if (chiSo > 0 && nhip % 6 == 0) {
-                p.getWorld().spawnParticle(Particle.DUST, p.getLocation().add(0, 1, 0), 8, 0.4, 0.6, 0.4, 0,
-                        AdrenalineVfx.DO);
+                if (nhip % 8 == 0) Hinh.no(plugin, p.getLocation().add(0, 0.08, 0), Hinh.VONG_TRANG, Hinh.nam(nhip), 0.4f, 2.5f, 8);
             }
-            if (s.nhipTimDen > now) AdrenalineVfx.nhipTim(p, nhip);
-            if (s.tuLucDen > now) AdrenalineVfx.tuLuc(p, nhip);
-            if (s.batTuDen > now) AdrenalineVfx.batTu(p);
+            if (s.nhipTimDen > now) AdrenalineVfx.nhipTim(plugin, p, nhip);
+            if (s.tuLucDen > now) AdrenalineVfx.tuLuc(plugin, p, nhip);
+            if (s.batTuDen > now) AdrenalineVfx.batTu(plugin, p);
             if (s.cuCuoi || s.nangLuong >= 5)
-                p.getWorld().spawnParticle(Particle.DUST, p.getLocation().add(0, 1.2, 0),
-                        s.cuCuoi ? 20 : 5, 0.5, 0.5, 0.5, 0, s.cuCuoi ? AdrenalineVfx.DEN : AdrenalineVfx.VANG);
+                if (nhip % (s.cuCuoi ? 3 : 10) == 0) Hinh.no(plugin, p.getLocation().add(Vfx.ngau(0.7), 1.2, Vfx.ngau(0.7)), Hinh.CHOP_VANG, Hinh.doiMat(p.getLocation().getDirection().setY(0.001)), 0.3f, 1.2f, 5);
         }
         tickVom(now);
     }
@@ -695,7 +693,7 @@ final class Adrenaline implements Listener {
             }
             p.sendTitle("§6§lBẤT KHUẤT", "§fBất tử " + BAT_TU_GIAY + " giây", 3, 40, 10);
             p.playSound(p.getLocation(), Sound.ITEM_TOTEM_USE, 0.8f, 1.3f);
-            AdrenalineVfx.batTu(p);
+            AdrenalineVfx.batTu(plugin, p);
         }
         if (con > 0 && con <= max.getValue() * 0.01) s.cuCuoi = true;
     }
@@ -739,8 +737,7 @@ final class Adrenaline implements Listener {
                 for (int i = 0; i < 2 && d <= tamXa; i++, d++) {
                     Location tam = goc.clone().add(huong.clone().multiply(d));
                     double r = Math.min(9, (1.5 + d * 0.13) * he);
-                    if (d % 2 == 0) AdrenalineVfx.latSongDam(tam, huong, r);
-                    for (LivingEntity t : quanh(p, tam, r + 0.5)) {
+                                        for (LivingEntity t : quanh(p, tam, r + 0.5)) {
                         if (!daTrung.add(t.getUniqueId()) || !danh(p, t, sat)) continue;
                         themGiet(p, 2, t);
                         day(t, huong.clone().multiply(3).setY(0.9));
@@ -819,7 +816,7 @@ final class Adrenaline implements Listener {
                 it.remove();
                 continue;
             }
-            if (nhip % 4 == 0) AdrenalineVfx.vom(v.tam, v.r, nhip);
+            if (nhip % 4 == 0) AdrenalineVfx.vom(plugin, v.tam, v.r, nhip);
             for (UUID id : v.nhot) {
                 if (!(Bukkit.getEntity(id) instanceof LivingEntity t) || t.isDead()
                         || !t.getWorld().equals(v.tam.getWorld())) continue;

@@ -3,6 +3,9 @@
 
 ## Ghi chú cho bản phát hành kế tiếp
 <!-- release-notes:start -->
+- Dòng máu mới Chi Phối Không Gian (/thuctinhdongmau khonggian): 4 chiêu chủ động, 4 bị động.
+- Làm lại 4 chiêu chủ động Băng Giá.
+- VFX tự vẽ bằng ItemDisplay cho chiêu Băng, Không Gian, Cú Đấm Nghiêm Túc, Hắc Thiểm. Cần resource pack mới.
 - Chiêu không còn phá khối: Băng Tiễn chỉ văng mảnh băng, Cú Đấm Nghiêm Túc và cầu lửa không tạo hố.
 - Phàm Nhân được tích linh khí (giết quái, thiền, vật phẩm); đột phá vẫn cần đủ 100 điểm nghề.
 - Giết quái cộng ít nhất đúng số linh khí gốc (zombie +35); tin nhắn báo đúng số thực cộng.

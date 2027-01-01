@@ -213,34 +213,13 @@ final class NguyenTo implements Listener {
 
     /** Trận pháp nở ra dưới chân khi tung chiêu. */
     private void vongTran(Player p, He he) {
-        Color mau = switch (he) {
-            case HOA -> Color.ORANGE;
-            case DIEN -> Color.YELLOW;
-            case THIEN -> Color.WHITE;
-            case PHONG -> Color.fromRGB(150, 170, 255);
-            case CONG -> Color.FUCHSIA;
+        int model = switch (he) {
+            case HOA, DIEN, THIEN -> Hinh.TRAN_VANG;
+            case PHONG -> Hinh.TRAN_BANG;
+            case CONG -> Hinh.TRAN_DO;
         };
-        Particle.DustOptions bui = new Particle.DustOptions(mau, 1.5f);
-        Location tam = p.getLocation().add(0, 0.15, 0);
-        new BukkitRunnable() {
-            int t = 0;
-
-            @Override
-            public void run() {
-                if (++t > 16) {
-                    cancel();
-                    return;
-                }
-                double r = t * 0.3;
-                for (int i = 0; i < 36; i++) {
-                    double a = i * Math.PI / 18 + t * 0.15;
-                    double rr = i % 6 == 0 ? r * 0.6 : r; // điểm sao bên trong
-                    tam.getWorld().spawnParticle(Particle.DUST,
-                            tam.clone().add(Math.cos(a) * rr, 0, Math.sin(a) * rr), 1, 0, 0, 0, 0, bui);
-                }
-                tam.getWorld().spawnParticle(Particle.END_ROD, tam, 6, 0.6, 0.8, 0.6, 0.05);
-            }
-        }.runTaskTimer(plugin, 0L, 1L);
+        Hinh.tran(plugin, p.getLocation(), model, 6f, 22);
+        Hinh.no(plugin, p.getLocation().add(0, 0.1, 0), Hinh.VONG_TRANG, Hinh.nam(0), 0.5f, 8f, 10);
     }
 
     // ===== CỨ ĐÁNH LÀ TĂNG SÁT THƯƠNG =====
@@ -293,31 +272,25 @@ final class NguyenTo implements Listener {
     // ===== CỬU THIÊN THẦN LÔI: 15 đạo sét dồn vào một mục tiêu =====
     private void thienLoi(Player p, LivingEntity muc) {
         World w = muc.getWorld();
-        Particle.DustOptions loi = Vfx.mau(245, 250, 255, 1.8f), vien = Vfx.mau(110, 130, 255, 1.2f);
-        Vfx.chay(plugin, 2, 40, t -> { // mây lôi và trận đồ bám theo mục tiêu
-            if (muc.isDead() || !muc.getWorld().equals(w)) return;
-            Location chan = muc.getLocation().add(0, 0.1, 0), troi = chan.clone().add(0, 11, 0);
-            Vfx.tranDo(chan, 3.2, t * 0.15, 8, vien, loi);
-            Vfx.cong(troi, Vfx.LEN, 4, t * 0.3, vien, loi);
-            w.spawnParticle(Particle.LARGE_SMOKE, troi, 60, 2.5, 0.3, 2.5, 0.01);
-            w.spawnParticle(Particle.ELECTRIC_SPARK, troi, 40, 2.5, 0.4, 2.5, 0.3);
-        });
+        Hinh.chay(plugin, 76, t -> { // mây lôi và trận đồ bám theo mục tiêu
+            if (muc.isDead() || !muc.getWorld().equals(w)) return false;
+            if (t % 12 == 0) {
+                Hinh.tran(plugin, muc.getLocation(), Hinh.TRAN_BANG, 7f, 13);
+                Hinh.no(plugin, muc.getLocation().add(0, 11, 0), Hinh.CONG_TIM, Hinh.nam(t * 0.1), 8f, 9f, 11);
+            }
+            return true;
+        }, () -> {});
         for (int i = 0; i < 15; i++) {
             int dao = i;
             sau(8 + i * 4L, () -> {
                 if (muc.isDead() || !muc.getWorld().equals(w) || !p.isOnline()) return;
                 Location dich = muc.getLocation().add(0, muc.getHeight() / 2, 0);
-                Location tu = dich.clone().add(Vfx.ngau(3), 11, Vfx.ngau(3));
-                for (int k = 0; k < (dao == 14 ? 6 : 2); k++) Vfx.set(tu, dich, 0.8, loi, vien);
-                w.strikeLightningEffect(muc.getLocation());
-                Vfx.vong(muc.getLocation().add(0, 0.2, 0), Vfx.LEN, 1.2 + (dao % 3) * 0.6, 0, vien);
-                w.spawnParticle(Particle.ELECTRIC_SPARK, dich, 60, 0.3, 0.5, 0.3, 0.9);
-                if (dao == 14) { // đạo cuối nổ lớn
-                    w.spawnParticle(Particle.EXPLOSION_EMITTER, dich, 3, 1, 0.5, 1);
-                    Vfx.cau(dich, 3.5, 0, 220, vien);
-                    w.playSound(dich, Sound.ENTITY_LIGHTNING_BOLT_THUNDER, 4f, 0.5f);
-                }
-                danh(p, muc, dao == 14 ? 8 : 3);
+                boolean cuoi = dao == 14;
+                Hinh.noi(plugin, dich.clone().add(Vfx.ngau(3), 11, Vfx.ngau(3)), dich, Hinh.SET_XANH, cuoi ? 10f : 4f, 6);
+                Hinh.va(plugin, dich, Hinh.CHOP_BANG, Hinh.VONG_BANG, cuoi ? Hinh.NUT_KO : 0, cuoi ? 7f : 2f);
+                w.playSound(dich, Sound.ENTITY_LIGHTNING_BOLT_IMPACT, 2f, 1f);
+                if (cuoi) w.playSound(dich, Sound.ENTITY_LIGHTNING_BOLT_THUNDER, 4f, 0.5f);
+                danh(p, muc, cuoi ? 8 : 3);
             });
         }
     }
@@ -333,9 +306,14 @@ final class NguyenTo implements Listener {
             double a = i * Math.PI / 5;
             cua[i] = goc.clone().add(Math.cos(a) * 5, 2.5 + (i % 2) * 2, Math.sin(a) * 5);
         }
-        Particle.DustOptions tim = new Particle.DustOptions(Color.PURPLE, 1.6f);
-        Particle.DustOptions ngoc = new Particle.DustOptions(Color.AQUA, 1.1f);
         w.playSound(goc, Sound.BLOCK_END_PORTAL_SPAWN, 1f, 1.6f);
+        for (int i = 0; i < 10; i++) { // cổng xoáy mở ra, quay mặt vào giữa
+            double a = i * Math.PI / 5;
+            var q = Hinh.doiMat(new Vector(Math.cos(a), 0, Math.sin(a)));
+            var d = Hinh.tao(cua[i], Hinh.CONG_TIM, q, 0.1f);
+            sau(2 + i, () -> Hinh.doi(d, q, 2.8f, 2.8f, 2.8f, 10));
+            Hinh.bo(plugin, d, 100);
+        }
         new BukkitRunnable() {
             int t = 0;
 
@@ -345,32 +323,21 @@ final class NguyenTo implements Listener {
                     cancel();
                     return;
                 }
-                if (t % 2 == 0)
-                    for (int i = 0; i < 10; i++) { // cổng đứng, quay mặt vào giữa
-                        double a = i * Math.PI / 5, r = 1.3 * Math.min(1, t / 20.0);
-                        Vector ngang = new Vector(-Math.sin(a), 0, Math.cos(a));
-                        for (int j = 0; j < 14; j++) {
-                            double g = j * Math.PI / 7 + t * 0.2;
-                            double s = j % 2 == 0 ? r : r * 0.6;
-                            w.spawnParticle(Particle.DUST, cua[i].clone()
-                                    .add(ngang.clone().multiply(Math.cos(g) * s)).add(0, Math.sin(g) * s, 0),
-                                    1, 0, 0, 0, 0, j % 2 == 0 ? tim : ngoc);
-                        }
-                        w.spawnParticle(Particle.REVERSE_PORTAL, cua[i], 4, 0.2, 0.2, 0.2, 0.02);
-                    }
                 if (t >= 25 && (t - 25) % 3 == 0 && (t - 25) / 3 < 20) {
                     int lan = (t - 25) / 3, i = lan % 10;
                     List<LivingEntity> song = dich.stream().filter(x -> !x.isDead() && x.getWorld().equals(w)).toList();
                     LivingEntity muc = song.isEmpty() ? null : song.get(lan % song.size());
-                    ban(p, cua[i].clone(), muc, ngam, ngoc);
+                    ban(p, cua[i].clone(), muc, ngam);
                 }
             }
         }.runTaskTimer(plugin, 0L, 1L);
     }
 
-    private void ban(Player p, Location tu, LivingEntity muc, Location ngam, Particle.DustOptions bui) {
+    private void ban(Player p, Location tu, LivingEntity muc, Location ngam) {
         World w = tu.getWorld();
         w.playSound(tu, Sound.ENTITY_ILLUSIONER_CAST_SPELL, 1.5f, 1.4f);
+        Vector dau = ngam.toVector().subtract(tu.toVector());
+        var dan = Hinh.tao(tu, Hinh.CAT_NHO, Hinh.quay(dau, Hinh.vuongGoc(dau)), 2f);
         new BukkitRunnable() {
             int t = 0;
             final Location o = tu.clone();
@@ -381,8 +348,8 @@ final class NguyenTo implements Listener {
                         ? muc.getLocation().add(0, muc.getHeight() / 2, 0) : ngam;
                 Vector v = den.toVector().subtract(o.toVector());
                 if (v.length() <= 1.8 || ++t > 30) {
-                    w.spawnParticle(Particle.EXPLOSION, o, 3, 0.5, 0.5, 0.5);
-                    w.spawnParticle(Particle.END_ROD, o, 50, 0.1, 0.1, 0.1, 0.4);
+                    dan.remove();
+                    Hinh.va(plugin, o, Hinh.CHOP_KO, Hinh.VONG_KO, 0, 2f);
                     w.playSound(o, Sound.ENTITY_GENERIC_EXPLODE, 1f, 1.5f);
                     for (LivingEntity x : quanh(p, o, 2.5)) {
                         danh(p, x, 3);
@@ -391,11 +358,10 @@ final class NguyenTo implements Listener {
                     return;
                 }
                 Vector buoc = v.normalize().multiply(1.5);
-                for (int k = 0; k < 5; k++) {
-                    o.add(buoc.clone().multiply(0.2));
-                    w.spawnParticle(Particle.DUST, o, 3, 0.1, 0.1, 0.1, 0, bui);
-                    w.spawnParticle(Particle.END_ROD, o, 1, 0, 0, 0, 0);
-                }
+                o.add(buoc);
+                Hinh.toi(dan, o, 1);
+                Hinh.doi(dan, Hinh.quay(buoc, Hinh.vuongGoc(buoc)), 2f, 2f, 2f, 1);
+                Hinh.no(plugin, o, Hinh.CHOP_KO, Hinh.doiMat(buoc), 0.8f, 0.1f, 4);
             }
         }.runTaskTimer(plugin, 0L, 1L);
     }
@@ -415,12 +381,14 @@ final class NguyenTo implements Listener {
         World w = p.getWorld();
         java.util.function.Supplier<Location> tam = () -> // bám theo mục tiêu nếu có
                 muc != null && !muc.isDead() && muc.getWorld().equals(w) ? muc.getLocation() : diem.clone();
-        Particle.DustOptions cam = Vfx.mau(255, 120, 20, 1.6f), vang = Vfx.mau(255, 220, 60, 1.2f);
-        Vfx.chay(plugin, 2, 40, t -> {
-            Location c = tam.get();
-            Vfx.tranDo(c.clone().add(0, 0.2, 0), 6, t * 0.1, 7, cam, vang);
-            Vfx.cong(c.clone().add(0, 16, 0), Vfx.LEN, 6, t * 0.25, cam, vang);
-        });
+        Hinh.chay(plugin, 80, t -> {
+            if (t % 12 == 0) {
+                Location c = tam.get();
+                Hinh.tran(plugin, c, Hinh.TRAN_VANG, 12f, 13);
+                Hinh.no(plugin, c.clone().add(0, 16, 0), Hinh.CONG_DO, Hinh.nam(t * 0.1), 12f, 13f, 11);
+            }
+            return true;
+        }, () -> {});
         for (int i = 0; i < 15; i++) {
             boolean cuoi = i == 14;
             sau(10 + i * 4L + (cuoi ? 10 : 0), () -> {
@@ -433,8 +401,11 @@ final class NguyenTo implements Listener {
 
     private void thienThach(Player p, Location dich, boolean lon) {
         World w = dich.getWorld();
-        double co = lon ? 2.4 : 1;
+        float co = lon ? 6f : 2.4f;
         Vector lech = new Vector(Vfx.ngau(6), 16, Vfx.ngau(6));
+        Location dau = dich.clone().add(lech);
+        var a = Hinh.tao(dau, Hinh.CAU_LUA, Hinh.doiMat(new Vector(1, 0, 0)), co);
+        var b = Hinh.tao(dau, Hinh.CAU_LUA, Hinh.doiMat(new Vector(0, 0, 1)), co);
         new BukkitRunnable() {
             int t = 0;
 
@@ -442,17 +413,15 @@ final class NguyenTo implements Listener {
             public void run() {
                 if (++t <= 12) {
                     Location o = dich.clone().add(lech.clone().multiply(1 - t / 12.0));
-                    Vfx.cau(o, 0.7 * co, t, (int) (40 * co), Vfx.mau(90, 30, 10, 2f));
-                    w.spawnParticle(Particle.FLAME, o, (int) (45 * co), 0.4 * co, 0.4 * co, 0.4 * co, 0.06);
-                    w.spawnParticle(Particle.LAVA, o, (int) (6 * co), 0.3, 0.3, 0.3);
-                    w.spawnParticle(Particle.LARGE_SMOKE, o.clone().add(lech.clone().multiply(0.08)),
-                            (int) (10 * co), 0.4, 0.4, 0.4, 0.02);
+                    Hinh.toi(a, o, 1);
+                    Hinh.toi(b, o, 1);
+                    Hinh.no(plugin, o.clone().add(lech.clone().multiply(0.07)), Hinh.CAU_LUA, Hinh.doiMat(lech), co * 0.7f, 0.1f, 5);
                     return;
                 }
-                w.spawnParticle(Particle.EXPLOSION_EMITTER, dich, lon ? 8 : 1, co, 0.5, co);
-                w.spawnParticle(Particle.FLAME, dich, (int) (100 * co), 0.3, 0.3, 0.3, 0.35 * co);
-                Vfx.chay(plugin, 1, 8, k -> Vfx.vong(dich.clone().add(0, 0.25, 0), Vfx.LEN, k * 0.7 * co, 0,
-                        Vfx.mau(255, 120, 20, 1.6f)));
+                a.remove();
+                b.remove();
+                Hinh.va(plugin, dich.clone().add(0, 0.5, 0), Hinh.CHOP_VANG, Hinh.VONG_TRANG, Hinh.NUT_DO, co);
+                Hinh.no(plugin, dich.clone().add(0, 1, 0), Hinh.CAU_LUA, Hinh.doiMat(new Vector(Vfx.ngau(1), 0, 1)), co * 0.5f, co * 1.6f, 7);
                 w.playSound(dich, Sound.ENTITY_GENERIC_EXPLODE, lon ? 4f : 1.5f, lon ? 0.5f : 1f);
                 for (LivingEntity x : quanh(p, dich, lon ? 7 : 3)) {
                     danh(p, x, lon ? 12 : 4);
@@ -486,8 +455,7 @@ final class NguyenTo implements Listener {
                 for (LivingEntity x : chon) {
                     if (x.isDead() || !x.getWorld().equals(p.getWorld())) continue;
                     Location giua = x.getLocation().add(0, x.getHeight() / 2, 0);
-                    Khoi.set(plugin, truoc, giua, 0.14f, Material.SEA_LANTERN, Material.YELLOW_STAINED_GLASS,
-                            Color.YELLOW, 8);
+                    Hinh.noi(plugin, truoc, giua, Hinh.SET_VANG, 2.5f, 8);
                     loiGiang(x.getLocation(), d == 2 ? 0.35f : 0.2f);
                     danh(p, x, 4);
                     x.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 60, 4));
@@ -498,14 +466,12 @@ final class NguyenTo implements Listener {
     }
 
     /** Một đạo sét to từ trời xuống: tia khối, vòng xung kích, tia lửa điện và tiếng sấm. */
+    /** Một đạo sét to từ trời xuống. */
     private void loiGiang(Location dat, float day) {
         World w = dat.getWorld();
-        Khoi.set(plugin, dat.clone().add(Vfx.ngau(2), 14, Vfx.ngau(2)), dat, day, Material.SEA_LANTERN,
-                Material.YELLOW_STAINED_GLASS, Color.YELLOW, 9);
-        Khoi.vong(plugin, dat.clone().add(0, 0.2, 0), Vfx.LEN, 0.2, 1 + day * 6, 0.16f, Material.GLOWSTONE,
-                Color.YELLOW, 9);
-        w.strikeLightningEffect(dat);
-        w.spawnParticle(Particle.ELECTRIC_SPARK, dat.clone().add(0, 0.5, 0), 40, 0.4, 0.4, 0.4, 0.7);
+        Hinh.noi(plugin, dat.clone().add(Vfx.ngau(2), 14, Vfx.ngau(2)), dat, Hinh.SET_VANG, day * 18, 7);
+        Hinh.va(plugin, dat.clone().add(0, 0.3, 0), Hinh.CHOP_VANG, Hinh.VONG_TRANG, 0, 1 + day * 6);
+        w.playSound(dat, Sound.ENTITY_LIGHTNING_BOLT_IMPACT, 1.5f, 1.2f);
     }
 
     private void thien(Player p, LivingEntity muc) {
@@ -516,7 +482,6 @@ final class NguyenTo implements Listener {
         p.setVelocity(new Vector(0, 0.8, 0));
         p.getWorld().playSound(p.getLocation(), Sound.BLOCK_BEACON_POWER_SELECT, 2f, 1.5f);
         // 12 cột sáng giáng xuống mục tiêu chỉ định (không có thì đánh mọi kẻ quanh mình)
-        Particle.DustOptions trang = Vfx.mau(255, 255, 240, 1.7f), vangKim = Vfx.mau(255, 215, 90, 1.2f);
         for (int i = 0; i < 12; i++)
             sau(5 + i * 4L, () -> {
                 if (!p.isOnline() || p.isDead()) return;
@@ -524,37 +489,24 @@ final class NguyenTo implements Listener {
                 for (LivingEntity x : ds) {
                     if (x.isDead() || !x.getWorld().equals(p.getWorld())) continue;
                     Location chan = x.getLocation(), troi = chan.clone().add(0, 12, 0);
-                    Vfx.duong(troi, chan, 0.25, trang);
-                    Vfx.xoanOc(chan, 1.4, 8, System.currentTimeMillis() / 120.0, 3, vangKim);
-                    Vfx.tranDo(chan.clone().add(0, 0.15, 0), 2.4, System.currentTimeMillis() / 300.0, 6, vangKim, trang);
-                    Vfx.cong(troi, Vfx.LEN, 2.2, System.currentTimeMillis() / 150.0, vangKim, trang);
-                    x.getWorld().spawnParticle(Particle.END_ROD, chan.clone().add(0, 1, 0), 50, 0.3, 0.6, 0.3, 0.3);
+                    Hinh.noi(plugin, troi, chan, Hinh.COT_SANG, 3.5f, 7);
+                    Hinh.tran(plugin, chan, Hinh.TRAN_VANG, 4.5f, 8);
+                    Hinh.va(plugin, chan.clone().add(0, 1, 0), Hinh.CHOP_VANG, Hinh.VONG_TRANG, 0, 1.5f);
                     danh(p, x, 3);
                     x.addPotionEffect(new PotionEffect(PotionEffectType.GLOWING, 100, 0));
                 }
             });
-        new BukkitRunnable() {
-            int t = 0;
-
-            @Override
-            public void run() {
-                if (++t > 100 || !p.isOnline() || p.isDead()) {
-                    cancel();
-                    return;
-                }
-                double yaw = Math.toRadians(p.getLocation().getYaw());
-                Vector ngang = new Vector(Math.cos(yaw), 0, Math.sin(yaw));
-                Location lung = p.getLocation().add(Math.sin(yaw) * 0.4, 1.3, -Math.cos(yaw) * 0.4);
-                for (double k = 0.2; k <= 2.2; k += 0.2)
-                    for (int ben = -1; ben <= 1; ben += 2) // hai cánh
-                        p.getWorld().spawnParticle(Particle.END_ROD, lung.clone()
-                                .add(ngang.clone().multiply(ben * k)).add(0, Math.sin(k * 1.6) * 0.8, 0), 1, 0, 0, 0, 0);
-                for (int i = 0; i < 12; i++) { // hào quang
-                    double a = i * Math.PI / 6;
-                    p.getWorld().spawnParticle(Particle.WAX_OFF,
-                            p.getLocation().add(Math.cos(a) * 0.5, 2.3, Math.sin(a) * 0.5), 1, 0, 0, 0, 0);
-                }
+        var canh = Hinh.tao(p.getLocation().add(0, 1.4, 0), Hinh.CANH_VANG, Hinh.doiMat(p.getLocation().getDirection().setY(0.001)), 0.2f);
+        Hinh.chay(plugin, 200, t -> { // đôi cánh sau lưng, vỗ nhẹ
+            if (!p.isOnline() || p.isDead() || !canh.getWorld().equals(p.getWorld())) return false;
+            double yaw = Math.toRadians(p.getLocation().getYaw());
+            Vector nhin = new Vector(-Math.sin(yaw), 0, Math.cos(yaw));
+            Hinh.toi(canh, p.getLocation().add(0, 1.4, 0).subtract(nhin.clone().multiply(0.4)), 2);
+            if (t % 2 == 0) {
+                float rong = 3.6f + (float) Math.sin(t * 0.25) * 0.6f;
+                Hinh.doi(canh, Hinh.doiMat(nhin), rong, 3.6f, 3.6f, 2);
             }
-        }.runTaskTimer(plugin, 0L, 2L);
+            return true;
+        }, canh::remove);
     }
 }
