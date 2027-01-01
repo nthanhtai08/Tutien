@@ -236,6 +236,12 @@ public class CombatListener implements Listener {
         }
     }
 
+    /** Cầu lửa của chiêu vẫn gây sát thương nhưng không phá khối. */
+    @EventHandler
+    public void onNoChieu(org.bukkit.event.entity.EntityExplodeEvent e) {
+        if (e.getEntity().getScoreboardTags().contains("tt_khong_pha")) e.blockList().clear();
+    }
+
     @EventHandler
     public void onEntityDeath(EntityDeathEvent event) {
         if (!(event.getEntity().getKiller() instanceof Player killer)) return;

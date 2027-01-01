@@ -54,7 +54,7 @@ final class Adrenaline implements Listener {
     private static final int DAM_HOI = 45;
     private static final int[] DAM_TAM_XA = {24, 30, 36, 44};   // theo dạng tiến hóa
     private static final double DAM_SAT_THUONG = 40;
-    private static final boolean DAM_PHA_KHOI = true;      // false: cú đấm không phá địa hình
+    private static final boolean DAM_PHA_KHOI = false;     // false: cú đấm không phá địa hình
     private static final int DAM_KHOI_TOI_DA = 9000;
     private static final int[] DAM_NGAN_SACH = {1500, 3000, 5500, DAM_KHOI_TOI_DA};
     private static final int VOM_GIAY = 10, VOM_HOI = 60;

@@ -613,7 +613,7 @@ public class PhaBaoManager {
                 Vector dir = eye.getDirection().normalize().multiply(2.0);
                 org.bukkit.entity.Fireball fb = (org.bukkit.entity.Fireball)
                     player.getWorld().spawnEntity(eye, EntityType.FIREBALL);
-                fb.setShooter(player); fb.setDirection(dir); fb.setYield(4.5f); fb.setIsIncendiary(true);
+                fb.setShooter(player); fb.setDirection(dir); fb.setYield(4.5f); fb.setIsIncendiary(false); fb.addScoreboardTag("tt_khong_pha");
                 player.sendMessage(plugin.prefix() + "§6🔥 Hỏa Linh Cầu! §7Cầu lửa phóng ra!");
                 yield true;
             }

@@ -3,6 +3,7 @@
 
 ## Ghi chú cho bản phát hành kế tiếp
 <!-- release-notes:start -->
+- Chiêu không còn phá khối: Băng Tiễn chỉ văng mảnh băng, Cú Đấm Nghiêm Túc và cầu lửa không tạo hố.
 - Phàm Nhân được tích linh khí (giết quái, thiền, vật phẩm); đột phá vẫn cần đủ 100 điểm nghề.
 - Giết quái cộng ít nhất đúng số linh khí gốc (zombie +35); tin nhắn báo đúng số thực cộng.
 - Thiền Định có thanh riêng trên đầu màn hình, cập nhật mỗi 0,5 giây; bảng bên phải hiện linh khí chính xác.

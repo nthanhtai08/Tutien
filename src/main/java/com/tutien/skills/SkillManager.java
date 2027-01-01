@@ -147,7 +147,8 @@ public class SkillManager {
                 fb.setShooter(player);
                 fb.setDirection(player.getEyeLocation().getDirection().multiply(1.5));
                 fb.setYield(3.0f);
-                fb.setIsIncendiary(true);
+                fb.setIsIncendiary(false);
+                fb.addScoreboardTag("tt_khong_pha");
                 player.getWorld().playSound(player.getLocation(), Sound.ENTITY_BLAZE_SHOOT, 1.2f, 0.8f);
                 player.sendMessage(plugin.prefix() + "§6🔮 Linh Hỏa Cầu! §7Cầu lửa linh thiêng phóng ra!");
                 return true;

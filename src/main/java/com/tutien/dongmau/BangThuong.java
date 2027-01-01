@@ -219,10 +219,10 @@ final class BangThuong {
         ds.add(manh);
     }
 
-    /** Phá khối thật quanh tâm nổ; khối bị phá văng lên thành mảnh vụn. */
+    /** Mảnh băng văng lên quanh tâm nổ, không phá khối. */
     private static void phaKhoi(Plugin plugin, Player p, Location tam, int form) {
         var rnd = java.util.concurrent.ThreadLocalRandom.current();
-        double r = 3.2 + form * 0.9; // bán kính hố nổ
+        double r = 3.2 + form * 0.9; // bán kính vụ nổ
         int n = (int) Math.ceil(r), toiDa = 50 + form * 25;
         List<BlockDisplay> ds = new ArrayList<>();
         List<Vector> van = new ArrayList<>();
@@ -231,22 +231,13 @@ final class BangThuong {
                 for (int z = -n; z <= n; z++) {
                     Block khoi = tam.clone().add(x, y, z).getBlock();
                     double xa = khoi.getLocation().add(0.5, 0.5, 0.5).distance(tam);
-                    if (xa > r - rnd.nextDouble(0.8)) continue; // viền hố lởm chởm
-                    float cung = khoi.getType().getHardness();
-                    // bỏ qua khí, nước, lava, bedrock, obsidian và khối chứa đồ/dữ liệu
-                    if (khoi.isEmpty() || khoi.isLiquid() || cung < 0 || cung >= 50
-                            || khoi.getState() instanceof TileState || LuyenMau.laKhoi(khoi)) continue;
-                    // hỏi các plugin bảo vệ đất như khi người chơi tự đập
-                    BlockBreakEvent ev = new BlockBreakEvent(khoi, p);
-                    ev.setDropItems(false);
-                    ev.setExpToDrop(0);
-                    Bukkit.getPluginManager().callEvent(ev);
-                    boolean matDat = !khoi.getRelative(0, 1, 0).getType().isSolid();
-                    BlockData data = khoi.getBlockData();
-                    if (!ev.isCancelled()) khoi.setType(Material.AIR);
-                    else if (!matDat) continue;
-                    if (ds.size() < toiDa && (matDat || rnd.nextInt(3) == 0)) {
-                        ds.add(tam.getWorld().spawn(khoi.getLocation(), BlockDisplay.class, b -> {
+                    if (xa > r - rnd.nextDouble(0.8)) continue; // viền lởm chởm
+                    // chỉ lấy khối mặt đất để bắn mảnh băng lên, không đụng vào địa hình
+                    boolean matDat = khoi.getType().isSolid() && !khoi.getRelative(0, 1, 0).getType().isSolid();
+                    if (!matDat) continue;
+                    BlockData data = (rnd.nextInt(3) == 0 ? Material.BLUE_ICE : Material.PACKED_ICE).createBlockData();
+                    if (ds.size() < toiDa) {
+                        ds.add(tam.getWorld().spawn(khoi.getLocation().add(0, 1, 0), BlockDisplay.class, b -> {
                             b.setBlock(data);
                             b.setTeleportDuration(1);
                             b.setPersistent(false);
