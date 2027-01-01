@@ -165,6 +165,7 @@ public class BreakthroughManager implements Listener {
     // ========================
 
     public void notifyBreakthroughReady(Player player, PlayerData data) {
+        if (data.isPhamNhan()) return; // phàm nhân chỉ tích linh khí, chưa đột phá
         // Trong cùng cảnh giới: đầy Linh Khí là tự lên kỳ, không cần lôi kiếp
         if (data.getStage().hasNextRank(data.getRank())) {
             autoRankUp(player, data);

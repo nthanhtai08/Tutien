@@ -72,6 +72,30 @@ public class MeditationSystem implements Listener {
         this.plugin = plugin;
         startMeditationLoop();
         startAuraLoop();
+        plugin.getServer().getScheduler().runTaskTimer(plugin, this::veThanhThien, 20L, 10L);
+    }
+
+    // Thanh riêng trên đầu màn hình: không bị thanh máu/mana đè, cập nhật mỗi 0,5 giây
+    private final Map<UUID, org.bukkit.boss.BossBar> thanhThien = new HashMap<>();
+
+    private void veThanhThien() {
+        thanhThien.entrySet().removeIf(e -> {
+            if (meditators.contains(e.getKey()) && Bukkit.getPlayer(e.getKey()) != null) return false;
+            e.getValue().removeAll();
+            return true;
+        });
+        for (UUID id : meditators) {
+            Player p = Bukkit.getPlayer(id);
+            PlayerData d = p == null ? null : plugin.getDataManager().get(p);
+            if (d == null) continue;
+            org.bukkit.boss.BossBar bar = thanhThien.computeIfAbsent(id, k -> Bukkit.createBossBar("",
+                    org.bukkit.boss.BarColor.BLUE, org.bukkit.boss.BarStyle.SOLID));
+            bar.addPlayer(p);
+            long max = Math.max(1, d.getMaxLinhKhi()), lk = d.getLinhKhi();
+            bar.setTitle("§9⛩ Thiền Định §8| §bLinh Khí " + String.format("%,d / %,d", lk, max)
+                    + (lk < max ? "" : d.isPhamNhan() ? " §e(đầy, cần nhập đạo)" : " §e(đầy, /dotpha)"));
+            bar.setProgress(Math.max(0, Math.min(1, (double) lk / max)));
+        }
     }
 
     // ========================
@@ -203,7 +227,7 @@ public class MeditationSystem implements Listener {
                         plugin.getSuPhuDeDoManager().onDeTuGainLK(p, data, gain);
                     }
 
-                    if (data.getLinhKhi() >= maxLK) {
+                    if (data.getLinhKhi() >= maxLK && !data.isPhamNhan()) {
                         plugin.getBreakthroughManager().notifyBreakthroughReady(p, data);
                     }
                     plugin.getSkillItemManager().updateInfoItem(p, data);

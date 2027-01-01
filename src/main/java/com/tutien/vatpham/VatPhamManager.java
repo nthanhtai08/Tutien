@@ -254,7 +254,6 @@ public class VatPhamManager implements Listener {
         switch (k) {
             case "linhkhi" -> {
                 PlayerData d = plugin.getDataManager().get(p);
-                if (d.isPhamNhan()) { p.sendMessage("§cPhàm Nhân chưa hấp thụ được linh khí."); return false; }
                 d.addLinhKhi(1000L * t * t);
                 plugin.getSkillItemManager().updateInfoItem(p, d);
             }

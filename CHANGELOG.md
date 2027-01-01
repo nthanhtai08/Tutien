@@ -3,6 +3,9 @@
 
 ## Ghi chú cho bản phát hành kế tiếp
 <!-- release-notes:start -->
+- Phàm Nhân được tích linh khí (giết quái, thiền, vật phẩm); đột phá vẫn cần đủ 100 điểm nghề.
+- Giết quái cộng ít nhất đúng số linh khí gốc (zombie +35); tin nhắn báo đúng số thực cộng.
+- Thiền Định có thanh riêng trên đầu màn hình, cập nhật mỗi 0,5 giây; bảng bên phải hiện linh khí chính xác.
 - Sửa Hắc Thiểm: đấm được khi đang cầm vật phẩm chiêu, đấm hụt vẫn ra đủ 4 đoạn; mỗi đoạn một VFX khối 3D riêng.
 - Kẻ Săn Mồi: vòm kính đen bao kín, nhốt mọi người và sinh vật bên trong, gây mù, chậm, yếu.
 - Chiêu Băng: thêm gai băng, mảnh băng bay quanh, vòng xung kích.

@@ -147,7 +147,6 @@ public class PlayerData {
 
     /** Cộng/trừ Linh Khí trực tiếp không qua hệ số tốc độ (dùng cho Admin / hoàn trả / khấu trừ). */
     public void addRawLinhKhi(long amount) {
-        if (isPhamNhan()) return; // phàm nhân chưa hấp thụ được linh khí
         long max = getMaxLinhKhi();
         if (max > 0) {
             linhKhi = Math.max(0L, Math.min(max, linhKhi + amount));

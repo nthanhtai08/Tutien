@@ -289,7 +289,9 @@ public class CombatListener implements Listener {
         double zoneMult = plugin.getZoneManager() != null
             ? plugin.getZoneManager().getLKMultiplier(killer.getLocation()) : 1.0;
         long beforeLk = data.getLinhKhi();
-        data.addLinhKhi((long)(gain * uyapMult * zoneMult));
+        // Giết quái luôn được ít nhất đúng số gốc; hệ số giảm tốc toàn cục không áp xuống dưới mức này
+        long thuong = (long) (gain * uyapMult * zoneMult);
+        data.addRawLinhKhi(Math.max(thuong, Math.round(thuong * data.calculateCultivationSpeedMultiplier())));
         long actualGained = Math.max(0L, data.getLinhKhi() - beforeLk);
 
         // === THUONG TIEN (100% khi giet quai) ===
@@ -309,12 +311,12 @@ public class CombatListener implements Listener {
         long cur = data.getLinhKhi();
         double pct = max > 0 ? (double) cur / max * 100 : 0;
         killer.sendMessage(plugin.prefix()
-            + "§e+" + fmt(actualGained > 0 ? actualGained : gain) + " LK §7| "
+            + "§e+" + fmt(actualGained) + " LK" + (actualGained > 0 ? "" : " §c(đã đầy)") + " §7| "
             + data.getStage().getColor() + fmt(cur) + "§8/§e" + fmt(max)
             + " §7(" + String.format("%.1f", pct) + "%)");
 
         // Kiem tra du LK -> thong bao dot pha
-        if (cur >= max && !data.isPendingBreakthrough() && !data.isInBreakthroughTrial()
+        if (cur >= max && !data.isPhamNhan() && !data.isPendingBreakthrough() && !data.isInBreakthroughTrial()
                 && !data.getStage().isTopStage()) {
             plugin.getBreakthroughManager().notifyBreakthroughReady(killer, data);
         }

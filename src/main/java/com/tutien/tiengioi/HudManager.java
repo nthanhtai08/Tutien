@@ -137,7 +137,7 @@ public class HudManager {
                 "§7Tên: §f" + p.getName(),
                 "§7Cảnh giới: §a" + d.getRealmName() + " " + d.getRank(),
                 "§7Môn phái: §f" + (d.hasClass() ? d.getClassType().getDisplayName() : "chưa chọn"),
-                "§7Linh Khí: §b" + gon(d.getLinhKhi()) + "§7/§b" + gon(d.getMaxLinhKhi()),
+                "§7Linh Khí: §b" + String.format("%,d", d.getLinhKhi()) + "§7/§b" + gon(d.getMaxLinhKhi()),
                 "§7Chiến lực: §c" + gon(core.chienLuc(d)),
                 "§7Máu: §c" + Math.round(p.getHealth()) + "§7/§c" + Math.round(d.calculateMaxHealth()),
                 "§7Tiên Duyên: §e" + core.diem(d),
