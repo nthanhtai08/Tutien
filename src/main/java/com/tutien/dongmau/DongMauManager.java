@@ -237,7 +237,6 @@ public class DongMauManager implements Listener, CommandExecutor {
             String dongMau = thucTinh(d)
                     ? "§b❄ Dòng máu: Băng Giá §7cấp " + cap(d)
                     : laAdrenaline(p) ? "§c⚡ Dòng máu: Adrenaline"
-                    : "khonggian".equals(p.getPersistentDataContainer().get(new NamespacedKey(plugin, "dongmau"), PersistentDataType.STRING)) ? "§5✦ Dòng máu: Không Gian"
                     : "§7Dòng máu: Chưa thức tỉnh";
             String tuVi = d.isPhamNhan()
                     ? "§8| §aTu vi: §7Phàm Nhân"

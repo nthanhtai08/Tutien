@@ -79,19 +79,7 @@ final class Khoi {
 
     /** Tia sét gãy khúc: lõi đặc, vỏ kính bao ngoài, có nhánh phụ. */
     static void set(Plugin plugin, Location tu, Location den, float day, Material loi, Material vo, Color vien, int song) {
-        Vector buoc = den.toVector().subtract(tu.toVector()).multiply(1.0 / 7);
-        double lech = Math.min(1.1, buoc.length() * 0.6);
-        Location truoc = tu.clone();
-        for (int i = 1; i <= 7; i++) {
-            Location sau = tu.clone().add(buoc.clone().multiply(i));
-            if (i < 7) sau.add(Vfx.ngau(lech), Vfx.ngau(lech), Vfx.ngau(lech));
-            tia(plugin, truoc, sau, day, loi, vien, song);
-            if (vo != null) tia(plugin, truoc, sau, day * 2.8f, vo, null, song);
-            if (i % 2 == 0 && i < 7)
-                tia(plugin, sau, sau.clone().add(Vfx.ngau(lech * 2.5), Vfx.ngau(lech * 2), Vfx.ngau(lech * 2.5)),
-                        day * 0.5f, loi, vien, Math.max(3, song - 2));
-            truoc = sau;
-        }
+        Anh.tiaSet(tu, den, Anh.set(vien), song);
     }
 
     /** Vòng xung kích nở từ r0 đến r1 trong mặt phẳng có pháp tuyến n. */
@@ -104,30 +92,27 @@ final class Khoi {
         Vector v = h.clone().crossProduct(u).normalize();
         int sl = (int) Math.max(12, Math.min(32, r1 * 5));
         for (int i = 0; i < sl; i++) {
-            double a = Math.PI * 2 * i / sl, b = Math.PI * 2 * (i + 1) / sl;
-            Vector pa = u.clone().multiply(Math.cos(a)).add(v.clone().multiply(Math.sin(a)));
-            Vector pb = u.clone().multiply(Math.cos(b)).add(v.clone().multiply(Math.sin(b)));
-            dien(plugin, tam, m, vien,
-                    thanh(pa.clone().multiply(r0), pb.clone().multiply(r0), day),
-                    thanh(pa.clone().multiply(r1), pb.clone().multiply(r1), day * 0.2f),
-                    Math.max(1, song - 3), song);
-        }
+        int model = vien == null ? Anh.VONG_TRANG : Anh.vong(vien);
+        float co = (float) (r1 / 0.41);
+        Anh.hien(tam, model, Anh.mat(n, 0), co, co, (float) Math.max(0.05, r0 / r1), song, false);
+    }
     }
 
     /** Gai nhọn phóng ra mọi hướng từ một điểm. */
     static void no(Plugin plugin, Location tam, double dai, float day, int sl, Material m, Color vien, int song) {
-        for (int i = 0; i < sl; i++) {
-            Vector h = new Vector(Vfx.ngau(1), Vfx.ngau(0.8), Vfx.ngau(1));
-            if (h.lengthSquared() < 0.05) h = new Vector(0, 1, 0);
-            h.normalize().multiply(dai * (1 + Vfx.ngau(0.35)));
-            dien(plugin, tam, m, vien, thanh(O, h.clone().multiply(0.2), day),
-                    thanh(h.clone().multiply(0.75), h, day * 0.15f), Math.max(1, song - 3), song);
-        }
+        float co = (float) (dai * 2.4);
+        Anh.hien(tam, Anh.chop(vien), new org.joml.Quaternionf(), co, co, 0.25f, Math.max(5, song - 4), true);
     }
 
     /** Vành gai trồi lên từ mặt đất, nghiêng ra ngoài. */
     static void gai(Plugin plugin, Location tam, double r, int sl, double cao, float day,
                     Material m, Color vien, int song) {
+        // Vết nứt nằm sát đất dưới vành gai đỏ
+        if (vien != null && Anh.laDo(vien)) {
+            float co = (float) (r * 3);
+            Anh.hien(tam.clone().add(0, 0.05, 0), Anh.NUT_DO, Anh.mat(Vfx.LEN, Vfx.ngau(Math.PI)),
+                    co, co, 0.35f, Math.max(20, song), false);
+        }
         for (int i = 0; i < sl; i++) {
             double a = Math.PI * 2 * i / sl + Vfx.ngau(0.15);
             Location l = tam.clone().add(Math.cos(a) * r, 0, Math.sin(a) * r);

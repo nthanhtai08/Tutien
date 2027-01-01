@@ -23,17 +23,12 @@ final class AdrenalineVfx {
     }
 
     static void vong(Location tam, double r, Particle.DustOptions mau) {
-        int n = (int) Math.max(24, r * 14);
-        for (int i = 0; i < n; i++) {
-            double g = Math.PI * 2 * i / n;
-            tam.getWorld().spawnParticle(Particle.DUST, tam.clone().add(Math.cos(g) * r, 0, Math.sin(g) * r),
-                    1, 0.05, 0.05, 0.05, 0, mau);
-        }
+        float co = (float) (r / 0.41);
+        Anh.hien(tam, Anh.vong(mau.getColor()), Anh.mat(Vfx.LEN, 0), co, co, 1, 3, false);
     }
 
     /** Vòng xung lực lan dần ra ngoài, cuốn theo mảnh đất. */
     static void songXungLuc(Plugin plugin, Location tam, double banKinh) {
-        Hinh.no(plugin, tam.clone().add(0, 0.15, 0), Hinh.VONG_TRANG, Hinh.nam(0), 1f, (float) (banKinh * 2.3), 9);
         new BukkitRunnable() {
             double r = 0.8;
 
@@ -62,10 +57,6 @@ final class AdrenalineVfx {
 
     /** Lúc thức tỉnh: cột máu bốc lên, xoắn ốc, nổ và xung lực. */
     static void thucTinh(Plugin plugin, Player p) {
-        var pl_ = Hinh.pl();
-        Hinh.tran(pl_, p.getLocation(), Hinh.TRAN_DO, 11f, 50);
-        Hinh.noi(pl_, p.getLocation().add(0, 18, 0), p.getLocation(), Hinh.SET_DO, 7f, 14);
-        Hinh.va(pl_, p.getLocation().add(0, 1, 0), Hinh.CHOP_VANG, Hinh.VONG_TRANG, Hinh.NUT_DO, 6f);
         World w = p.getWorld();
         Location goc = p.getLocation();
         w.spawnParticle(Particle.EXPLOSION_EMITTER, goc.clone().add(0, 1, 0), 1);
@@ -98,10 +89,6 @@ final class AdrenalineVfx {
 
     /** Hào quang khi đang thức tỉnh. */
     static void haoQuang(Player p, int t) {
-        if (t % 6 == 0) {
-            Location a_ = p.getLocation().add(Vfx.ngau(0.9), 0.1, Vfx.ngau(0.9));
-            Hinh.noi(Hinh.pl(), a_, a_.clone().add(0, 2.2, 0), Hinh.SET_DO, 0.8f, 4);
-        }
         World w = p.getWorld();
         Location l = p.getLocation();
         for (int i = 0; i < 14; i++) { // lửa khí đỏ bốc lên quanh người
@@ -163,7 +150,6 @@ final class AdrenalineVfx {
 
     /** Bốn đoạn Hắc Thiểm, mỗi đoạn một hình riêng: nổ gai, chém chữ X, cột giáng, đại bùng nổ. */
     static void hacThiem(Plugin plugin, Location tam, int doan) {
-        Hinh.va(plugin, tam, Hinh.CHOP_VANG, Hinh.VONG_TRANG, doan >= 3 ? Hinh.NUT_DO : 0, 1.5f + doan);
         World w = tam.getWorld();
         Material den = Material.BLACK_CONCRETE, doDam = Material.REDSTONE_BLOCK;
         Vector nhin = new Vector(Vfx.ngau(0.4), 0.15, 1);
@@ -204,14 +190,6 @@ final class AdrenalineVfx {
 
     /** Bá khí lúc thức tỉnh: cầu xung lực, sét đen đỏ phóng quanh, cổng máu dưới chân. */
     static void baKhi(Plugin plugin, Player p) {
-        Hinh.chay(Hinh.pl(), 24, k -> {
-            if (!p.isOnline()) return false;
-            Location giua = p.getLocation().add(0, 1, 0);
-            double g = Vfx.ngau(Math.PI), r = 1 + k * 0.35;
-            Hinh.noi(Hinh.pl(), giua, giua.clone().add(Math.cos(g) * r, Vfx.ngau(2.5), Math.sin(g) * r), Hinh.SET_DO, 2f, 3);
-            if (k % 6 == 0) Hinh.no(Hinh.pl(), giua, Hinh.CONG_DO, Hinh.doiMat(p.getLocation().getDirection()), 0.5f, 6f, 8);
-            return true;
-        }, () -> {});
         Vfx.chay(plugin, 1, 24, t -> {
             if (!p.isOnline()) return;
             Location l = p.getLocation(), giua = l.clone().add(0, 1, 0);
@@ -227,10 +205,6 @@ final class AdrenalineVfx {
     }
 
     static void nhipTim(Player p, int t) {
-        if (t % 10 == 0) {
-            Hinh.no(Hinh.pl(), p.getLocation().add(0, 3, 0), Hinh.TRAI_TIM, Hinh.doiMat(p.getLocation().getDirection()), 1.6f, 0.9f, 5);
-            Hinh.tran(Hinh.pl(), p.getLocation(), Hinh.TRAN_DO, 4.5f, 10);
-        }
         World w = p.getWorld();
         Location l = p.getLocation().add(0, 1, 0);
         if (t % 10 == 0) { // trái tim đập trước ngực
@@ -256,8 +230,6 @@ final class AdrenalineVfx {
     }
 
     static void tuLuc(Player p, int t) {
-        Location nam_ = p.getEyeLocation().add(p.getEyeLocation().getDirection()).add(0, -0.4, 0);
-        Hinh.no(Hinh.pl(), nam_, Hinh.VONG_TRANG, Hinh.doiMat(p.getEyeLocation().getDirection()), 2f, 0.2f, 6);
         Location tay = p.getEyeLocation().add(p.getLocation().getDirection().multiply(0.9)).add(0, -0.4, 0);
         for (int i = 0; i < 10; i++) {
             Vector v = new Vector(ngau(1), ngau(1), ngau(1));
@@ -273,53 +245,6 @@ final class AdrenalineVfx {
 
     /** Khoảnh khắc tung đấm: chớp trắng, vạch tốc độ, vòng nén khí và cột mây bị xé. */
     static void nghiemTuc(Plugin plugin, Location mat, Vector huong, int tamXa, double he) {
-        { // nắm đấm khổng lồ, chạy cùng hiệu ứng hạt cũ
-        World w = mat.getWorld();
-        Vector h = huong.clone().normalize();
-        Location dau = mat.clone().add(h.clone().multiply(1.8));
-        var q = Hinh.quay(h, Hinh.vuongGoc(h));
-        var doi = Hinh.doiMat(h);
-        Hinh.no(plugin, dau, Hinh.CHOP_VANG, doi, 0.5f, (float) (9 * he), 5);
-        Hinh.no(plugin, dau, Hinh.VONG_TRANG, doi, 6f, 0.3f, 4); // không khí bị hút vào
-        float co = (float) (3.2 * he);
-        var nam = Hinh.tao(mat.clone().subtract(h), Hinh.NAM_DAM, q, 0.5f);
-        var bong = Hinh.tao(mat.clone().subtract(h), Hinh.CAT_NHO, q, 0.5f); // sóng xé gió trước nắm đấm
-        Location vt = mat.clone().add(h);
-        double buoc = tamXa / 10.0;
-        Hinh.chay(plugin, 12, t -> {
-            if (t == 1) {
-                Hinh.doi(nam, q, co, co, co, 4);
-                Hinh.doi(bong, q, co * 2.6f, co * 2.6f, co * 2.6f, 5);
-            }
-            if (t < 2) return true;
-            vt.add(h.clone().multiply(buoc));
-            Hinh.toi(nam, vt, 1);
-            Hinh.toi(bong, vt.clone().add(h.clone().multiply(co * 0.6)), 1);
-            float r = (float) ((3 + t * 0.9) * he);
-            Hinh.no(plugin, vt.clone(), Hinh.VONG_TRANG, doi, r * 0.3f, r * 1.4f, 8);
-            for (int i = 0; i < 4; i++) { // vạch tốc độ
-                Location a = vt.clone().add(Vfx.ngau(2.5 * he), Vfx.ngau(2 * he), Vfx.ngau(2.5 * he));
-                var vach = Hinh.tao(a, Hinh.CHOP_VANG, q, 0.15f, 4f, 0.15f);
-                Hinh.bo(plugin, vach, 4);
-            }
-            var dat = w.rayTraceBlocks(vt, new Vector(0, -1, 0), 6, org.bukkit.FluidCollisionMode.NEVER, true);
-            if (dat != null) {
-                Location s = dat.getHitPosition().toLocation(w).add(0, 0.05, 0);
-                var nut = Hinh.tao(s, Hinh.NUT_DO, new org.joml.Quaternionf().rotationY((float) Vfx.ngau(3)), (float) (5 * he));
-                Hinh.bo(plugin, nut, 50);
-            }
-            return true;
-        }, () -> {
-            nam.remove();
-            bong.remove();
-            Location cuoi = mat.clone().add(h.clone().multiply(tamXa));
-            Hinh.va(plugin, cuoi, Hinh.CHOP_VANG, Hinh.VONG_TRANG, Hinh.NUT_DO, (float) (10 * he));
-            for (int i = 0; i < 6; i++)
-                Hinh.no(plugin, cuoi.clone().add(Vfx.ngau(4 * he), Vfx.ngau(3 * he), Vfx.ngau(4 * he)), Hinh.CHOP_VANG,
-                        Hinh.doiMat(new Vector(Vfx.ngau(1), 0, Vfx.ngau(1) + 0.01)), 0.5f, (float) (5 * he), 6 + i);
-            w.playSound(cuoi, Sound.ENTITY_GENERIC_EXPLODE, 4f, 0.5f);
-        });
-        }
         World w = mat.getWorld();
         Location dau = mat.clone().add(huong.clone().multiply(1.5));
         w.spawnParticle(Particle.EXPLOSION_EMITTER, dau, 3, 0.5, 0.5, 0.5);
@@ -368,10 +293,6 @@ final class AdrenalineVfx {
 
     /** Vòm cầu của Kẻ Săn Mồi (vẽ lại liên tục). */
     static void vom(Location tam, double r, int t) {
-        if (t % 16 == 0) {
-            Hinh.tran(Hinh.pl(), tam, Hinh.TRAN_DO, (float) (r * 1.8), 18);
-            Hinh.no(Hinh.pl(), tam.clone().add(0, r * 0.75, 0), Hinh.CONG_DO, Hinh.nam(t * 0.05), (float) (r * 0.6), (float) (r * 0.7), 14);
-        }
         World w = tam.getWorld();
         Vfx.tranDo(tam.clone().add(0, 0.2, 0), r * 0.75, t * 0.04, 5, DO, DEN);
         Vfx.cong(tam.clone().add(0, r * 0.7, 0), Vfx.LEN, r * 0.3, t * 0.12, MAU, DEN);
@@ -402,7 +323,6 @@ final class AdrenalineVfx {
     }
 
     static void batTu(Player p) {
-        Hinh.no(Hinh.pl(), p.getLocation().add(0, 0.1, 0), Hinh.TRAN_VANG, Hinh.nam(System.currentTimeMillis() / 400.0), 3.5f, 4f, 5);
         Location l = p.getLocation().add(0, 1, 0);
         p.getWorld().spawnParticle(Particle.TOTEM_OF_UNDYING, l, 120, 0.4, 0.8, 0.4, 0.5);
         Vfx.cau(l, 1.4, System.currentTimeMillis() / 150.0, 90, VANG);

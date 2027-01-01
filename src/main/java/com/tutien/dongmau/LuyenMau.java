@@ -104,7 +104,7 @@ final class LuyenMau implements Listener {
         b.getChunk().getPersistentDataContainer().remove(khoaKhoi(b));
         b.setType(Material.AIR); // không để lại nước
         // Người đã bỏ dòng máu tương ứng thì khối biến mất, không trả lại đồ.
-        if (!(mau ? dm.laAdrenaline(p) : dm.daMoKhoa(p, 0) || dm.laKhongGian(p))) return;
+        if (!(mau ? dm.laAdrenaline(p) : dm.daMoKhoa(p, 0))) return;
         for (ItemStack du : p.getInventory().addItem(congCu(mau)).values()) p.getWorld().dropItem(p.getLocation(), du);
     }
 
@@ -147,8 +147,6 @@ final class LuyenMau implements Listener {
     private int pha;
 
     private void vfxLuyen(Block b) {
-        Hinh.tran(pl, b.getLocation().add(0.5, 1.02, 0.5),
-                b.getType() == Material.NETHER_WART_BLOCK ? Hinh.TRAN_DO : Hinh.TRAN_BANG, 3.6f, 11);
         pha++;
         boolean mau = b.getType() == Material.NETHER_WART_BLOCK;
         Particle.DustOptions a = mau ? Vfx.mau(255, 25, 40, 1f) : Vfx.mau(60, 150, 255, 1f);

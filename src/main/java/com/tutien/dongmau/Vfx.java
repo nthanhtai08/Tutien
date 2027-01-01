@@ -62,25 +62,15 @@ final class Vfx {
     static final Vector LEN = new Vector(0, 1, 0);
 
     static void vong(Location tam, Vector n, double r, double pha, Particle.DustOptions m) {
-        Vector[] t = truc(n);
-        int sl = so(r * 11);
-        for (int i = 0; i < sl; i++) bui(diem(tam, t, pha + Math.PI * 2 * i / sl, r), m);
+        float co = (float) (r / 0.41);
+        Anh.hien(tam, Anh.vong(m.getColor()), Anh.mat(n, pha), co, co, 1, 3, false);
     }
 
     /** Trận đồ: hai vòng ngoài, ngôi sao xoay, vòng trong xoay ngược và các ký tự quanh viền. */
     static void tranDo(Location tam, double r, double pha, int canh, Particle.DustOptions a, Particle.DustOptions b) {
-        Vector[] t = truc(LEN);
-        vong(tam, LEN, r, pha, a);
-        vong(tam, LEN, r * 0.86, -pha, b);
-        vong(tam, LEN, r * 0.4, -pha * 1.7, a);
-        for (int i = 0; i < canh; i++) {
-            Location tu = diem(tam, t, pha + Math.PI * 2 * i / canh, r * 0.86);
-            Location den = diem(tam, t, pha + Math.PI * 2 * (i + 2) / canh, r * 0.86);
-            duong(tu, den, 0.4 / Math.max(0.4, MAT_DO), b);
-            Location ky = diem(tam, t, -pha + Math.PI * 2 * (i + 0.5) / canh, r * 0.93);
-            tam.getWorld().spawnParticle(Particle.ENCHANT, ky, 6, 0.1, 0.1, 0.1, 0.2);
-            tam.getWorld().spawnParticle(Particle.END_ROD, ky, 1, 0, 0, 0, 0);
-        }
+        float co = (float) (r * 2.08);
+        Anh.hien(tam, Anh.tran(a.getColor()), Anh.mat(LEN, pha), co, co, 1, 3, false);
+        tam.getWorld().spawnParticle(Particle.ENCHANT, tam, 8, r / 2, 0.1, r / 2, 0.2);
     }
 
     static void duong(Location tu, Location den, double buoc, Particle.DustOptions m) {
@@ -93,38 +83,23 @@ final class Vfx {
 
     /** Cổng không gian: viền kép, các nhánh xoáy cuốn vào tâm. */
     static void cong(Location tam, Vector n, double r, double pha, Particle.DustOptions vien, Particle.DustOptions xoay) {
-        Vector[] t = truc(n);
-        vong(tam, n, r, pha, vien);
-        vong(tam, n, r * 1.12, -pha * 0.6, xoay);
-        for (int nhanh = 0; nhanh < 5; nhanh++)
-            for (int k = 0; k < so(12); k++) {
-                double ti = k / (double) so(12);
-                bui(diem(tam, t, pha * 2 + nhanh * Math.PI * 2 / 5 + ti * 3.4, r * (1 - ti)), ti < 0.5 ? vien : xoay);
-            }
-        tam.getWorld().spawnParticle(Particle.REVERSE_PORTAL, tam, so(14), r / 4, r / 4, r / 4, 0.06);
+        if (Anh.laBang(vien.getColor())) { // cổng băng: trận băng dựng đứng
+            float co = (float) (r * 2.2);
+            Anh.hien(tam, Anh.TRAN_BANG, Anh.mat(n, pha), co, co, 1, 3, false);
+        } else { // texture cổng là elip nên kéo cao lên cho tròn
+            Anh.hien(tam, Anh.laDo(vien.getColor()) ? Anh.CONG_DO : Anh.CONG_TIM, Anh.mat(n, 0),
+                    (float) (r * 2.15), (float) (r * 5), 1, 3, false);
+        }
     }
 
     /** Tia chớp gãy khúc có nhánh: lõi đậm, viền màu. */
     static void set(Location tu, Location den, double lech, Particle.DustOptions loi, Particle.DustOptions vien) {
-        Location truoc = tu.clone();
-        Vector buoc = den.toVector().subtract(tu.toVector()).multiply(1.0 / 6);
-        for (int i = 1; i <= 6; i++) {
-            Location sau = tu.clone().add(buoc.clone().multiply(i));
-            if (i < 6) sau.add(ngau(lech), ngau(lech), ngau(lech));
-            duong(truoc, sau, 0.18, loi);
-            duong(truoc.clone().add(ngau(0.12), ngau(0.12), ngau(0.12)), sau, 0.3, vien);
-            if (i % 2 == 0 && i < 6)
-                duong(sau, sau.clone().add(ngau(lech * 2), ngau(lech * 2), ngau(lech * 2)), 0.25, vien);
-            truoc = sau;
-        }
+        Anh.tiaSet(tu, den, Anh.set(vien.getColor()), 4);
     }
 
     static void cau(Location tam, double r, double pha, int sl, Particle.DustOptions m) {
-        int n = so(sl);
-        for (int i = 0; i < n; i++) {
-            double y = 1 - 2 * (i + 0.5) / n, vr = Math.sqrt(1 - y * y), g = i * 2.39996 + pha;
-            bui(tam.clone().add(Math.cos(g) * vr * r, y * r, Math.sin(g) * vr * r), m);
-        }
+        float co = (float) (r / 0.41);
+        Anh.hien(tam, Anh.vong(m.getColor()), new org.joml.Quaternionf().rotationZ((float) pha), co, co, 1, 3, true);
     }
 
     static void xoanOc(Location goc, double r, double cao, double pha, int nhanh, Particle.DustOptions m) {

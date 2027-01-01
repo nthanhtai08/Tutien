@@ -3,10 +3,8 @@
 
 ## Ghi chú cho bản phát hành kế tiếp
 <!-- release-notes:start -->
-- Dòng máu mới Chi Phối Không Gian (/thuctinhdongmau khonggian): 4 chiêu chủ động, 4 bị động.
-- Làm lại 4 chiêu chủ động Băng Giá.
-- VFX tự vẽ bằng ItemDisplay cho 4 chiêu Băng mới và Không Gian; Adrenaline có thêm hình VFX cùng hạt cũ; item chiêu mới dùng đồ gốc của game; skill hệ giữ như cũ.
-- Thêm lại Băng Tiễn làm chiêu Băng thứ 5.
+- Nối texture hiệu ứng vào chiêu Băng và Adrenaline: trận pháp, cổng, vòng xung kích, tia sét, chớp nổ, trái tim băng. Cần bật resource pack mới.
+- Vẽ lại texture hiệu ứng theo kiểu pixel art, làm lại vết nứt đất; thêm vết nứt dưới chân các chiêu trồi gai đỏ.
 - Chiêu không còn phá khối: Băng Tiễn chỉ văng mảnh băng, Cú Đấm Nghiêm Túc và cầu lửa không tạo hố.
 - Phàm Nhân được tích linh khí (giết quái, thiền, vật phẩm); đột phá vẫn cần đủ 100 điểm nghề.
 - Giết quái cộng ít nhất đúng số linh khí gốc (zombie +35); tin nhắn báo đúng số thực cộng.

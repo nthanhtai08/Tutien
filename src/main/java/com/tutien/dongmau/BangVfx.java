@@ -161,14 +161,9 @@ final class BangVfx {
             if (nhin.lengthSquared() > 0.01) canhBang(p, nhin.normalize(), form, t);
             if (t % 3 == 0) Vfx.cong(p.getLocation().add(0, 4.6 + form * 0.4, 0), Vfx.LEN, 1.2 + form * 0.3, t * 0.25, DAM, NHAT);
             double co = (0.05 + form * 0.018) * (t % 10 < 2 ? 1.25 : 1.0); // nhịp đập
-            double yaw = Math.toRadians(p.getLocation().getYaw());
             Location tam = p.getLocation().add(0, 3.0 + form * 0.25, 0);
-            for (double k = 0; k < Math.PI * 2; k += 0.16) {
-                double x = 16 * Math.pow(Math.sin(k), 3);
-                double y = 13 * Math.cos(k) - 5 * Math.cos(2 * k) - 2 * Math.cos(3 * k) - Math.cos(4 * k);
-                for (double lop = 1; lop > 0.3; lop -= form >= 2 ? 0.3 : 0.7)
-                    dust(tam.clone().add(Math.cos(yaw) * x * co * lop, y * co * lop, Math.sin(yaw) * x * co * lop), to);
-            }
+            float coTim = (float) (co * 40);
+            Anh.hien(tam, Anh.TIM, new Quaternionf(), coTim, coTim, 1, 3, true);
             int manh = 4 + form * 3;
             for (int i = 0; i < manh; i++) {
                 double a = t * 0.25 + i * Math.PI * 2 / manh;
@@ -208,8 +203,6 @@ final class BangVfx {
 
     /** Cột băng xoắn bay lên khi thức tỉnh hoặc tiến hóa. */
     static void thucTinh(Plugin plugin, Player p) {
-        Hinh.tran(plugin, p.getLocation(), Hinh.TRAN_BANG, 10f, 50);
-        Hinh.va(plugin, p.getLocation().add(0, 1, 0), Hinh.CHOP_BANG, Hinh.VONG_BANG, 0, 5f);
         Khoi.gai(plugin, p.getLocation(), 2.2, 12, 3, 0.5f, Material.PACKED_ICE, Color.AQUA, 35);
         Khoi.vong(plugin, p.getLocation().add(0, 0.3, 0), Vfx.LEN, 0.5, 5, 0.3f, Material.SEA_LANTERN, Color.AQUA, 16);
         chay(plugin, p, 25, t -> {
@@ -345,11 +338,8 @@ final class BangVfx {
     }
 
     private static void vong(Location tam, double r, double lech, Particle.DustOptions mau) {
-        int n = (int) Math.max(16, r * 8);
-        for (int i = 0; i < n; i++) {
-            double a = lech + i * Math.PI * 2 / n;
-            dust(tam.clone().add(Math.cos(a) * r, 0, Math.sin(a) * r), mau);
-        }
+        float co = (float) (r / 0.41);
+        Anh.hien(tam, Anh.VONG_BANG, Anh.mat(Vfx.LEN, lech), co, co, 1, 3, false);
     }
 
     private static void dust(Location at, Particle.DustOptions mau) {
