@@ -265,6 +265,8 @@ final class KhongGian implements Listener {
         Location vt = p.getEyeLocation().add(h.clone().multiply(2));
         Quaternionf q = Hinh.quay(h, ngang);
         ItemDisplay luoi = Hinh.tao(vt, Hinh.CAT_THE_GIOI, q, 1f);
+        Hinh.tran(plugin, p.getLocation(), Hinh.PHU_VAN, 3.2f + form * 0.5f, 16);
+        Hinh.no(plugin, vt, Hinh.NGUYET_THUC, Hinh.doiMat(h), 0.3f, 2.8f + form * 0.4f, 8);
         Hinh.va(plugin, vt, Hinh.CHOP_KO, Hinh.VONG_KO, 0, 2f);
         p.getWorld().playSound(vt, Sound.ITEM_TRIDENT_RIPTIDE_3, 2f, 0.5f);
         p.getWorld().playSound(vt, Sound.ENTITY_WARDEN_SONIC_BOOM, 1.5f, 1.4f);

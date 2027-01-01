@@ -16,7 +16,20 @@ def texture(name):
         for y in range(16):
             r = rnd.random(); c = hi if r > .82 or (x+y) % 11 == 0 else lo if r < .18 or x == 15 or y == 15 else base
             im.putpixel((x,y), c+(255,))
-    im.save(f'{TEX}/p_{name}.png')
+    frames = Image.new('RGBA',(16,128))
+    for frame in range(8):
+        tile = Image.new('RGBA',(16,16))
+        for x in range(16):
+            for y in range(16):
+                r,g,b,a = im.getpixel((x,y))
+                phase = (x+y+frame*4) % 24
+                glint = max(0, 1-abs(phase-12)/5)
+                pulse = .78 + .12*(.5+.5*math.sin(frame*math.pi/4+(x-y)*.35))
+                shine = pulse + glint*.32
+                tile.putpixel((x,y),(min(255,int(r*shine)),min(255,int(g*shine)),min(255,int(b*shine)),a))
+        frames.paste(tile,(0,frame*16))
+    frames.save(f'{TEX}/p_{name}.png')
+    json.dump({'animation':{'frametime':2,'interpolate':True}},open(f'{TEX}/p_{name}.png.mcmeta','w'))
 for n in PAL: texture(n)
 # ---------- model ----------
 MODELS = {}

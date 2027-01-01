@@ -12,11 +12,11 @@ import java.util.concurrent.ThreadLocalRandom;
 final class AdrenalineVfx {
     private AdrenalineVfx() {}
 
-    static final Particle.DustOptions DO = new Particle.DustOptions(Color.fromRGB(255, 30, 45), 1.6f);
-    static final Particle.DustOptions MAU = new Particle.DustOptions(Color.fromRGB(140, 0, 10), 2.2f);
-    static final Particle.DustOptions DEN = new Particle.DustOptions(Color.fromRGB(10, 0, 5), 2.0f);
-    static final Particle.DustOptions VANG = new Particle.DustOptions(Color.fromRGB(255, 200, 40), 1.4f);
-    static final Particle.DustOptions TRANG = new Particle.DustOptions(Color.fromRGB(255, 245, 235), 1.8f);
+    static final Particle.DustOptions DO = new Particle.DustOptions(Color.fromRGB(255, 30, 45), 0.75f);
+    static final Particle.DustOptions MAU = new Particle.DustOptions(Color.fromRGB(140, 0, 10), 0.7f);
+    static final Particle.DustOptions DEN = new Particle.DustOptions(Color.fromRGB(10, 0, 5), 0.62f);
+    static final Particle.DustOptions VANG = new Particle.DustOptions(Color.fromRGB(255, 200, 40), 0.72f);
+    static final Particle.DustOptions TRANG = new Particle.DustOptions(Color.fromRGB(255, 245, 235), 0.68f);
 
     private static double ngau(double r) {
         return ThreadLocalRandom.current().nextDouble(-r, r);
@@ -150,8 +150,8 @@ final class AdrenalineVfx {
         }
     }
 
-    private static final Particle.DustOptions LOI = Vfx.mau(5, 0, 0, 1.9f);
-    private static final Particle.DustOptions VIEN = Vfx.mau(255, 10, 30, 1.0f);
+    private static final Particle.DustOptions LOI = Vfx.mau(5, 0, 0, 0.72f);
+    private static final Particle.DustOptions VIEN = Vfx.mau(255, 10, 30, 0.58f);
 
     private static final Color DO_VIEN = Color.fromRGB(255, 0, 25);
 
@@ -206,6 +206,7 @@ final class AdrenalineVfx {
         w.spawnParticle(Particle.CRIT, tam, 20 * doan, 0.2, 0.2, 0.2, 0.6);
         Hinh.vo(plugin, tam, Hinh.MAU_3D, 6 + doan * 5, 1.2 + doan * 0.7, 0.35f + doan * 0.08f);
         Hinh.no(plugin, tam, Hinh.TIM_3D, Hinh.doiMat(nhin), 0.4f, 0.8f + doan * 0.4f, 5);
+        Hinh.no(plugin, tam, Hinh.VUOT_SANG, Hinh.doiMat(nhin), 0.25f, 1.8f + doan * 0.2f, 6);
         w.playSound(tam, Sound.ENTITY_LIGHTNING_BOLT_IMPACT, 1.4f, 1.8f - doan * 0.3f);
         w.playSound(tam, Sound.ENTITY_PLAYER_ATTACK_CRIT, 2f, 0.5f);
     }
