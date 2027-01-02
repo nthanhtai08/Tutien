@@ -63,6 +63,22 @@ final class Hinh {
         }
     }
 
+    /** Chẩn đoán: dựng cả 14 model 3D trước mặt 20 giây và phát một viên đá lửa mẫu. */
+    static void thu(Plugin pl, Player p) {
+        Vector h = p.getLocation().getDirection().setY(0);
+        if (h.lengthSquared() < 0.01) h = new Vector(0, 0, 1);
+        h.normalize();
+        Vector ngang = vuongGoc(h);
+        for (int i = 0; i <= NAM_3D - THUONG_3D; i++) {
+            Location l = p.getLocation().add(h.clone().multiply(i < 7 ? 5 : 8))
+                    .add(ngang.clone().multiply((i % 7 - 3) * 2.2)).add(0, i < 7 ? 1.5 : 3.5, 0);
+            bo(pl, tao(l, THUONG_3D + i, doiMat(h), 1f), 400);
+        }
+        p.getInventory().addItem(vat(THUONG_3D));
+        p.sendMessage("§eĐá lửa vừa nhận phải hiện thành CÂY THƯƠNG. Nếu vẫn là đá lửa: resource pack chưa áp dụng.");
+        p.sendMessage("§eNếu cầm thấy thương mà phía trước trống: có plugin đang xóa/ẩn ItemDisplay.");
+    }
+
     static ItemStack vat(int model) {
         ItemStack it = new ItemStack(Material.FLINT);
         ItemMeta m = it.getItemMeta();
@@ -180,6 +196,12 @@ final class Hinh {
         no(pl, l, chop, doiMat(vuongGoc(ngau)), co * 0.3f, co, 7);
         no(pl, l, vong, nam(Vfx.ngau(3)), co * 0.2f, co * 2f, 9);
         no(pl, l, vong, doiMat(ngau), co * 0.2f, co * 1.3f, 7);
+        if (vong == VONG_3D) { // đòn Adrenaline: máu văng + ấn đỏ dưới chân
+            vo(pl, l, MAU_3D, (int) Math.min(18, 4 + co * 2), co * 0.8, 0.45f);
+            tran(pl, l.clone().add(0, -0.9, 0), TRAN_3D, co * 1.5f, 16);
+            l.getWorld().spawnParticle(Particle.DUST_COLOR_TRANSITION, l, 40, co * 0.4, co * 0.3, co * 0.4, 0,
+                    new Particle.DustTransition(Color.fromRGB(255, 70, 50), Color.fromRGB(40, 0, 5), 1.4f));
+        }
         if (nut > 0) {
             var dat = l.getWorld().rayTraceBlocks(l, new Vector(0, -1, 0), 4, FluidCollisionMode.NEVER, true);
             if (dat != null) {

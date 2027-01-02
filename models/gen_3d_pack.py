@@ -11,25 +11,27 @@ PAL = {'ice':('8FD3FF','B9E6FF','6FBBF2'), 'deep':('3B78D8','4F93EA','2B5CB4'), 
        'navy':('14285A','1F3A78','0C1A40'), 'blood':('C1121F','E5383B','8B0A14'), 'dark':('2A0509','45090F','120103'),
        'hot':('FF6B4A','FFB38A','E8372B'), 'gold':('F5B82E','FFE27A','C98612'), 'white':('F4F4F4','FFFFFF','D8D8E4')}
 def texture(name):
-    base, hi, lo = map(hexa, PAL[name]); im = Image.new('RGBA',(16,16))
-    for x in range(16):
-        for y in range(16):
-            r = rnd.random(); c = hi if r > .82 or (x+y) % 11 == 0 else lo if r < .18 or x == 15 or y == 15 else base
-            im.putpixel((x,y), c+(255,))
+    base, hi, lo = map(hexa, PAL[name])
+    mix = lambda a,b,t: tuple(int(a[i]+(b[i]-a[i])*t) for i in range(3))
+    tones = [mix(lo,(0,0,0),.22), lo, mix(lo,base,.5), base, mix(base,hi,.55), hi]
+    g = [[3]*16 for _ in range(16)]
+    for _ in range(26):   # mảng 2-4 pixel như khối băng / khối đá vanilla
+        x,y = rnd.randrange(16), rnd.randrange(16); v = rnd.choice((2,2,3,4,1))
+        for i in range(rnd.randint(2,4)): g[(y+i//3)%16][(x+i)%16] = v
+    for _ in range(5):    # vệt nứt chéo sáng, có bóng ngay dưới
+        x,y = rnd.randrange(16), rnd.randrange(16)
+        for i in range(rnd.randint(3,7)):
+            g[(y+i)%16][(x-i)%16] = 5 if i%3 else 4
+            g[(y+i+1)%16][(x-i)%16] = 1
     frames = Image.new('RGBA',(16,128))
-    for frame in range(8):
-        tile = Image.new('RGBA',(16,16))
+    for f in range(8):
         for x in range(16):
             for y in range(16):
-                r,g,b,a = im.getpixel((x,y))
-                phase = (x+y+frame*4) % 24
-                glint = max(0, 1-abs(phase-12)/5)
-                pulse = .78 + .12*(.5+.5*math.sin(frame*math.pi/4+(x-y)*.35))
-                shine = pulse + glint*.32
-                tile.putpixel((x,y),(min(255,int(r*shine)),min(255,int(g*shine)),min(255,int(b*shine)),a))
-        frames.paste(tile,(0,frame*16))
+                v = g[y][x]
+                if (x+y-f*4) % 32 in (0,1): v = min(5, v+1)   # ánh quét một bậc
+                frames.putpixel((x,f*16+y), tones[v]+(255,))
     frames.save(f'{TEX}/p_{name}.png')
-    json.dump({'animation':{'frametime':2,'interpolate':True}},open(f'{TEX}/p_{name}.png.mcmeta','w'))
+    json.dump({'animation':{'frametime':3,'interpolate':False}},open(f'{TEX}/p_{name}.png.mcmeta','w'))
 for n in PAL: texture(n)
 # ---------- model ----------
 MODELS = {}
@@ -43,40 +45,76 @@ def box(mat, x0,y0,z0, x1,y1,z1, rot=None):
 def cube(mat, cx,cy,cz, sx,sy,sz, rot=None): return box(mat,cx-sx/2,cy-sy/2,cz-sz/2,cx+sx/2,cy+sy/2,cz+sz/2,rot)
 
 def spear():
-    e=[box('navy',7,-14,7,9,14,9)]
-    for y in range(-10,12,4): e.append(box('frost',6.6,y,6.6,9.4,y+1,9.4))
-    e+=[box('deep',6,-16,6,10,-13,10), box('ice',7,-16,7,9,-15,9), box('deep',5,13,6,11,15,10), box('frost',6,14,5.5,10,16,10.5)]
-    for y,w,t in ((15,5,3),(17,8,3),(19,9,2.6),(21,7,2.4),(23,6,2),(25,4,1.8),(27,3,1.4),(29,2,1.2),(31,1,1)):   # lưỡi hình lá
-        e.append(box('ice',8-w/2,y,8-t/2,8+w/2,min(32,y+2),8+t/2))
-        e.append(box('frost',7.6,y,8-t/2-.25,8.4,min(32,y+2),8+t/2+.25))                                     # sống lưỡi
-    for s in (-1,1):   # hai ngạnh
-        for i,(dx,y,h) in enumerate(((4,14,3),(6,15,4),(7.5,17,5))):
-            e.append(cube('deep' if i<2 else 'ice',8+s*dx,y+h/2,8,2,h,2))
-        e.append(cube('frost',8+s*7.5,23,8,1,2,1))
+    e=[box('navy',7,-13,7,9,12,9)]
+    for i,y in enumerate(range(-11,9,3)):   # quấn cán xoắn so le
+        e.append(box('deep' if i%2 else 'frost',6.6,y,6.6,9.4,y+1,9.4,('y',45 if i%2 else 0,(8,8,8))))
+    e+=[cube('navy',8,-13.5,8,4,1.4,4), cube('ice',8,-14.6,8,2.6,2.6,2.6,('y',45,(8,-14.6,8))), box('frost',7.5,-16,7.5,8.5,-15.5,8.5)]
+    # chắn tay: cánh băng bậc thang
+    e+=[cube('navy',8,12.5,8,7,2,4), cube('frost',8,12.5,8,2.4,2.4,4.6)]
+    for s in (-1,1):
+        for dx,y,w,h,m in ((4,13.5,2,3,'deep'),(5.6,15,2,4,'deep'),(7,17,1.6,4,'ice'),(8,19.5,1,3,'frost')):
+            e.append(cube(m,8+s*dx,y,8,w,h,1.8))
+        e.append(cube('ice',8,14,8+s*3,1.6,3,1.6))
+    # lưỡi: từng lát 1px, tiết diện hình thoi, có sống và cánh vuông góc
+    prof=[2,3,4,5,5.5,6,5.5,5,5,4.5,4,3.5,3,2.5,2,1.5,1,.5]
+    for i,h in enumerate(prof):
+        y=13.5+i; 
+        e.append(box('ice',8-h,y,7.4,8+h,y+1,8.6))
+        e.append(box('deep' if i%4<2 else 'ice',8-h*.55,y,6.9,8+h*.55,y+1,9.1))
+        e.append(box('frost',7.6,y,6.5,8.4,y+1,9.5))
+        if h>1: 
+            for s in (-1,1): e.append(box('frost',8+s*h-.5,y,7.5,8+s*h+.5,y+1,8.5))
+    e.append(box('frost',7.8,31.4,7.8,8.2,32,8.2))
+    for x,y,z,k in ((2.5,24,9,1.4),(13.5,27,7,1.1),(3,6,6,1),(12.5,0,10,.9)):   # mảnh bay quanh
+        e.append(cube('frost',x,y,z,k,k*2,k,('z',22.5,(x,y,z))))
     return e
+def prism(e,mat,cx,y,cz,w,h,rot=None):
+    e.append(cube(mat,cx,y+h/2,cz,w,h,w,rot))
+    if rot is None: e.append(cube(mat,cx,y+h/2,cz,w*.92,h*.93,w*.92,('y',45,(cx,y+h/2,cz))))
 def spike(lean):
     e=[]; x,z=8.0,8.0; y=-8
-    for i,(w,h) in enumerate(((12,8),(10,7),(8,7),(6,7),(4,6),(2,5))):
-        e.append(cube('deep' if i<1 else 'ice',x,y+h/2,z,w,h,w))
-        e.append(cube('frost',x-w/2+.4,y+h/2+1,z-w/2+.4,1.4,h*.8,1.4))
-        y+=h-1; x+=lean; z+=lean*.5
-    for dx,dz,h,w in ((-7,2,13,4),(6,-4,10,3.6),(3,7,8,3)):   # gai con quanh gốc
-        e+=[cube('ice',8+dx,-8+h*.35,8+dz,w,h*.7,w), cube('frost',8+dx,-8+h*.85,8+dz,w*.5,h*.3,w*.5), cube('deep',8+dx,-7,8+dz,w+1.4,2,w+1.4)]
+    for i,(w,h) in enumerate(((11,6),(9.5,5),(8.2,5),(7,5),(5.8,4),(4.6,4),(3.4,3),(2.4,3),(1.5,2),(.8,2))):
+        prism(e,'deep' if i<2 else 'ice',x,y,z,w,h)
+        e.append(box('frost',x-w/2-.25,y,z-w/2-.25,x-w/2+.7,y+h,z-w/2+.7))          # cạnh bắt sáng
+        e.append(box('navy' if i<3 else 'deep',x+w/2-.6,y,z+w/2-.6,x+w/2+.15,y+h*.8,z+w/2+.15))
+        y+=h-.6; x+=lean*.55; z+=lean*.3
+    for ang,axis,cx,cz,h,w in ((22.5,'z',2,9,15,3.6),(-22.5,'z',14,6,12,3.2),(22.5,'x',9,14,11,3),(-22.5,'x',6,2,9,2.6)):   # tinh thể con chĩa ra
+        o=(cx,-7,cz)
+        for k,(ww,hh) in enumerate(((w,h*.65),(w*.6,h*.25),(w*.25,h*.14))):
+            base=-8+sum((h*.65,h*.25,h*.14)[:k])
+            e.append(cube('frost' if k==2 else 'ice',cx,base+hh/2,cz,ww,hh,ww,(axis,ang,o)))
+    for i in range(12):   # đá băng vụn quanh chân
+        a=i*math.pi/6; r=8+(i%3); k=2+(i*7%3)
+        e.append(cube(('deep','ice','frost')[i%3],8+math.cos(a)*r,-8+k/2,8+math.sin(a)*r,k,k,k,('y',45 if i%2 else 0,(8+math.cos(a)*r,-8,8+math.sin(a)*r))))
     return e
 def shield():
-    e=[]; rows=((-6,4),(-3,8),(0,12),(3,14),(6,16),(9,18),(12,18),(15,18),(18,16))
-    for y,w in rows:
-        e.append(box('ice',8-w/2,y,7,8+w/2,y+3,9))                                    # mặt khiên
-        for s in (-1,1): e.append(cube('navy',8+s*(w/2+.5),y+1.5,8,2,3,3))             # viền hai bên
-    e+=[box('navy',6,-8,6.5,10,-6,9.5), box('navy',-1,21,6.5,17,23,9.5)]
-    e+=[box('frost',7,-3,9,9,19,10), box('frost',1,10,9,15,12,10)]                     # gân chữ thập
-    for sx,sy in ((-1,1),(1,1),(-1,-1),(1,-1)):                                        # hoa tuyết
-        for k in (2,3.4): e.append(cube('frost',8+sx*k,11+sy*k,9.5,1.4,1.4,1))
-    e+=[box('deep',5.5,8.5,9,10.5,13.5,11), box('frost',6.5,9.5,11,9.5,12.5,12)]       # núm giữa
+    e=[]; half=[1,2,3,4,5,6,6.5,7,7.5,8,8.5,9,9,9.5,9.5,9.5,10,10,10,10,10,10,9.5,9,7.5,5,2]
+    for i,w in enumerate(half):
+        y=-6+i
+        e.append(box('ice',8-w,y,7.4,8+w,y+1,8.8))
+        if w>2.5: e.append(box('deep',8-w+2,y,8.8,8+w-2,y+1,9.4))
+        for s in (-1,1): e.append(cube('navy',8+s*w,y+.5,8.2,1.4,1.05,2.6))
+    e+=[box('navy',6,20.5,6.9,10,22,9.5), box('navy',0,19.5,6.9,3,21,9.5), box('navy',13,19.5,6.9,16,21,9.5)]
+    # hoa tuyết nổi 6 cánh
+    for i in range(11):
+        d=i-5
+        e.append(box('frost',7.5,10+d*1.25-.6,9.4,8.5,10+d*1.25+.6,10.2))
+        e.append(box('frost',8+d*1.1-.6,10+d*.65-.6,9.4,8+d*1.1+.6,10+d*.65+.6,10.2))
+        e.append(box('frost',8+d*1.1-.6,10-d*.65-.6,9.4,8+d*1.1+.6,10-d*.65+.6,10.2))
+    for s in (-1,1):
+        for x,y in ((0,4.5),(4,2.4)):
+            e.append(cube('frost',8+s*x,10+s*y,10,1.6,1.6,.8))
+    e+=[cube('navy',8,10,10.2,4.4,4.4,1.2,('z',45,(8,10,10.2))), cube('deep',8,10,10.9,3,3,1,('z',45,(8,10,10.9))), box('frost',7,10.2,11.2,8.2,11.4,11.8)]
+    for x,y,h in ((8,-9,4),(5,-6,3),(11,-6,3),(1,22,3),(15,22,3),(8,23,4)):   # gai viền
+        e.append(cube('ice',x,y,8,1.4,h,1.4))
     return e
 def shard():
-    return [box('ice',6,3,6,10,12,10), box('frost',7,12,7,9,16,9), box('deep',7,0,7,9,3,9),
-            box('ice',9,4,7,11,9,9), box('frost',5,5,7.5,6,11,8.5)]
+    e=[]
+    for w,y,h in ((1.6,0,2),(3,2,2),(4.4,4,5),(3.4,9,3),(2,12,2),(.9,14,2)):
+        e.append(box('ice',8-w/2,y,8-w/3,8+w/2,y+h,8+w/3))
+        e.append(box('frost',8-w/2-.15,y,8-w/3-.15,8-w/2+.6,y+h,8-w/3+.6))
+    e+=[cube('deep',10.5,6,8,1.6,6,1.6,('z',-22.5,(10.5,4,8))), cube('frost',5.4,7,8,1.2,4,1.2,('z',22.5,(5.4,5,8)))]
+    return e
 def clock():
     e=[]
     for i in range(32):   # vành khối + mặt số
@@ -119,7 +157,12 @@ def ring(m1,m2):
         e.append(cube(m1 if i%2 else m2,8+math.cos(a)*r,8+math.sin(a)*r,8,3,3,2 if i%2 else 3.5))
     return e
 def gore():
-    return [box('blood',6,4,6,10,10,10), box('hot',7,10,7,9,14,9), box('dark',7,1,7,9,4,9), box('blood',10,6,7,12,9,9)]
+    e=[]
+    for cx,cy,cz,k in ((8,8,8,1.0),(13,5,9,.55),(4,11,7,.45),(10,13,10,.35)):   # giọt máu: tròn dưới, nhọn trên
+        for w,dy,h in ((3,-3,1),(5,-2,1),(6,-1,3),(5,2,1),(3,3,1),(2,4,1),(1,5,2)):
+            e.append(box('blood' if dy>-2 else 'dark',cx-w*k/2,cy+dy*k,cz-w*k/2,cx+w*k/2,cy+(dy+h)*k,cz+w*k/2))
+        e.append(cube('hot',cx-1.6*k,cy+.4*k,cz+3*k,1.2*k,1.6*k,.5*k))
+    return e
 def crack():
     e=[]
     for k in range(9):
@@ -141,11 +184,16 @@ def seal():   # trận đồ pixel nằm ngang (mặt phẳng XY, xoay nằm b�
         e.append(cube('gold',8+math.cos(a)*21,8+math.sin(a)*21,8.2,3,3,.6))
     return e
 def fist():
-    e=[box('blood',2,-2,4,14,9,12), box('dark',3,-14,5,13,-2,11), box('gold',2.5,-4,4.5,13.5,-2,11.5)]
-    for x in (2,5.1,8.2,11.3):
-        e+=[box('hot',x,9,4,x+2.7,13,9), box('blood',x,8,9,x+2.7,12,13), box('dark',x+.2,5,12,x+2.5,8,14), box('gold',x+.5,13,5,x+2.2,14,8)]
-    e+=[box('blood',14,1,8,17,8,12), box('hot',11,3,12,15,6,15)]
-    for x in (4,8,11): e.append(box('hot',x,-12,11,x+1,3,12.2))
+    e=[box('blood',2,-2,4,14,9,11), box('dark',2.6,-1,3.4,13.4,8,4)]
+    e+=[box('dark',3,-14,5,13,-2,11)]
+    for y in (-11,-8): e.append(box('blood',2.7,y,4.7,13.3,y+1.4,11.3))
+    e+=[box('gold',2.4,-4,4.3,13.6,-2,11.7), box('navy',6,-3.8,11.7,10,-2.2,12.4), cube('hot',8,-3,12.5,1.4,1.4,.6,('z',45,(8,-3,12.5)))]
+    for x in (2,5.1,8.2,11.3):   # 4 ngón gập: 3 đốt, khớp sáng
+        e+=[box('blood',x,8,8,x+2.7,12.5,12.5), box('blood',x+.1,3.5,11,x+2.6,8,13.5), box('dark',x+.25,2,9.5,x+2.45,4,12.5),
+            box('hot',x+.3,11.6,9,x+2.4,13.4,12), box('gold',x+.75,13,9.8,x+1.95,14.4,11.2), box('dark',x+2.7,4,11,x+3,12,12.6)]
+    e+=[box('blood',14,0,7,17,7,12), box('blood',10,1,12,15,4.4,15), box('hot',9,1.6,12.6,10.4,3.8,14.4), box('dark',14,-1,7,16.6,0,11)]
+    for x,y0,y1 in ((4,-13,-5),(8,-9,-2),(11,-14,-7)):   # gân máu phát sáng
+        e+=[box('hot',x,y0,11,x+.8,y1,11.4), box('hot',x+.8,y1-1,11,x+2,y1,11.4)]
     return e
 
 NEW = [('thuong3d',spear()), ('gai3d_a',spike(.8)), ('gai3d_b',spike(-1.1)), ('khien3d',shield()), ('manh3d',shard()),
@@ -172,43 +220,3 @@ p = PACK+'/assets/minecraft/items/flint.json'; j = json.load(open(p))
 o = {x['threshold']:x['model'] for x in j['model']['entries']}
 o.update({k:{'type':'minecraft:model','model':v} for k,v in ids.items()})
 j['model']['entries'] = [{'threshold':k,'model':o[k]} for k in sorted(o)]; json.dump(j,open(p,'w'))
-# ---------- icon rank: ký tự \ue101.. ----------
-ICONS = [('owner','gold',['.........','X...X...X','XX.XXX.XX','XXXXXXXXX','XWXXWXXWX','XXXXXXXXX','.........']),
-         ('admin','blood',['XXXXXXXXX','XXXWWWXXX','XXWXXXWXX','XXWWWWWXX','.XWXXXWX.','..XXXXX..','....X....']),
-         ('mod','deep',['......XX.','.....XWX.','X...XWX..','XX.XWX...','.XXWX....','..XX.....','.XX.XX...']),
-         ('vip','ice',['..XXXXX..','.XWWXXXX.','XWXXXXXXX','.XXXXXXX.','..XXXXX..','...XXX...','....X....'])]
-font = PACK+'/assets/minecraft/font/default.json'; f = json.load(open(font))
-os.makedirs(PACK+'/assets/tutien/textures/font', exist_ok=True)
-for i,(name,col,art) in enumerate(ICONS):
-    im = Image.new('RGBA',(9,9)); base = hexa(PAL[col][0])
-    for y,row in enumerate(art):
-        for x,ch in enumerate(row):
-            if ch != '.': im.putpixel((x,y+1), (255,255,255,255) if ch=='W' else base+(255,))
-    im.save(f'{PACK}/assets/tutien/textures/font/rank_{name}.png')
-    char = chr(0xE101+i)
-    f['providers'] = [pr for pr in f['providers'] if char not in pr.get('chars',[])]
-    f['providers'].append({'type':'bitmap','file':f'tutien:font/rank_{name}.png','ascent':8,'height':9,'chars':[char]})
-json.dump(f, open(font,'w'))
-print('model mới', FIRST, '->', FIRST+len(NEW)-1)
-# ---------- ảnh xem trước ----------
-if len(sys.argv) > 2:
-    def render(d, els, ox, oy, sc):
-        quads=[]; ca,sa,cb,sb=math.cos(.6),math.sin(.6),math.cos(.35),math.sin(.35)
-        for e in els:
-            lo,hi=e['from'],e['to']
-            for face,ax,val,sh in (('south',2,1,.95),('east',0,1,.72),('up',1,1,1.12),('west',0,0,.72)):
-                u,v=[k for k in (0,1,2) if k!=ax]; col=hexa(PAL[e['faces'][face]['texture'][1:]][0])
-                P=[]
-                for a,b in ((0,0),(1,0),(1,1),(0,1)):
-                    q=[0,0,0]; q[ax]=hi[ax] if val else lo[ax]; q[u]=hi[u] if a else lo[u]; q[v]=hi[v] if b else lo[v]
-                    x,y,z=q[0]-8,q[1]-8,q[2]-8; x,z=x*ca-z*sa, x*sa+z*ca; y,z=y*cb-z*sb, y*sb+z*cb
-                    P.append(((ox+x*sc,oy-y*sc),z))
-                quads.append((sum(p[1] for p in P)/4,[p[0] for p in P],tuple(min(255,int(c*sh)) for c in col)))
-        for _,pts,c in sorted(quads,key=lambda q:q[0]): d.polygon(pts,fill=c,outline=tuple(int(k*.7) for k in c))
-    sheet=Image.new('RGB',(1750,1200),(38,42,54)); d=ImageDraw.Draw(sheet)
-    for i,(n,els) in enumerate(NEW):
-        if n in ('tran3d','nut3d'):   # dựng mặt trên cho dễ nhìn
-            els=[dict(e,**{'from':[e['from'][0],e['from'][2],e['from'][1]],'to':[e['to'][0],e['to'][2],e['to'][1]]}) for e in els] if n=='tran3d' else els
-        cx,cy=175+(i%5)*350, 200+(i//5)*400
-        render(d,els,cx,cy,5.5); d.text((cx-30,cy+180),n,fill=(230,230,230))
-    sheet.save(sys.argv[2])

@@ -164,6 +164,22 @@ final class BangChieu implements Listener {
 
         ItemDisplay dongHo = Hinh.tao(tam.clone().add(0, 5, 0), Hinh.DONG_HO, Hinh.doiMat(p.getLocation().getDirection()), 0.2f);
         hinh.add(dongHo);
+        Location san = matDat(tam, 1, 5);
+        if (san != null) {
+            ItemDisplay nen = Hinh.tao(san.clone().add(0, 0.08, 0), Hinh.TRAN_BANG, Hinh.nam(0), 1f);
+            hinh.add(nen);
+            Bukkit.getScheduler().runTaskLater(plugin, () -> Hinh.doi(nen, Hinh.nam(0), 20f, 20f, 20f, 10), 2L);
+        }
+        for (int i = 0; i < 8; i++) { // "khung hình": các vòng băng dựng đứng quanh rìa
+            double a = Math.PI * 2 * i / 8;
+            Vector ra = new Vector(Math.cos(a), 0, Math.sin(a));
+            hinh.add(Hinh.tao(tam.clone().add(ra.clone().multiply(9.5)).add(0, 1.5, 0), Hinh.VONG_BANG, Hinh.doiMat(ra), 3.5f));
+        }
+        for (int i = 0; i < 14; i++) {
+            Location chan = matDat(tam.clone().add(Vfx.ngau(7), 0, Vfx.ngau(7)), 2, 5);
+            if (chan != null) hinh.add(Hinh.tao(chan.clone().add(0, 0.25, 0), Hinh.MANH_3D,
+                    new Quaternionf().rotationXYZ((float) Vfx.ngau(0.5), (float) Vfx.ngau(3), (float) Vfx.ngau(0.5)), 0.8f));
+        }
         for (int i = 0; i < 20; i++) { // gai băng mọc thành vành ngoài
             double a = Math.PI * 2 * i / 20;
             Location chan = matDat(tam.clone().add(Math.cos(a) * 10, 0, Math.sin(a) * 10), 2, 5);
@@ -340,6 +356,13 @@ final class BangChieu implements Listener {
         vun(nen, Material.PACKED_ICE, 50);
         nen.getWorld().playSound(nen, Sound.ITEM_TRIDENT_HIT_GROUND, 2f, 0.5f);
         Location than = nen.clone().add(0, 1, 0);
+        for (int i = 0; i < 8; i++) {
+            double a = Math.PI * 2 * i / 8;
+            Vector nghieng = new Vector(Math.cos(a) * 0.6, 1, Math.sin(a) * 0.6).normalize();
+            ItemDisplay g = Hinh.tao(nen.clone().add(Math.cos(a) * 1.1, 0.2, Math.sin(a) * 1.1),
+                    i % 2 == 0 ? Hinh.GAI_A : Hinh.GAI_B, Hinh.quay(nghieng, Hinh.vuongGoc(nghieng)), 0.55f);
+            cam.add(g);
+        }
         for (int i = 0; i < 6; i++) { // 6 thương y hệt: hiện ra, ngắm, đâm lần lượt
             double a = Math.PI * 2 * i / 6 + 0.4;
             Location tu = than.clone().add(Math.cos(a) * 4.5, 2.5 + (i % 2), Math.sin(a) * 4.5);
@@ -400,6 +423,10 @@ final class BangChieu implements Listener {
                 if (dat == null) chan[0] = true; // tường cao hoặc vực sâu
                 else {
                     cao[0] = dat.getY();
+                    Hinh.no(plugin, dat.clone().add(0, 0.1, 0), Hinh.VONG_BANG, Hinh.nam(d), 0.5f, 5f, 8);
+                    if (d % 3 == 0) Hinh.tran(plugin, dat, Hinh.TRAN_BANG, 4.5f, keoDai - t);
+                    Hinh.vo(plugin, dat.clone().add(0, 0.5, 0), Hinh.MANH_3D, 4, 2.2, 0.4f);
+                    dat.getWorld().spawnParticle(Particle.CLOUD, dat, 10, 1.4, 0.2, 0.4, 0.02);
                     for (int s = -1; s <= 1; s++) {
                         Location cho = matDat(dat.clone().add(ngang.clone().multiply(s * 1.25 + Vfx.ngau(0.3)))
                                 .add(h.clone().multiply(Vfx.ngau(0.3))), 1.3, 3);
@@ -479,6 +506,8 @@ final class BangChieu implements Listener {
                 ItemDisplay la = k.la.get(i);
                 Hinh.toi(la, p.getLocation().add(r.clone().multiply(1.35)).add(0, 1 + Math.sin(a * 2) * 0.1, 0), 2);
                 Hinh.doi(la, Hinh.quay(Hinh.LEN, r.clone().crossProduct(Hinh.LEN)), 0.65f, 0.65f, 0.65f, 2);
+                p.getWorld().spawnParticle(Particle.DUST, la.getLocation(), 2, 0.1, 0.35, 0.1, 0,
+                        new Particle.DustOptions(Color.fromRGB(150, 225, 255), 0.8f));
                 if (t % 10 == 0) p.getWorld().spawnParticle(Particle.SNOWFLAKE, la.getLocation(), 2, 0.15, 0.3, 0.15, 0.01);
             }
             return true;
@@ -499,6 +528,9 @@ final class BangChieu implements Listener {
         Hinh.vo(plugin, l, Hinh.MANH_3D, 16, 2, 0.55f);
         Hinh.va(plugin, l, Hinh.CHOP_BANG, Hinh.VONG_BANG, 0, 1.4f);
         vun(l, Material.BLUE_ICE, 45);
+        Hinh.vo(plugin, l, Hinh.TUYET_3D, 6, 2.5, 0.3f);
+        Hinh.no(plugin, p.getLocation().add(0, 1, 0), Hinh.VONG_BANG, Hinh.nam(0), 1f, 6f, 10);
+        l.getWorld().spawnParticle(Particle.ITEM, l, 30, 0.2, 0.3, 0.2, 0.18, new org.bukkit.inventory.ItemStack(Material.BLUE_ICE));
         p.getWorld().playSound(l, Sound.ITEM_SHIELD_BREAK, 1.5f, 1.2f);
         p.getWorld().playSound(l, Sound.BLOCK_GLASS_BREAK, 2f, 0.7f);
         p.sendActionBar("§b❄ Khiên băng vỡ, còn " + k.la.size());

@@ -104,7 +104,7 @@ final class LuyenMau implements Listener {
         b.getChunk().getPersistentDataContainer().remove(khoaKhoi(b));
         b.setType(Material.AIR); // không để lại nước
         // Người đã bỏ dòng máu tương ứng thì khối biến mất, không trả lại đồ.
-        if (!(mau ? dm.laAdrenaline(p) : dm.daMoKhoa(p, 0) || dm.laKhongGian(p))) return;
+        if (!(mau ? dm.laAdrenaline(p) : dm.daMoKhoa(p, 0))) return;
         for (ItemStack du : p.getInventory().addItem(congCu(mau)).values()) p.getWorld().dropItem(p.getLocation(), du);
     }
 
