@@ -20,8 +20,8 @@ import java.util.function.IntConsumer;
 
 /** Hiệu ứng hạt của huyết mạch Băng Giá. Chỉ là hình ảnh, không gây sát thương. */
 final class BangVfx {
-    private static final Particle.DustOptions NHAT = new Particle.DustOptions(Color.fromRGB(190, 240, 255), 1.1f);
-    private static final Particle.DustOptions DAM = new Particle.DustOptions(Color.fromRGB(60, 150, 255), 1.5f);
+    private static final Particle.DustOptions NHAT = new Particle.DustOptions(Color.fromRGB(190, 240, 255), 0.65f);
+    private static final Particle.DustOptions DAM = new Particle.DustOptions(Color.fromRGB(60, 150, 255), 0.75f);
 
     private BangVfx() {}
 
@@ -72,6 +72,7 @@ final class BangVfx {
 
     /** Điểm Băng Tiễn nổ: cầu băng giãn nở, tinh thể sáu cánh và cổng hút. */
     static void noTien(Plugin plugin, Location tam, double r, int form) {
+        Hinh.no(plugin, tam, Hinh.SAO_BANG, Hinh.doiMat(Vfx.LEN), 0.2f, (float) (r * 1.6), 8);
         Khoi.no(plugin, tam, r * 1.1, 0.3f + form * 0.08f, 14 + form * 5, Material.PACKED_ICE, Color.AQUA, 14);
         Khoi.vong(plugin, tam, Vfx.LEN, 0.3, r * 1.5, 0.25f, Material.SEA_LANTERN, Color.AQUA, 12);
         Khoi.gai(plugin, tam.clone().add(0, -1, 0), r * 0.7, 8 + form * 2, 1.8 + form * 0.5, 0.4f, Material.BLUE_ICE, null, 24);
@@ -152,7 +153,7 @@ final class BangVfx {
         long han = System.currentTimeMillis() + giay * 1000L;
         Khoi.quanh(plugin, p, 8 + form * 2, 1.3, Material.PACKED_ICE, Color.AQUA, giay * 20, () -> System.currentTimeMillis() < han);
         Khoi.gai(plugin, p.getLocation(), 1.6, 10, 1.6 + form * 0.4, 0.35f, Material.BLUE_ICE, null, 30);
-        Particle.DustOptions to = new Particle.DustOptions(Color.fromRGB(80, 200, 255), 1.6f + form * 0.3f);
+        Particle.DustOptions to = new Particle.DustOptions(Color.fromRGB(80, 200, 255), 0.7f + form * 0.05f);
         chay(plugin, p, giay * 10, t -> {
             Location giua = p.getLocation().add(0, 1, 0);
             Vfx.cau(giua, 1.5 + form * 0.2, t * 0.2, 50 + form * 15, NHAT); // kén băng

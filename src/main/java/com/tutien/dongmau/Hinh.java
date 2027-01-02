@@ -25,7 +25,8 @@ final class Hinh {
             KIEM_BANG = 940015, THUONG_BANG = 940016, TAY_MO = 940017, TAY_NAM = 940018, NAM_DAM = 940019,
             TRAN_DO = 940020, TRAN_BANG = 940021, TRAN_VANG = 940022, SET_DO = 940023, SET_VANG = 940024,
             SET_XANH = 940025, CAU_LUA = 940026, CONG_TIM = 940027, CONG_DO = 940028, CANH_VANG = 940029,
-            TRAI_TIM = 940030, COT_SANG = 940031;
+            TRAI_TIM = 940030, COT_SANG = 940031, PHU_VAN = 940032, VUOT_SANG = 940033,
+            NGUYET_THUC = 940034, SAO_BANG = 940035;
     // Model khối 3D, sinh bởi models/gen_3d_pack.py
     static final int THUONG_3D = 940040, GAI_A = 940041, GAI_B = 940042, KHIEN_3D = 940043, MANH_3D = 940044,
             DONG_HO = 940045, TUYET_3D = 940046, TIM_3D = 940047, SET_3D = 940048, VONG_3D = 940049,
@@ -42,17 +43,18 @@ final class Hinh {
         World w = l.getWorld();
         switch (model) {
             case VET_BANG, VONG_BANG, CHOP_BANG, BONG_TUYET, KHUNG_BANG, KIEM_BANG, THUONG_BANG, TRAN_BANG,
-                    THUONG_3D, GAI_A, GAI_B, DONG_HO, TUYET_3D -> {
+                    SAO_BANG, THUONG_3D, GAI_A, GAI_B, DONG_HO, TUYET_3D -> {
                 w.spawnParticle(Particle.SNOWFLAKE, l, sl, 0.35, 0.35, 0.35, 0.04);
                 w.spawnParticle(Particle.END_ROD, l, Math.max(1, sl / 4), 0.2, 0.2, 0.2, 0.05);
             }
             case KHIEN_3D, MANH_3D, MAU_3D -> { } // nhiều mảnh cùng lúc, không kèm hạt
             case TIM_3D, SET_3D, TRAN_3D, NUT_3D -> w.spawnParticle(Particle.DUST, l, sl, 0.4, 0.4, 0.4, 0,
-                    new Particle.DustOptions(Color.fromRGB(220, 20, 35), 1.5f));
-            case CAT_THE_GIOI, CAT_NHO, VONG_KO, CHOP_KO, TAM_CHAN, NUT_KO, TAY_MO, TAY_NAM, CONG_TIM -> {
+                    new Particle.DustOptions(Color.fromRGB(220, 20, 35), 0.7f));
+            case CAT_THE_GIOI, CAT_NHO, VONG_KO, CHOP_KO, TAM_CHAN, NUT_KO, TAY_MO, TAY_NAM, CONG_TIM,
+                    PHU_VAN, NGUYET_THUC -> {
                 w.spawnParticle(Particle.REVERSE_PORTAL, l, sl, 0.35, 0.35, 0.35, 0.06);
                 w.spawnParticle(Particle.DUST, l, Math.max(1, sl / 2), 0.4, 0.4, 0.4, 0,
-                        new Particle.DustOptions(Color.fromRGB(140, 50, 230), 1.4f));
+                        new Particle.DustOptions(Color.fromRGB(140, 50, 230), 0.65f));
             }
             default -> {
                 w.spawnParticle(Particle.CRIT, l, sl, 0.35, 0.35, 0.35, 0.25);

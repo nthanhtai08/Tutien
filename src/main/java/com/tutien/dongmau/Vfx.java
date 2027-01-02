@@ -16,7 +16,7 @@ final class Vfx {
     static final double MAT_DO = 1.0;
 
     static Particle.DustOptions mau(int r, int g, int b, float co) {
-        return new Particle.DustOptions(Color.fromRGB(r, g, b), co);
+        return new Particle.DustOptions(Color.fromRGB(r, g, b), Math.min(co, 0.85f));
     }
 
     static double ngau(double r) {

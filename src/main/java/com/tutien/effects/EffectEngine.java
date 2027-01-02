@@ -3,6 +3,7 @@ package com.tutien.effects;
 import com.tutien.TuTienPlugin;
 import com.tutien.data.CultivationStage;
 import com.tutien.data.PlayerData;
+import com.tutien.dongmau.ResourcePackVfx;
 import com.tutien.lingcan.LinhCanElement;
 
 import org.bukkit.*;
@@ -229,7 +230,7 @@ public class EffectEngine {
         World w = player.getWorld();
         int so = data.getStage().ordinal();
 
-        if (plugin.getItemsAdderEffectHook().tryPlay("dot-pha-tich-luy", loc)) return;
+        ResourcePackVfx.play(plugin, loc, ResourcePackVfx.Event.BREAKTHROUGH_CHARGE, "");
 
         // Net rieng theo class - choi mot lan ngay khi bat dau tich luy.
         daoPathFlourish(w, loc, data, 1.0);
@@ -274,7 +275,7 @@ public class EffectEngine {
         try { so = plugin.getDataManager().get(player).getStage().ordinal(); } catch(Exception ignored){}
         final int stageOrd = so;
 
-        if (plugin.getItemsAdderEffectHook().tryPlay("thi-luyen-song", loc)) return;
+        ResourcePackVfx.play(plugin, loc, ResourcePackVfx.Event.TRIAL_WAVE, "");
 
         // Sấm sét thật sự theo cảnh giới (25 cảnh giới: 0-24)
         int nStrikes = 1 + (int)(prog * 3) + (stageOrd >= 15 ? 2 : 0) + (stageOrd >= 20 ? 2 : 0) + (stageOrd >= 24 ? 2 : 0);
@@ -358,7 +359,7 @@ public class EffectEngine {
         final Color col2 = getRealmColor2(data.getStage());
         final int ord = data.getStage().ordinal();
 
-        if (plugin.getItemsAdderEffectHook().tryPlay("dot-pha-thanh-cong", loc)) return;
+        ResourcePackVfx.play(plugin, loc, ResourcePackVfx.Event.BREAKTHROUGH_SUCCESS, "");
 
         // PHASE 1: compressed spiritual energy.
         new BukkitRunnable() {
@@ -519,7 +520,7 @@ public class EffectEngine {
         if (!player.isOnline()) return;
         Location loc = player.getLocation().clone();
         World w = player.getWorld();
-        if (plugin.getItemsAdderEffectHook().tryPlay("dot-pha-that-bai", loc)) return;
+        ResourcePackVfx.play(plugin, loc, ResourcePackVfx.Event.BREAKTHROUGH_FAIL, "");
         // Ham nay khong nhan PlayerData qua tham so (giu nguyen signature cu
         // cho cac noi da goi) - tu lay rieng de choi net rieng theo class,
         // neu loi (vd data chua load) thi bo qua, khong lam hong hieu ung chinh.
@@ -559,7 +560,7 @@ public class EffectEngine {
         World w = center.getWorld();
         if (w == null) return;
 
-        if (plugin.getItemsAdderEffectHook().tryPlay("boss-xuat-hien", center)) return;
+        ResourcePackVfx.play(plugin, center, ResourcePackVfx.Event.BOSS_SPAWN, "");
 
         final Color bc = getBossColor(bossLevel);
         final Color bc2 = getBossColor2(bossLevel);
@@ -827,11 +828,7 @@ public class EffectEngine {
         final World w = player.getWorld();
         final Color col = getSkillColor(skillId);
 
-        // Uu tien hieu ung RIENG cho tung skill (map."skill-<skillId>"), neu
-        // admin chua cau hinh rieng thi roi ve hieu ung DUNG CHUNG cho moi
-        // active skill (map."thi-trien-ky-nang") nhu truoc gio.
-        if (plugin.getItemsAdderEffectHook().tryPlay("skill-" + skillId, loc)) return;
-        if (plugin.getItemsAdderEffectHook().tryPlay("thi-trien-ky-nang", loc)) return;
+        ResourcePackVfx.play(plugin, loc, ResourcePackVfx.Event.SKILL, skillId);
 
         // MOI: tung NHOM ky nang (theo tu khoa trong id, dong bo voi mau o
         // getSkillColor ben duoi) co MOT BO HIEU UNG RIENG - khong con dung
@@ -984,11 +981,7 @@ public class EffectEngine {
         if (!player.isOnline()) return;
         Location loc = player.getLocation().clone().add(0,1,0);
         World w = player.getWorld();
-        // Uu tien hieu ung RIENG cho tung Phap Bao (map."phabao-<abilityId>"),
-        // neu admin chua cau hinh rieng thi roi ve hieu ung DUNG CHUNG cho moi
-        // Phap Bao (map."pha-bao-kich-hoat") nhu truoc gio.
-        if (plugin.getItemsAdderEffectHook().tryPlay("phabao-" + abilityId, loc)) return;
-        if (plugin.getItemsAdderEffectHook().tryPlay("pha-bao-kich-hoat", loc)) return;
+        ResourcePackVfx.play(plugin, loc, ResourcePackVfx.Event.PHABAO, tierName);
         Color col = switch(tierName.toLowerCase()) {
             case "tien pham"->C_GOLD; case "de pham"->C_VIOLET; case "thuong pham"->C_CYAN;
             case "trung pham"->C_BLUE; case "ha pham"->C_GREEN; default->C_SILVER;
@@ -1028,7 +1021,7 @@ public class EffectEngine {
         if (!player.isOnline()) return;
         Location loc = player.getLocation().clone().add(0,0.1,0);
         World w = player.getWorld();
-        if (plugin.getItemsAdderEffectHook().tryPlay("linh-can-lo-dien", loc)) return;
+        ResourcePackVfx.play(plugin, loc, ResourcePackVfx.Event.LINH_CAN, "");
         int cnt = roots.size();
         Color col = cnt==1?C_GOLD:cnt==2?C_CYAN:cnt==3?C_GREEN:cnt==4?C_SILVER:C_VIOLET;
         boolean hasSieuCap = roots.stream().anyMatch(LinhCanElement::isSieuCap);
@@ -1050,7 +1043,7 @@ public class EffectEngine {
         if (!player.isOnline()) return;
         Location loc = player.getLocation().clone().add(0,0.1,0);
         World w = player.getWorld();
-        if (plugin.getItemsAdderEffectHook().tryPlay("toc-lo-dien", loc)) return;
+        ResourcePackVfx.play(plugin, loc, ResourcePackVfx.Event.TOC, "");
         Color col = getTocColor(toc);
         new BukkitRunnable(){int t=0;public void run(){
             if(t++>=35||!player.isOnline()){cancel();return;}
@@ -1072,7 +1065,7 @@ public class EffectEngine {
         if (!player.isOnline()) return;
         Location loc = player.getLocation().clone().add(0,1,0);
         World w = player.getWorld();
-        if (plugin.getItemsAdderEffectHook().tryPlay("dung-dan-duoc", loc)) return;
+        ResourcePackVfx.play(plugin, loc, ResourcePackVfx.Event.DAN_DUOC, colorCode);
         Color col = getDanColor(colorCode);
         new BukkitRunnable(){int t=0;public void run(){
             if(t++>=12||!player.isOnline()){cancel();return;}

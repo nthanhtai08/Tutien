@@ -23,12 +23,48 @@ def lop(layers,n=128):
         rgb=rgb*(1-t)+np.array(c)*t; al=ra
     return Image.fromarray(np.dstack([rgb,al*255]).astype(np.uint8),"RGBA")
 def g(d,w): return np.exp(-(d/w)**2)
+def hat_pixel(im):
+    """Thêm các cụm pixel nhỏ lấy màu từ chính hiệu ứng, không phủ quầng mờ lớn."""
+    src=np.asarray(im.convert("RGBA"))
+    ys,xs=np.where(src[:,:,3]>96)
+    if len(xs)==0: return im
+    layer=Image.new("RGBA",im.size)
+    px=layer.load()
+    for _ in range(56):
+        i=int(rng.integers(len(xs))); x,y=int(xs[i]),int(ys[i])
+        base=src[y,x,:3].astype(float)
+        hi=np.clip(base*.42+255*.58,0,255).astype(int)
+        dim=np.clip(base*.7,0,255).astype(int)
+        # Các nhánh 1 px, đôi lúc ghép thành cụm 2 px như mảnh năng lượng.
+        dx=int(rng.integers(-4,5)); dy=int(rng.integers(-4,5))
+        points=((dx,dy,hi,235),(dx+1,dy,base,210),(dx,dy+1,dim,190))
+        for ox,oy,col,alpha in points:
+            xx,yy=x+ox,y+oy
+            if 0<=xx<im.width and 0<=yy<im.height and rng.random()<.78:
+                px[xx,yy]=(*map(int,col),alpha)
+        if rng.random()<.34:
+            ox=int(rng.integers(-8,9)); oy=int(rng.integers(-8,9))
+            xx,yy=x+ox,y+oy
+            if 0<=xx<im.width and 0<=yy<im.height:
+                px[xx,yy]=(255,255,255,210)
+    return Image.alpha_composite(im.convert("RGBA"),layer)
 def luu(ten,frames,tg=2):
+    if len(frames)==1:
+        frames=frames*8
     n=frames[0].width
     s=Image.new("RGBA",(n,n*len(frames)))
-    for i,f in enumerate(frames): s.paste(f,(0,n*i))
+    for i,f in enumerate(frames):
+        a=np.asarray(f.convert("RGBA"),float)
+        yy,xx=np.mgrid[0:n,0:n]
+        phase=i*2*np.pi/len(frames)
+        sweep=np.sin(phase)*.85+yy/n*.24
+        glint=np.exp(-((xx/n*2-1-sweep)/.09)**2)*np.asarray(a[:,:,3]>0)
+        rgb=np.clip(a[:,:,:3]*(.88+.12*np.sin(phase+yy/n*np.pi*2)[:,:,None])
+                    +glint[:,:,None]*38,0,255)
+        shimmer=Image.fromarray(np.dstack([rgb,a[:,:,3]]).astype(np.uint8),"RGBA")
+        s.paste(hat_pixel(shimmer),(0,n*i))
     s.save(f"{TEX}/{ten}.png")
-    if len(frames)>1: ghi(f"{TEX}/{ten}.png.mcmeta",{"animation":{"frametime":tg,"interpolate":True}})
+    ghi(f"{TEX}/{ten}.png.mcmeta",{"animation":{"frametime":tg,"interpolate":True}})
 
 # ---------- hình phẳng ----------
 def luoi_liem(ten,loi,ria,quang,day):
@@ -41,7 +77,7 @@ def luoi_liem(ten,loi,ria,quang,day):
         mo=np.clip(1.15-np.abs(x)**3,0,1)*np.clip((y+.45)*3,0,1)   # hai đầu nhọn
         nh=nhieu(128,24)
         vet=g(np.sin((np.hypot(x,y+.35+day*.5))*38+f*1.6),.35)*than*nh
-        fr.append(lop([(g(ngoai,.16)*mo*.75*(.7+nh*.6),quang),(than*mo,loi),(vet*mo*.8,quang),
+        fr.append(lop([(g(ngoai,.09)*mo*.48*(.7+nh*.6),quang),(than*mo,loi),(vet*mo*.8,quang),
                        (g(ngoai,.035)*mo,ria),(g(trong,.025)*than.clip(0,1)*mo+g(trong,.02)*mo*(ngoai<0),ria)]))
     luu(ten,fr,1)
 luoi_liem("cat_the_gioi",(6,0,10),(255,250,255),(210,20,90),.34)
@@ -51,7 +87,10 @@ luoi_liem("vet_bang",(70,160,240),(240,255,255),(120,220,255),.40)
 def vong(ten,loi,quang):
     x,y=luoi(); r=np.hypot(x,y); a=np.arctan2(y,x); nh=nhieu(128,32)
     tia=g(np.sin(a*36+nh*6),.25)*g(r-.72,.13)
-    luu(ten,[lop([(g(r-.8,.13)*.6,quang),(tia*.8,quang),(g(r-.84,.028),loi),(g(r-.68,.012)*.7,loi)])])
+    vach=(g(np.sin(a*24),.09)*g(r-.84,.018))+(g(np.sin(a*12),.08)*g(r-.66,.014))
+    runes=g(np.sin(a*18+r*90),.14)*g(r-.78,.025)
+    luu(ten,[lop([(g(r-.8,.09)*.28,quang),(tia*.45,quang),(vach*.72,quang),
+                  (runes*.8,loi),(g(r-.84,.014),loi),(g(r-.68,.009)*.65,loi)])])
 vong("vong_trang",(255,255,255),(255,190,80)); vong("vong_bang",(245,255,255),(60,170,255)); vong("vong_ko",(240,220,255),(130,40,230))
 
 def chop(ten,loi,quang):
@@ -119,7 +158,8 @@ def vu_khi(ten,ve):
     S=1024; im=Image.new("RGBA",(S,S)); ve(ImageDraw.Draw(im),S//2)
     sang=im.getchannel("A").filter(ImageFilter.GaussianBlur(18))
     q=Image.new("RGBA",(S,S),(70,180,255,0)); q.putalpha(sang.point(lambda v:min(255,int(v*.9))))
-    Image.alpha_composite(q,im).resize((256,256),Image.LANCZOS).save(f"{TEX}/{ten}.png")
+    base=Image.alpha_composite(q,im).resize((256,256),Image.LANCZOS)
+    luu(ten,[base],1)
 V,D,X,N,T=(10,35,90,255),(30,90,185,255),(70,170,240,255),(170,232,255,255),(255,255,255,255)
 def kiem(d,m):
     d.polygon([(m,10),(m+105,170),(m+88,700),(m-88,700),(m-105,170)],fill=X,outline=V,width=10)
@@ -151,7 +191,8 @@ def da(ten,nen,vien,mach):
     x,y=luoi(64); n1=nhieu(64,8); n2=nhieu(64,16)
     e=np.maximum(np.abs(x),np.abs(y))
     sao=(rng.random((64,64))>.985)*1.0
-    lop([(np.ones((64,64)),nen),(n1*.6,vien),(g(n2-.5,.035),mach),(sao,(255,255,255)),(np.clip((e-.82)*6,0,1),mach)],64).save(f"{TEX}/{ten}.png")
+    luu(ten,[lop([(np.ones((64,64)),nen),(n1*.6,vien),(g(n2-.5,.035),mach),
+                  (sao,(255,255,255)),(np.clip((e-.82)*6,0,1),mach)],64)])
 da("da_ko",(20,5,50),(90,30,170),(205,150,255))
 da("da_dam",(150,20,15),(255,120,30),(255,235,170))
 
@@ -174,25 +215,38 @@ def set_(ten,quang):
     for f in range(4):
         im=Image.new("L",(256,256)); d=ImageDraw.Draw(im); pts=[(128,0)]
         for i in range(1,12): pts.append((128+rng.uniform(-30,30),i*256/12))
-        pts.append((128,256)); d.line(pts,fill=255,width=7)
+        pts.append((128,256)); d.line(pts,fill=255,width=4)
+        d.line(pts,fill=255,width=1)
         for x,y in pts[2:10:2]:
-            s=rng.choice((-1,1)); d.line([(x,y),(x+s*30,y+14),(x+s*38,y+40),(x+s*62,y+52)],fill=230,width=3)
-        a=np.asarray(im,float)/255; sh=np.asarray(im.filter(ImageFilter.GaussianBlur(9)),float)/255
-        fr.append(lop([(sh*3,quang),(a,(255,255,255))],256))
+            s=rng.choice((-1,1)); d.line([(x,y),(x+s*24,y+12),(x+s*33,y+31),(x+s*49,y+39)],fill=220,width=2)
+        a=np.asarray(im,float)/255; sh=np.asarray(im.filter(ImageFilter.GaussianBlur(4)),float)/255
+        fr.append(lop([(sh*.8,quang),(a*.55,quang),(a,(255,255,255))],256))
     luu(ten,fr,1)
 def cau_lua(ten):
     fr=[]
     for f in range(6):
         x,y=luoi(); r=np.hypot(x,y); a=np.arctan2(y,x); nh=nhieu(128,14)
-        lua=np.clip((.9-r+(nh-.5)*.6+np.sin(a*9+f)*.06)*4,0,1)
-        fr.append(lop([(g(r,.75)*.5,(255,60,0)),(lua,(255,90,10)),(np.clip((.62-r+(nh-.5)*.4)*5,0,1),(255,190,40)),(g(r,.27),(255,255,220))]))
+        xoay=np.sin(a*4.5+r*13-f*.85)*.055+np.sin(a*9-r*17+f*.55)*.025
+        vong=g(r-(.48+xoay),.035)
+        soi=g(np.sin(a*7+r*21-f*.8),.2)*g(r-(.34+xoay*.8),.085)
+        canh=g(np.sin(a*11-r*18+f),.16)*g(r-(.62+xoay),.09)
+        hot=g(r,.105)
+        hat=g(np.sin(a*17+f+r*30),.13)*g(r-.72,.11)
+        fr.append(lop([(canh*.35,(190,24,5)),(vong*.55,(255,65,8)),
+                       (soi*.55,(255,115,18)),(hat*.45,(255,190,45)),
+                       (vong**3*.8,(255,195,55)),(hot*.72,(255,235,170)),
+                       (g(r,.045)*.55,(255,255,245))]))
     luu(ten,fr,1)
 def cong_xoay(ten,mau,quang):
     fr=[]
     for f in range(8):
         x,y=luoi(); r=np.hypot(x,y); a=np.arctan2(y,x)
-        xoan=g(np.sin(a*2.5+r*9-f*np.pi/4),.45)*np.clip((.92-r)*5,0,1)
-        fr.append(lop([(np.clip((.85-r)*6,0,1)*.75,(8,0,18)),(xoan*np.clip(r*2,0,1),quang),(xoan**4*.8,mau),(g(r-.88,.04),mau),(g(r-.88,.11)*.6,quang)]))
+        xoan=g(np.sin(a*2.2+r*11-f*np.pi/4),.22)*np.clip((.91-r)*7,0,1)
+        vach=g(np.sin(a*18+r*22-f*.35),.2)*g(r-.76,.11)
+        loi=g(np.sin(a*2+r*7-f*np.pi/4),.16)*g(r-.42,.035)
+        tam=g(r-.2,.018)*(0.55+0.45*np.sin(a*5-f))
+        fr.append(lop([(xoan*.42,quang),(vach*.65,quang),(g(r-.88,.018),mau),
+                       (xoan**3*.72,mau),(loi*.8,mau),(tam*.7,mau)]))
     luu(ten,fr,1)
 def canh_(ten,mau,quang):
     S=1024; im=Image.new("L",(S,S)); d=ImageDraw.Draw(im)
@@ -211,13 +265,81 @@ def tim_(ten):
 def cot(ten,quang):
     x,y=luoi(); nh=np.asarray(Image.fromarray((rng.random((1,32))*255).astype(np.uint8)).resize((128,128),Image.BICUBIC),float)/255
     mo=np.clip((1-np.abs(y))*3,0,1)
-    luu(ten,[lop([(g(x,.45)*mo*(.5+nh*.6),quang),(g(x,.14)*mo,(255,255,255))])])
+    soi=0
+    for i in range(7):
+        lech=np.sin(y*18+i*2.1)*(.025+i*.009)
+        soi+=g(x-lech,.009+i%3*.004)*mo*(.35+nh*.9)
+    diem=g(np.sin(y*34+nh*18),.13)*g(x,.26)*mo
+    luu(ten,[lop([(soi*.55,quang),(diem*.45,quang),(g(x,.018)*mo*.55,(255,220,110)),
+                  (g(x,.006)*mo,(255,255,240))])])
+def phu_van(ten):
+    x,y=luoi(); r=np.hypot(x,y); a=np.arctan2(y,x); fr=[]
+    for f in range(8):
+        q=a+f*np.pi/32
+        vien=g(np.sin(q*8),.035)*np.clip((.9-r)*12,0,1)*((r>.42)&(r<.88))
+        van=g(np.sin(q*20+r*95-f*.9),.16)*g(r-.65,.12)
+        ngoc=g(np.sin(q*8+np.pi/8),.045)*g(r-.43,.025)
+        ranh=g(np.sin(q*16-r*44+f*.4),.15)*g(r-.25,.04)
+        tia=g(np.sin(q*8+f*.3),.06)*g(r-.18,.13)
+        fr.append(lop([(g(r-.9,.015),(255,210,90)),(vien*.55,(180,80,255)),
+                       (van*.65,(190,110,255)),(ngoc,(255,225,140)),
+                       (ranh*.8,(120,45,230)),(tia*.65,(255,240,190)),
+                       (g(r-.12,.015),(255,255,245))]))
+    luu(ten,fr,1)
+def vuot_sang(ten,mau,quang):
+    x,y=luoi(); fr=[]
+    for f in range(8):
+        X=x*np.cos(.24)-y*np.sin(.24); Y=x*np.sin(.24)+y*np.cos(.24)
+        vet=0; loi=0
+        for i,offset in enumerate((-.24,0,.24)):
+            curve=offset+X*.22+np.sin(X*4+f*.55+i*.8)*.025
+            width=.018 if i==1 else .014
+            shape=g(Y-curve,width)*np.clip((.9-np.abs(X-offset*.4))*5,0,1)
+            glint=g(np.sin(X*24-f*.85+i),.16)*shape
+            vet=np.maximum(vet,shape)
+            loi=np.maximum(loi,glint)
+        fr.append(lop([(vet*.22,quang),(loi*.7,mau),
+                       (g(np.sin(X*24+f*.8),.12)*vet*.6,(255,255,245))]))
+    luu(ten,fr,1)
+def nguyet_thuc(ten,mau,quang):
+    x,y=luoi(); r=np.hypot(x,y); a=np.arctan2(y,x); fr=[]
+    for f in range(8):
+        pha=f*np.pi/16
+        crescent=g(r-.58,.035)*np.clip((np.cos(a-pha)+.2)*2.5,0,1)
+        shards=g(np.sin(a*18+pha*4+r*42),.18)*g(r-.76,.12)
+        inner=np.clip((.43-r)*30,0,1)
+        corona=g(r-.64,.1)*(.35+.25*np.sin(a*9-pha*6))
+        fr.append(lop([(corona*.35,quang),(shards*.55,quang),(crescent,mau),
+                       (g(r-.59,.012)*np.clip((np.cos(a-pha)+.1)*3,0,1),(255,245,210)),
+                       (inner*.72,(12,5,28)),(g(r,.1)*.35,mau)]))
+    luu(ten,fr,1)
+def sao_bang(ten,mau,quang):
+    x,y=luoi(); fr=[]
+    for f in range(8):
+        vet=0; dau=0
+        for i in range(11):
+            along=(x+y*.72)+i*.19
+            phase=(f/8+i*.137)%1
+            center=-1.05+phase*2.1
+            streak=g(along-center,.014+i%3*.004)*g((x-y*.72)-.18,.13+i%4*.015)
+            tail=g(along-(center-.07),.085)*g((x-y*.72)-.18,.11+i%4*.015)
+            vet=np.maximum(vet,tail)
+            dau=np.maximum(dau,streak)
+        sparkle=g(np.sin(x*45+y*27+f*1.1),.13)*g(np.sin(y*31-x*17-f*.7),.12)
+        fr.append(lop([(vet*.5,quang),(sparkle*.6,quang),(dau,mau),
+                       (g(x+y*.72,.008)*dau,(255,255,245))]))
+    luu(ten,fr,1)
 tran_do("tran_do",(255,190,190),(230,10,40),7); tran_do("tran_bang",(225,250,255),(40,150,255),6); tran_do("tran_vang",(255,250,220),(255,180,30),8)
 set_("set_do",(235,0,30)); set_("set_vang",(255,210,20)); set_("set_xanh",(90,110,255))
 cau_lua("cau_lua")
 cong_xoay("cong_tim",(240,200,255),(170,40,255)); cong_xoay("cong_do",(255,180,180),(220,10,35))
 canh_("canh_vang",(255,250,225),(255,190,40)); tim_("trai_tim"); cot("cot_sang",(255,200,60))
-MOI=["tran_do","tran_bang","tran_vang","set_do","set_vang","set_xanh","cau_lua","cong_tim","cong_do","canh_vang","trai_tim","cot_sang"]
+phu_van("phu_van")
+vuot_sang("vuot_sang",(245,225,255),(125,30,255))
+nguyet_thuc("nguyet_thuc",(255,210,120),(145,60,255))
+sao_bang("sao_bang",(220,245,255),(80,160,255))
+MOI=["tran_do","tran_bang","tran_vang","set_do","set_vang","set_xanh","cau_lua","cong_tim","cong_do","canh_vang","trai_tim","cot_sang",
+     "phu_van","vuot_sang","nguyet_thuc","sao_bang"]
 
 # ---------- model ----------
 def mat(uv=(0,0,16,16)): return {"uv":list(uv),"texture":"#t"}
@@ -272,8 +394,9 @@ ghi(ROOT+"/pack.mcmeta",{"pack":{"pack_format":46,"supported_formats":[34,99],"m
 shutil.make_archive("TuTien-VFX-pack","zip",ROOT)
 
 # ảnh xem trước
-names=["cat_the_gioi","cat_nho","vet_bang","vong_trang","chop_vang","nut_do","nut_ko","bong_tuyet","khung_bang","tam_chan","kiem_bang","thuong_bang"]
-sheet=Image.new("RGBA",(4*270,3*270),(45,48,58,255))
+names=["cat_the_gioi","cat_nho","vet_bang","vong_trang","vong_bang","chop_vang","chop_bang","nut_do",
+       "nut_ko","bong_tuyet","khung_bang","tam_chan","phu_van","vuot_sang","nguyet_thuc","sao_bang"]
+sheet=Image.new("RGBA",(4*270,((len(names)+3)//4)*270),(45,48,58,255))
 for i,n in enumerate(names):
     im=Image.open(f"{TEX}/{n}.png"); im=im.crop((0,0,im.width,im.width)).resize((256,256),Image.LANCZOS)
     sheet.alpha_composite(im,(i%4*270+7,i//4*270+7))

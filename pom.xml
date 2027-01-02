@@ -104,15 +104,6 @@
             <scope>provided</scope>
         </dependency>
 
-        <!-- ItemsAdder API (chi de bien dich - luc chay se dung ItemsAdder that su
-             cai tren server, khong bi shade/dong goi vao jar cua plugin nay) -->
-        <dependency>
-            <groupId>com.github.LoneDev6</groupId>
-            <artifactId>api-itemsadder</artifactId>
-            <version>3.6.1</version>
-            <scope>provided</scope>
-        </dependency>
-
         <!-- WorldEdit / WorldGuard -->
         <dependency>
             <groupId>com.sk89q.worldedit</groupId>

@@ -6,7 +6,7 @@ description: "Tu Tien Plugin v7 - He thong tu luyen day du + MythicMobs Hook"
 author: "Hanita - Phạm Ngọc Tài Anh"
 authors: ["Hanita - Phạm Ngọc Tài Anh"]
 depend: []
-softdepend: [floodgate, Geyser-Spigot, LuckPerms, Vault, WorldEdit, WorldGuard, GriefPrevention, PlaceholderAPI, BetterHud, MythicMobs, AuraSkills, SimplePets, ItemsAdder, Citizens]
+softdepend: [floodgate, Geyser-Spigot, LuckPerms, Vault, WorldEdit, WorldGuard, GriefPrevention, PlaceholderAPI, BetterHud, MythicMobs, AuraSkills, SimplePets, Citizens]
 
 commands:
   testdongmau:

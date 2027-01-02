@@ -76,8 +76,7 @@ public final class ConGPhapManager implements CommandExecutor, TabCompleter {
                     activeType,
                     bounded(s.getDouble("active-damage", 6.0), 0.0, 2048.0, 6.0),
                     bounded(s.getDouble("radius", 5.0), 1.0, 32.0, 5.0),
-                    Math.max(1, Math.min(1200, s.getInt("duration-ticks", 100))),
-                    s.getString("effect-id", "").trim());
+                    Math.max(1, Math.min(1200, s.getInt("duration-ticks", 100))));
             techniques.put(id, t);
         }
         plugin.getLogger().info("[Công Pháp] Đã nạp " + techniques.size() + " công pháp từ congphap.yml.");
@@ -349,7 +348,8 @@ public final class ConGPhapManager implements CommandExecutor, TabCompleter {
         int cooldownSeconds = markCombo && comboStage == 1 ? 1 : t.cooldownSeconds;
         data.setExtraLong(cooldownKey, now + cooldownSeconds * 1000L);
         plugin.getDataManager().save(data);
-        if (!t.effectId.isBlank() && plugin.getItemsAdderEffectHook() != null) plugin.getItemsAdderEffectHook().tryPlay(t.effectId, player.getLocation());
+        com.tutien.dongmau.ResourcePackVfx.play(plugin, player.getLocation().add(0, 0.1, 0),
+                com.tutien.dongmau.ResourcePackVfx.Event.CONG_PHAP, t.id);
         player.playSound(player.getLocation(), Sound.ENTITY_PLAYER_ATTACK_SWEEP, 1f, 0.8f + ThreadLocalRandom.current().nextFloat() * 0.4f);
     }
 
@@ -385,18 +385,18 @@ public final class ConGPhapManager implements CommandExecutor, TabCompleter {
     }
 
     public static final class Technique {
-        public final String id, displayName, description, activeType, effectId;
+        public final String id, displayName, description, activeType;
         public final CultivationStage minimumStage;
         public final int minimumRank, cooldownSeconds, durationTicks;
         public final long learnCost;
         public final double attackMultiplier, defenseMultiplier, linhKhiMultiplier, activeDamage, radius;
         private Technique(String id, String displayName, String description, CultivationStage stage, int rank,
                           long cost, double atk, double def, double lk, int cooldown, String activeType,
-                          double damage, double radius, int durationTicks, String effectId) {
+                          double damage, double radius, int durationTicks) {
             this.id = id; this.displayName = displayName; this.description = description; this.minimumStage = stage;
             this.minimumRank = rank; this.learnCost = cost; this.attackMultiplier = atk; this.defenseMultiplier = def;
             this.linhKhiMultiplier = lk; this.cooldownSeconds = cooldown; this.activeType = activeType;
-            this.activeDamage = damage; this.radius = radius; this.durationTicks = durationTicks; this.effectId = effectId;
+            this.activeDamage = damage; this.radius = radius; this.durationTicks = durationTicks;
         }
     }
 }

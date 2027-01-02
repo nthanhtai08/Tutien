@@ -389,7 +389,6 @@ public enum PhaBaoType {
     private final String abilityId;
     private String abilityDesc;
     private PhaBaoTier minTier;
-    private String itemsAdderId = "";
     private int customModelData = 0;
     private boolean dropEnabled = true;
     private double dropWeight = 1.0;
@@ -413,7 +412,6 @@ public enum PhaBaoType {
     public String getAbilityDesc()  { return abilityDesc; }
     public String getColoredName()  { return color + displayName; }
     public PhaBaoTier getMinTier()  { return minTier; }
-    public String getItemsAdderId() { return itemsAdderId; }
     public int getCustomModelData() { return customModelData; }
     public boolean isDropEnabled() { return dropEnabled; }
     public double getDropWeight() { return dropWeight; }
@@ -429,7 +427,6 @@ public enum PhaBaoType {
         Material parsed = Material.matchMaterial(materialName);
         if (parsed != null && parsed.isItem()) material = parsed;
         else if (section.contains("material") && logger != null) logger.warning("[Pháp Bảo] Material không hợp lệ cho " + name() + ": " + materialName);
-        itemsAdderId = section.getString("itemsadder-id", itemsAdderId).trim();
         customModelData = Math.max(0, section.getInt("custom-model-data", customModelData));
         dropEnabled = section.getBoolean("enabled", dropEnabled);
         if (section.contains("min-tier")) {
