@@ -1,0 +1,3832 @@
+# Đồ custom trong /choden. gia: -1 để ẩn món. nguyen-lieu: id:số_lượng (chuột phải trong chợ để chế).
+vat-pham:
+  linhkhidan_1:
+    ten: "§fLinh Khí Đan [Phàm Phẩm]"
+    vat-lieu: PAPER
+    model: 910001
+    nhom: TUTIEN
+    dong: "Linh Khí Đan"
+    kieu: linhkhi
+    cap: 1
+    gia: 400
+    chu-thich: "Đan dược cô đọng linh khí trời đất."
+    cong-dung: "+1.000 Linh Khí gốc (Phàm Nhân chưa dùng được)"
+    nguyen-lieu: ["linhmoc_1:2", "yeudan_1:1"]
+  linhkhidan_2:
+    ten: "§7Linh Khí Đan [Hạ Phẩm]"
+    vat-lieu: PAPER
+    model: 910002
+    nhom: TUTIEN
+    dong: "Linh Khí Đan"
+    kieu: linhkhi
+    cap: 2
+    gia: 1200
+    chu-thich: "Đan dược cô đọng linh khí trời đất."
+    cong-dung: "+4.000 Linh Khí gốc (Phàm Nhân chưa dùng được)"
+    nguyen-lieu: ["linhmoc_2:2", "yeudan_2:1"]
+  linhkhidan_3:
+    ten: "§aLinh Khí Đan [Trung Phẩm]"
+    vat-lieu: PAPER
+    model: 910003
+    nhom: TUTIEN
+    dong: "Linh Khí Đan"
+    kieu: linhkhi
+    cap: 3
+    gia: 3600
+    chu-thich: "Đan dược cô đọng linh khí trời đất."
+    cong-dung: "+9.000 Linh Khí gốc (Phàm Nhân chưa dùng được)"
+    nguyen-lieu: ["linhmoc_3:2", "yeudan_3:1"]
+  linhkhidan_4:
+    ten: "§2Linh Khí Đan [Thượng Phẩm]"
+    vat-lieu: PAPER
+    model: 910004
+    nhom: TUTIEN
+    dong: "Linh Khí Đan"
+    kieu: linhkhi
+    cap: 4
+    gia: 10800
+    chu-thich: "Đan dược cô đọng linh khí trời đất."
+    cong-dung: "+16.000 Linh Khí gốc (Phàm Nhân chưa dùng được)"
+    nguyen-lieu: ["linhmoc_4:2", "yeudan_4:1"]
+  linhkhidan_5:
+    ten: "§bLinh Khí Đan [Cực Phẩm]"
+    vat-lieu: PAPER
+    model: 910005
+    nhom: TUTIEN
+    dong: "Linh Khí Đan"
+    kieu: linhkhi
+    cap: 5
+    gia: 32400
+    chu-thich: "Đan dược cô đọng linh khí trời đất."
+    cong-dung: "+25.000 Linh Khí gốc (Phàm Nhân chưa dùng được)"
+    nguyen-lieu: ["linhmoc_5:2", "yeudan_5:1"]
+  linhkhidan_6:
+    ten: "§9Linh Khí Đan [Linh Phẩm]"
+    vat-lieu: PAPER
+    model: 910006
+    nhom: TUTIEN
+    dong: "Linh Khí Đan"
+    kieu: linhkhi
+    cap: 6
+    gia: 97200
+    chu-thich: "Đan dược cô đọng linh khí trời đất."
+    cong-dung: "+36.000 Linh Khí gốc (Phàm Nhân chưa dùng được)"
+    nguyen-lieu: ["linhmoc_6:2", "yeudan_6:1"]
+  linhkhidan_7:
+    ten: "§dLinh Khí Đan [Địa Phẩm]"
+    vat-lieu: PAPER
+    model: 910007
+    nhom: TUTIEN
+    dong: "Linh Khí Đan"
+    kieu: linhkhi
+    cap: 7
+    gia: 291600
+    chu-thich: "Đan dược cô đọng linh khí trời đất."
+    cong-dung: "+49.000 Linh Khí gốc (Phàm Nhân chưa dùng được)"
+    nguyen-lieu: ["linhmoc_7:2", "yeudan_7:1"]
+  linhkhidan_8:
+    ten: "§6Linh Khí Đan [Thiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910008
+    nhom: TUTIEN
+    dong: "Linh Khí Đan"
+    kieu: linhkhi
+    cap: 8
+    gia: 874800
+    chu-thich: "Đan dược cô đọng linh khí trời đất."
+    cong-dung: "+64.000 Linh Khí gốc (Phàm Nhân chưa dùng được)"
+    nguyen-lieu: ["linhmoc_8:2", "yeudan_8:1"]
+  linhkhidan_9:
+    ten: "§eLinh Khí Đan [Thánh Phẩm]"
+    vat-lieu: PAPER
+    model: 910009
+    nhom: TUTIEN
+    dong: "Linh Khí Đan"
+    kieu: linhkhi
+    cap: 9
+    gia: 2624400
+    chu-thich: "Đan dược cô đọng linh khí trời đất."
+    cong-dung: "+81.000 Linh Khí gốc (Phàm Nhân chưa dùng được)"
+    nguyen-lieu: ["linhmoc_9:2", "yeudan_9:1"]
+  linhkhidan_10:
+    ten: "§cLinh Khí Đan [Tiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910010
+    nhom: TUTIEN
+    dong: "Linh Khí Đan"
+    kieu: linhkhi
+    cap: 10
+    gia: 7873200
+    chu-thich: "Đan dược cô đọng linh khí trời đất."
+    cong-dung: "+100.000 Linh Khí gốc (Phàm Nhân chưa dùng được)"
+    nguyen-lieu: ["linhmoc_10:2", "yeudan_10:1"]
+  hoihuyetdan_1:
+    ten: "§fHồi Huyết Đan [Phàm Phẩm]"
+    vat-lieu: PAPER
+    model: 910011
+    nhom: TUTIEN
+    dong: "Hồi Huyết Đan"
+    kieu: hoimau
+    cap: 1
+    gia: 400
+    chu-thich: "Viên đan đỏ thơm mùi huyết sâm."
+    cong-dung: "Hồi 10% máu tối đa"
+    nguyen-lieu: ["huyenthiet_1:2", "yeucot_1:1"]
+  hoihuyetdan_2:
+    ten: "§7Hồi Huyết Đan [Hạ Phẩm]"
+    vat-lieu: PAPER
+    model: 910012
+    nhom: TUTIEN
+    dong: "Hồi Huyết Đan"
+    kieu: hoimau
+    cap: 2
+    gia: 1200
+    chu-thich: "Viên đan đỏ thơm mùi huyết sâm."
+    cong-dung: "Hồi 20% máu tối đa"
+    nguyen-lieu: ["huyenthiet_2:2", "yeucot_2:1"]
+  hoihuyetdan_3:
+    ten: "§aHồi Huyết Đan [Trung Phẩm]"
+    vat-lieu: PAPER
+    model: 910013
+    nhom: TUTIEN
+    dong: "Hồi Huyết Đan"
+    kieu: hoimau
+    cap: 3
+    gia: 3600
+    chu-thich: "Viên đan đỏ thơm mùi huyết sâm."
+    cong-dung: "Hồi 30% máu tối đa"
+    nguyen-lieu: ["huyenthiet_3:2", "yeucot_3:1"]
+  hoihuyetdan_4:
+    ten: "§2Hồi Huyết Đan [Thượng Phẩm]"
+    vat-lieu: PAPER
+    model: 910014
+    nhom: TUTIEN
+    dong: "Hồi Huyết Đan"
+    kieu: hoimau
+    cap: 4
+    gia: 10800
+    chu-thich: "Viên đan đỏ thơm mùi huyết sâm."
+    cong-dung: "Hồi 40% máu tối đa"
+    nguyen-lieu: ["huyenthiet_4:2", "yeucot_4:1"]
+  hoihuyetdan_5:
+    ten: "§bHồi Huyết Đan [Cực Phẩm]"
+    vat-lieu: PAPER
+    model: 910015
+    nhom: TUTIEN
+    dong: "Hồi Huyết Đan"
+    kieu: hoimau
+    cap: 5
+    gia: 32400
+    chu-thich: "Viên đan đỏ thơm mùi huyết sâm."
+    cong-dung: "Hồi 50% máu tối đa"
+    nguyen-lieu: ["huyenthiet_5:2", "yeucot_5:1"]
+  hoihuyetdan_6:
+    ten: "§9Hồi Huyết Đan [Linh Phẩm]"
+    vat-lieu: PAPER
+    model: 910016
+    nhom: TUTIEN
+    dong: "Hồi Huyết Đan"
+    kieu: hoimau
+    cap: 6
+    gia: 97200
+    chu-thich: "Viên đan đỏ thơm mùi huyết sâm."
+    cong-dung: "Hồi 60% máu tối đa"
+    nguyen-lieu: ["huyenthiet_6:2", "yeucot_6:1"]
+  hoihuyetdan_7:
+    ten: "§dHồi Huyết Đan [Địa Phẩm]"
+    vat-lieu: PAPER
+    model: 910017
+    nhom: TUTIEN
+    dong: "Hồi Huyết Đan"
+    kieu: hoimau
+    cap: 7
+    gia: 291600
+    chu-thich: "Viên đan đỏ thơm mùi huyết sâm."
+    cong-dung: "Hồi 70% máu tối đa"
+    nguyen-lieu: ["huyenthiet_7:2", "yeucot_7:1"]
+  hoihuyetdan_8:
+    ten: "§6Hồi Huyết Đan [Thiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910018
+    nhom: TUTIEN
+    dong: "Hồi Huyết Đan"
+    kieu: hoimau
+    cap: 8
+    gia: 874800
+    chu-thich: "Viên đan đỏ thơm mùi huyết sâm."
+    cong-dung: "Hồi 80% máu tối đa"
+    nguyen-lieu: ["huyenthiet_8:2", "yeucot_8:1"]
+  hoihuyetdan_9:
+    ten: "§eHồi Huyết Đan [Thánh Phẩm]"
+    vat-lieu: PAPER
+    model: 910019
+    nhom: TUTIEN
+    dong: "Hồi Huyết Đan"
+    kieu: hoimau
+    cap: 9
+    gia: 2624400
+    chu-thich: "Viên đan đỏ thơm mùi huyết sâm."
+    cong-dung: "Hồi 90% máu tối đa"
+    nguyen-lieu: ["huyenthiet_9:2", "yeucot_9:1"]
+  hoihuyetdan_10:
+    ten: "§cHồi Huyết Đan [Tiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910020
+    nhom: TUTIEN
+    dong: "Hồi Huyết Đan"
+    kieu: hoimau
+    cap: 10
+    gia: 7873200
+    chu-thich: "Viên đan đỏ thơm mùi huyết sâm."
+    cong-dung: "Hồi 100% máu tối đa"
+    nguyen-lieu: ["huyenthiet_10:2", "yeucot_10:1"]
+  cuonglucphu_1:
+    ten: "§fCường Lực Phù [Phàm Phẩm]"
+    vat-lieu: PAPER
+    model: 910021
+    nhom: TUTIEN
+    dong: "Cường Lực Phù"
+    kieu: strength
+    cap: 1
+    gia: 400
+    chu-thich: "Bùa vẽ bằng chu sa, dán vào là gân cốt nóng ran."
+    cong-dung: "Nhận Sức Mạnh I trong 30 giây"
+    nguyen-lieu: ["linhthach_1:2", "linhdiep_1:1"]
+  cuonglucphu_2:
+    ten: "§7Cường Lực Phù [Hạ Phẩm]"
+    vat-lieu: PAPER
+    model: 910022
+    nhom: TUTIEN
+    dong: "Cường Lực Phù"
+    kieu: strength
+    cap: 2
+    gia: 1200
+    chu-thich: "Bùa vẽ bằng chu sa, dán vào là gân cốt nóng ran."
+    cong-dung: "Nhận Sức Mạnh I trong 60 giây"
+    nguyen-lieu: ["linhthach_2:2", "linhdiep_2:1"]
+  cuonglucphu_3:
+    ten: "§aCường Lực Phù [Trung Phẩm]"
+    vat-lieu: PAPER
+    model: 910023
+    nhom: TUTIEN
+    dong: "Cường Lực Phù"
+    kieu: strength
+    cap: 3
+    gia: 3600
+    chu-thich: "Bùa vẽ bằng chu sa, dán vào là gân cốt nóng ran."
+    cong-dung: "Nhận Sức Mạnh I trong 90 giây"
+    nguyen-lieu: ["linhthach_3:2", "linhdiep_3:1"]
+  cuonglucphu_4:
+    ten: "§2Cường Lực Phù [Thượng Phẩm]"
+    vat-lieu: PAPER
+    model: 910024
+    nhom: TUTIEN
+    dong: "Cường Lực Phù"
+    kieu: strength
+    cap: 4
+    gia: 10800
+    chu-thich: "Bùa vẽ bằng chu sa, dán vào là gân cốt nóng ran."
+    cong-dung: "Nhận Sức Mạnh I trong 120 giây"
+    nguyen-lieu: ["linhthach_4:2", "linhdiep_4:1"]
+  cuonglucphu_5:
+    ten: "§bCường Lực Phù [Cực Phẩm]"
+    vat-lieu: PAPER
+    model: 910025
+    nhom: TUTIEN
+    dong: "Cường Lực Phù"
+    kieu: strength
+    cap: 5
+    gia: 32400
+    chu-thich: "Bùa vẽ bằng chu sa, dán vào là gân cốt nóng ran."
+    cong-dung: "Nhận Sức Mạnh II trong 150 giây"
+    nguyen-lieu: ["linhthach_5:2", "linhdiep_5:1"]
+  cuonglucphu_6:
+    ten: "§9Cường Lực Phù [Linh Phẩm]"
+    vat-lieu: PAPER
+    model: 910026
+    nhom: TUTIEN
+    dong: "Cường Lực Phù"
+    kieu: strength
+    cap: 6
+    gia: 97200
+    chu-thich: "Bùa vẽ bằng chu sa, dán vào là gân cốt nóng ran."
+    cong-dung: "Nhận Sức Mạnh II trong 180 giây"
+    nguyen-lieu: ["linhthach_6:2", "linhdiep_6:1"]
+  cuonglucphu_7:
+    ten: "§dCường Lực Phù [Địa Phẩm]"
+    vat-lieu: PAPER
+    model: 910027
+    nhom: TUTIEN
+    dong: "Cường Lực Phù"
+    kieu: strength
+    cap: 7
+    gia: 291600
+    chu-thich: "Bùa vẽ bằng chu sa, dán vào là gân cốt nóng ran."
+    cong-dung: "Nhận Sức Mạnh II trong 210 giây"
+    nguyen-lieu: ["linhthach_7:2", "linhdiep_7:1"]
+  cuonglucphu_8:
+    ten: "§6Cường Lực Phù [Thiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910028
+    nhom: TUTIEN
+    dong: "Cường Lực Phù"
+    kieu: strength
+    cap: 8
+    gia: 874800
+    chu-thich: "Bùa vẽ bằng chu sa, dán vào là gân cốt nóng ran."
+    cong-dung: "Nhận Sức Mạnh II trong 240 giây"
+    nguyen-lieu: ["linhthach_8:2", "linhdiep_8:1"]
+  cuonglucphu_9:
+    ten: "§eCường Lực Phù [Thánh Phẩm]"
+    vat-lieu: PAPER
+    model: 910029
+    nhom: TUTIEN
+    dong: "Cường Lực Phù"
+    kieu: strength
+    cap: 9
+    gia: 2624400
+    chu-thich: "Bùa vẽ bằng chu sa, dán vào là gân cốt nóng ran."
+    cong-dung: "Nhận Sức Mạnh III trong 270 giây"
+    nguyen-lieu: ["linhthach_9:2", "linhdiep_9:1"]
+  cuonglucphu_10:
+    ten: "§cCường Lực Phù [Tiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910030
+    nhom: TUTIEN
+    dong: "Cường Lực Phù"
+    kieu: strength
+    cap: 10
+    gia: 7873200
+    chu-thich: "Bùa vẽ bằng chu sa, dán vào là gân cốt nóng ran."
+    cong-dung: "Nhận Sức Mạnh III trong 300 giây"
+    nguyen-lieu: ["linhthach_10:2", "linhdiep_10:1"]
+  kimcangphu_1:
+    ten: "§fKim Cang Phù [Phàm Phẩm]"
+    vat-lieu: PAPER
+    model: 910031
+    nhom: TUTIEN
+    dong: "Kim Cang Phù"
+    kieu: resistance
+    cap: 1
+    gia: 400
+    chu-thich: "Bùa hộ pháp, da cứng như đá."
+    cong-dung: "Nhận Kháng Sát Thương I trong 30 giây"
+    nguyen-lieu: ["yeudan_1:2", "linhto_1:1"]
+  kimcangphu_2:
+    ten: "§7Kim Cang Phù [Hạ Phẩm]"
+    vat-lieu: PAPER
+    model: 910032
+    nhom: TUTIEN
+    dong: "Kim Cang Phù"
+    kieu: resistance
+    cap: 2
+    gia: 1200
+    chu-thich: "Bùa hộ pháp, da cứng như đá."
+    cong-dung: "Nhận Kháng Sát Thương I trong 60 giây"
+    nguyen-lieu: ["yeudan_2:2", "linhto_2:1"]
+  kimcangphu_3:
+    ten: "§aKim Cang Phù [Trung Phẩm]"
+    vat-lieu: PAPER
+    model: 910033
+    nhom: TUTIEN
+    dong: "Kim Cang Phù"
+    kieu: resistance
+    cap: 3
+    gia: 3600
+    chu-thich: "Bùa hộ pháp, da cứng như đá."
+    cong-dung: "Nhận Kháng Sát Thương I trong 90 giây"
+    nguyen-lieu: ["yeudan_3:2", "linhto_3:1"]
+  kimcangphu_4:
+    ten: "§2Kim Cang Phù [Thượng Phẩm]"
+    vat-lieu: PAPER
+    model: 910034
+    nhom: TUTIEN
+    dong: "Kim Cang Phù"
+    kieu: resistance
+    cap: 4
+    gia: 10800
+    chu-thich: "Bùa hộ pháp, da cứng như đá."
+    cong-dung: "Nhận Kháng Sát Thương I trong 120 giây"
+    nguyen-lieu: ["yeudan_4:2", "linhto_4:1"]
+  kimcangphu_5:
+    ten: "§bKim Cang Phù [Cực Phẩm]"
+    vat-lieu: PAPER
+    model: 910035
+    nhom: TUTIEN
+    dong: "Kim Cang Phù"
+    kieu: resistance
+    cap: 5
+    gia: 32400
+    chu-thich: "Bùa hộ pháp, da cứng như đá."
+    cong-dung: "Nhận Kháng Sát Thương II trong 150 giây"
+    nguyen-lieu: ["yeudan_5:2", "linhto_5:1"]
+  kimcangphu_6:
+    ten: "§9Kim Cang Phù [Linh Phẩm]"
+    vat-lieu: PAPER
+    model: 910036
+    nhom: TUTIEN
+    dong: "Kim Cang Phù"
+    kieu: resistance
+    cap: 6
+    gia: 97200
+    chu-thich: "Bùa hộ pháp, da cứng như đá."
+    cong-dung: "Nhận Kháng Sát Thương II trong 180 giây"
+    nguyen-lieu: ["yeudan_6:2", "linhto_6:1"]
+  kimcangphu_7:
+    ten: "§dKim Cang Phù [Địa Phẩm]"
+    vat-lieu: PAPER
+    model: 910037
+    nhom: TUTIEN
+    dong: "Kim Cang Phù"
+    kieu: resistance
+    cap: 7
+    gia: 291600
+    chu-thich: "Bùa hộ pháp, da cứng như đá."
+    cong-dung: "Nhận Kháng Sát Thương II trong 210 giây"
+    nguyen-lieu: ["yeudan_7:2", "linhto_7:1"]
+  kimcangphu_8:
+    ten: "§6Kim Cang Phù [Thiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910038
+    nhom: TUTIEN
+    dong: "Kim Cang Phù"
+    kieu: resistance
+    cap: 8
+    gia: 874800
+    chu-thich: "Bùa hộ pháp, da cứng như đá."
+    cong-dung: "Nhận Kháng Sát Thương II trong 240 giây"
+    nguyen-lieu: ["yeudan_8:2", "linhto_8:1"]
+  kimcangphu_9:
+    ten: "§eKim Cang Phù [Thánh Phẩm]"
+    vat-lieu: PAPER
+    model: 910039
+    nhom: TUTIEN
+    dong: "Kim Cang Phù"
+    kieu: resistance
+    cap: 9
+    gia: 2624400
+    chu-thich: "Bùa hộ pháp, da cứng như đá."
+    cong-dung: "Nhận Kháng Sát Thương III trong 270 giây"
+    nguyen-lieu: ["yeudan_9:2", "linhto_9:1"]
+  kimcangphu_10:
+    ten: "§cKim Cang Phù [Tiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910040
+    nhom: TUTIEN
+    dong: "Kim Cang Phù"
+    kieu: resistance
+    cap: 10
+    gia: 7873200
+    chu-thich: "Bùa hộ pháp, da cứng như đá."
+    cong-dung: "Nhận Kháng Sát Thương III trong 300 giây"
+    nguyen-lieu: ["yeudan_10:2", "linhto_10:1"]
+  thanhanhphu_1:
+    ten: "§fThần Hành Phù [Phàm Phẩm]"
+    vat-lieu: PAPER
+    model: 910041
+    nhom: TUTIEN
+    dong: "Thần Hành Phù"
+    kieu: speed
+    cap: 1
+    gia: 400
+    chu-thich: "Bùa buộc ở chân, đi một bước bằng ba."
+    cong-dung: "Nhận Tốc Độ I trong 30 giây"
+    nguyen-lieu: ["yeucot_1:2", "linhthuy_1:1"]
+  thanhanhphu_2:
+    ten: "§7Thần Hành Phù [Hạ Phẩm]"
+    vat-lieu: PAPER
+    model: 910042
+    nhom: TUTIEN
+    dong: "Thần Hành Phù"
+    kieu: speed
+    cap: 2
+    gia: 1200
+    chu-thich: "Bùa buộc ở chân, đi một bước bằng ba."
+    cong-dung: "Nhận Tốc Độ I trong 60 giây"
+    nguyen-lieu: ["yeucot_2:2", "linhthuy_2:1"]
+  thanhanhphu_3:
+    ten: "§aThần Hành Phù [Trung Phẩm]"
+    vat-lieu: PAPER
+    model: 910043
+    nhom: TUTIEN
+    dong: "Thần Hành Phù"
+    kieu: speed
+    cap: 3
+    gia: 3600
+    chu-thich: "Bùa buộc ở chân, đi một bước bằng ba."
+    cong-dung: "Nhận Tốc Độ I trong 90 giây"
+    nguyen-lieu: ["yeucot_3:2", "linhthuy_3:1"]
+  thanhanhphu_4:
+    ten: "§2Thần Hành Phù [Thượng Phẩm]"
+    vat-lieu: PAPER
+    model: 910044
+    nhom: TUTIEN
+    dong: "Thần Hành Phù"
+    kieu: speed
+    cap: 4
+    gia: 10800
+    chu-thich: "Bùa buộc ở chân, đi một bước bằng ba."
+    cong-dung: "Nhận Tốc Độ I trong 120 giây"
+    nguyen-lieu: ["yeucot_4:2", "linhthuy_4:1"]
+  thanhanhphu_5:
+    ten: "§bThần Hành Phù [Cực Phẩm]"
+    vat-lieu: PAPER
+    model: 910045
+    nhom: TUTIEN
+    dong: "Thần Hành Phù"
+    kieu: speed
+    cap: 5
+    gia: 32400
+    chu-thich: "Bùa buộc ở chân, đi một bước bằng ba."
+    cong-dung: "Nhận Tốc Độ II trong 150 giây"
+    nguyen-lieu: ["yeucot_5:2", "linhthuy_5:1"]
+  thanhanhphu_6:
+    ten: "§9Thần Hành Phù [Linh Phẩm]"
+    vat-lieu: PAPER
+    model: 910046
+    nhom: TUTIEN
+    dong: "Thần Hành Phù"
+    kieu: speed
+    cap: 6
+    gia: 97200
+    chu-thich: "Bùa buộc ở chân, đi một bước bằng ba."
+    cong-dung: "Nhận Tốc Độ II trong 180 giây"
+    nguyen-lieu: ["yeucot_6:2", "linhthuy_6:1"]
+  thanhanhphu_7:
+    ten: "§dThần Hành Phù [Địa Phẩm]"
+    vat-lieu: PAPER
+    model: 910047
+    nhom: TUTIEN
+    dong: "Thần Hành Phù"
+    kieu: speed
+    cap: 7
+    gia: 291600
+    chu-thich: "Bùa buộc ở chân, đi một bước bằng ba."
+    cong-dung: "Nhận Tốc Độ II trong 210 giây"
+    nguyen-lieu: ["yeucot_7:2", "linhthuy_7:1"]
+  thanhanhphu_8:
+    ten: "§6Thần Hành Phù [Thiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910048
+    nhom: TUTIEN
+    dong: "Thần Hành Phù"
+    kieu: speed
+    cap: 8
+    gia: 874800
+    chu-thich: "Bùa buộc ở chân, đi một bước bằng ba."
+    cong-dung: "Nhận Tốc Độ II trong 240 giây"
+    nguyen-lieu: ["yeucot_8:2", "linhthuy_8:1"]
+  thanhanhphu_9:
+    ten: "§eThần Hành Phù [Thánh Phẩm]"
+    vat-lieu: PAPER
+    model: 910049
+    nhom: TUTIEN
+    dong: "Thần Hành Phù"
+    kieu: speed
+    cap: 9
+    gia: 2624400
+    chu-thich: "Bùa buộc ở chân, đi một bước bằng ba."
+    cong-dung: "Nhận Tốc Độ III trong 270 giây"
+    nguyen-lieu: ["yeucot_9:2", "linhthuy_9:1"]
+  thanhanhphu_10:
+    ten: "§cThần Hành Phù [Tiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910050
+    nhom: TUTIEN
+    dong: "Thần Hành Phù"
+    kieu: speed
+    cap: 10
+    gia: 7873200
+    chu-thich: "Bùa buộc ở chân, đi một bước bằng ba."
+    cong-dung: "Nhận Tốc Độ III trong 300 giây"
+    nguyen-lieu: ["yeucot_10:2", "linhthuy_10:1"]
+  phithanphu_1:
+    ten: "§fPhi Thân Phù [Phàm Phẩm]"
+    vat-lieu: PAPER
+    model: 910051
+    nhom: TUTIEN
+    dong: "Phi Thân Phù"
+    kieu: nhay
+    cap: 1
+    gia: 400
+    chu-thich: "Lông linh hạc giúp thân nhẹ như mây."
+    cong-dung: "Nhảy cao I và Rơi Chậm trong 30 giây"
+    nguyen-lieu: ["linhdiep_1:2", "hoatinh_1:1"]
+  phithanphu_2:
+    ten: "§7Phi Thân Phù [Hạ Phẩm]"
+    vat-lieu: PAPER
+    model: 910052
+    nhom: TUTIEN
+    dong: "Phi Thân Phù"
+    kieu: nhay
+    cap: 2
+    gia: 1200
+    chu-thich: "Lông linh hạc giúp thân nhẹ như mây."
+    cong-dung: "Nhảy cao I và Rơi Chậm trong 60 giây"
+    nguyen-lieu: ["linhdiep_2:2", "hoatinh_2:1"]
+  phithanphu_3:
+    ten: "§aPhi Thân Phù [Trung Phẩm]"
+    vat-lieu: PAPER
+    model: 910053
+    nhom: TUTIEN
+    dong: "Phi Thân Phù"
+    kieu: nhay
+    cap: 3
+    gia: 3600
+    chu-thich: "Lông linh hạc giúp thân nhẹ như mây."
+    cong-dung: "Nhảy cao I và Rơi Chậm trong 90 giây"
+    nguyen-lieu: ["linhdiep_3:2", "hoatinh_3:1"]
+  phithanphu_4:
+    ten: "§2Phi Thân Phù [Thượng Phẩm]"
+    vat-lieu: PAPER
+    model: 910054
+    nhom: TUTIEN
+    dong: "Phi Thân Phù"
+    kieu: nhay
+    cap: 4
+    gia: 10800
+    chu-thich: "Lông linh hạc giúp thân nhẹ như mây."
+    cong-dung: "Nhảy cao I và Rơi Chậm trong 120 giây"
+    nguyen-lieu: ["linhdiep_4:2", "hoatinh_4:1"]
+  phithanphu_5:
+    ten: "§bPhi Thân Phù [Cực Phẩm]"
+    vat-lieu: PAPER
+    model: 910055
+    nhom: TUTIEN
+    dong: "Phi Thân Phù"
+    kieu: nhay
+    cap: 5
+    gia: 32400
+    chu-thich: "Lông linh hạc giúp thân nhẹ như mây."
+    cong-dung: "Nhảy cao II và Rơi Chậm trong 150 giây"
+    nguyen-lieu: ["linhdiep_5:2", "hoatinh_5:1"]
+  phithanphu_6:
+    ten: "§9Phi Thân Phù [Linh Phẩm]"
+    vat-lieu: PAPER
+    model: 910056
+    nhom: TUTIEN
+    dong: "Phi Thân Phù"
+    kieu: nhay
+    cap: 6
+    gia: 97200
+    chu-thich: "Lông linh hạc giúp thân nhẹ như mây."
+    cong-dung: "Nhảy cao II và Rơi Chậm trong 180 giây"
+    nguyen-lieu: ["linhdiep_6:2", "hoatinh_6:1"]
+  phithanphu_7:
+    ten: "§dPhi Thân Phù [Địa Phẩm]"
+    vat-lieu: PAPER
+    model: 910057
+    nhom: TUTIEN
+    dong: "Phi Thân Phù"
+    kieu: nhay
+    cap: 7
+    gia: 291600
+    chu-thich: "Lông linh hạc giúp thân nhẹ như mây."
+    cong-dung: "Nhảy cao II và Rơi Chậm trong 210 giây"
+    nguyen-lieu: ["linhdiep_7:2", "hoatinh_7:1"]
+  phithanphu_8:
+    ten: "§6Phi Thân Phù [Thiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910058
+    nhom: TUTIEN
+    dong: "Phi Thân Phù"
+    kieu: nhay
+    cap: 8
+    gia: 874800
+    chu-thich: "Lông linh hạc giúp thân nhẹ như mây."
+    cong-dung: "Nhảy cao II và Rơi Chậm trong 240 giây"
+    nguyen-lieu: ["linhdiep_8:2", "hoatinh_8:1"]
+  phithanphu_9:
+    ten: "§ePhi Thân Phù [Thánh Phẩm]"
+    vat-lieu: PAPER
+    model: 910059
+    nhom: TUTIEN
+    dong: "Phi Thân Phù"
+    kieu: nhay
+    cap: 9
+    gia: 2624400
+    chu-thich: "Lông linh hạc giúp thân nhẹ như mây."
+    cong-dung: "Nhảy cao III và Rơi Chậm trong 270 giây"
+    nguyen-lieu: ["linhdiep_9:2", "hoatinh_9:1"]
+  phithanphu_10:
+    ten: "§cPhi Thân Phù [Tiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910060
+    nhom: TUTIEN
+    dong: "Phi Thân Phù"
+    kieu: nhay
+    cap: 10
+    gia: 7873200
+    chu-thich: "Lông linh hạc giúp thân nhẹ như mây."
+    cong-dung: "Nhảy cao III và Rơi Chậm trong 300 giây"
+    nguyen-lieu: ["linhdiep_10:2", "hoatinh_10:1"]
+  danhandan_1:
+    ten: "§fDạ Nhãn Đan [Phàm Phẩm]"
+    vat-lieu: PAPER
+    model: 910061
+    nhom: TUTIEN
+    dong: "Dạ Nhãn Đan"
+    kieu: night_vision
+    cap: 1
+    gia: 400
+    chu-thich: "Uống vào đêm tối sáng như ngày."
+    cong-dung: "Nhìn đêm trong 30 giây"
+    nguyen-lieu: ["linhto_1:2", "phuchi_1:1"]
+  danhandan_2:
+    ten: "§7Dạ Nhãn Đan [Hạ Phẩm]"
+    vat-lieu: PAPER
+    model: 910062
+    nhom: TUTIEN
+    dong: "Dạ Nhãn Đan"
+    kieu: night_vision
+    cap: 2
+    gia: 1200
+    chu-thich: "Uống vào đêm tối sáng như ngày."
+    cong-dung: "Nhìn đêm trong 60 giây"
+    nguyen-lieu: ["linhto_2:2", "phuchi_2:1"]
+  danhandan_3:
+    ten: "§aDạ Nhãn Đan [Trung Phẩm]"
+    vat-lieu: PAPER
+    model: 910063
+    nhom: TUTIEN
+    dong: "Dạ Nhãn Đan"
+    kieu: night_vision
+    cap: 3
+    gia: 3600
+    chu-thich: "Uống vào đêm tối sáng như ngày."
+    cong-dung: "Nhìn đêm trong 90 giây"
+    nguyen-lieu: ["linhto_3:2", "phuchi_3:1"]
+  danhandan_4:
+    ten: "§2Dạ Nhãn Đan [Thượng Phẩm]"
+    vat-lieu: PAPER
+    model: 910064
+    nhom: TUTIEN
+    dong: "Dạ Nhãn Đan"
+    kieu: night_vision
+    cap: 4
+    gia: 10800
+    chu-thich: "Uống vào đêm tối sáng như ngày."
+    cong-dung: "Nhìn đêm trong 120 giây"
+    nguyen-lieu: ["linhto_4:2", "phuchi_4:1"]
+  danhandan_5:
+    ten: "§bDạ Nhãn Đan [Cực Phẩm]"
+    vat-lieu: PAPER
+    model: 910065
+    nhom: TUTIEN
+    dong: "Dạ Nhãn Đan"
+    kieu: night_vision
+    cap: 5
+    gia: 32400
+    chu-thich: "Uống vào đêm tối sáng như ngày."
+    cong-dung: "Nhìn đêm trong 150 giây"
+    nguyen-lieu: ["linhto_5:2", "phuchi_5:1"]
+  danhandan_6:
+    ten: "§9Dạ Nhãn Đan [Linh Phẩm]"
+    vat-lieu: PAPER
+    model: 910066
+    nhom: TUTIEN
+    dong: "Dạ Nhãn Đan"
+    kieu: night_vision
+    cap: 6
+    gia: 97200
+    chu-thich: "Uống vào đêm tối sáng như ngày."
+    cong-dung: "Nhìn đêm trong 180 giây"
+    nguyen-lieu: ["linhto_6:2", "phuchi_6:1"]
+  danhandan_7:
+    ten: "§dDạ Nhãn Đan [Địa Phẩm]"
+    vat-lieu: PAPER
+    model: 910067
+    nhom: TUTIEN
+    dong: "Dạ Nhãn Đan"
+    kieu: night_vision
+    cap: 7
+    gia: 291600
+    chu-thich: "Uống vào đêm tối sáng như ngày."
+    cong-dung: "Nhìn đêm trong 210 giây"
+    nguyen-lieu: ["linhto_7:2", "phuchi_7:1"]
+  danhandan_8:
+    ten: "§6Dạ Nhãn Đan [Thiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910068
+    nhom: TUTIEN
+    dong: "Dạ Nhãn Đan"
+    kieu: night_vision
+    cap: 8
+    gia: 874800
+    chu-thich: "Uống vào đêm tối sáng như ngày."
+    cong-dung: "Nhìn đêm trong 240 giây"
+    nguyen-lieu: ["linhto_8:2", "phuchi_8:1"]
+  danhandan_9:
+    ten: "§eDạ Nhãn Đan [Thánh Phẩm]"
+    vat-lieu: PAPER
+    model: 910069
+    nhom: TUTIEN
+    dong: "Dạ Nhãn Đan"
+    kieu: night_vision
+    cap: 9
+    gia: 2624400
+    chu-thich: "Uống vào đêm tối sáng như ngày."
+    cong-dung: "Nhìn đêm trong 270 giây"
+    nguyen-lieu: ["linhto_9:2", "phuchi_9:1"]
+  danhandan_10:
+    ten: "§cDạ Nhãn Đan [Tiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910070
+    nhom: TUTIEN
+    dong: "Dạ Nhãn Đan"
+    kieu: night_vision
+    cap: 10
+    gia: 7873200
+    chu-thich: "Uống vào đêm tối sáng như ngày."
+    cong-dung: "Nhìn đêm trong 300 giây"
+    nguyen-lieu: ["linhto_10:2", "phuchi_10:1"]
+  tihoachau_1:
+    ten: "§fTị Hỏa Châu [Phàm Phẩm]"
+    vat-lieu: PAPER
+    model: 910071
+    nhom: TUTIEN
+    dong: "Tị Hỏa Châu"
+    kieu: fire_resistance
+    cap: 1
+    gia: 400
+    chu-thich: "Hạt châu lạnh buốt, lửa không dám gần."
+    cong-dung: "Kháng lửa trong 30 giây"
+    nguyen-lieu: ["linhthuy_1:2", "linhmoc_1:1"]
+  tihoachau_2:
+    ten: "§7Tị Hỏa Châu [Hạ Phẩm]"
+    vat-lieu: PAPER
+    model: 910072
+    nhom: TUTIEN
+    dong: "Tị Hỏa Châu"
+    kieu: fire_resistance
+    cap: 2
+    gia: 1200
+    chu-thich: "Hạt châu lạnh buốt, lửa không dám gần."
+    cong-dung: "Kháng lửa trong 60 giây"
+    nguyen-lieu: ["linhthuy_2:2", "linhmoc_2:1"]
+  tihoachau_3:
+    ten: "§aTị Hỏa Châu [Trung Phẩm]"
+    vat-lieu: PAPER
+    model: 910073
+    nhom: TUTIEN
+    dong: "Tị Hỏa Châu"
+    kieu: fire_resistance
+    cap: 3
+    gia: 3600
+    chu-thich: "Hạt châu lạnh buốt, lửa không dám gần."
+    cong-dung: "Kháng lửa trong 90 giây"
+    nguyen-lieu: ["linhthuy_3:2", "linhmoc_3:1"]
+  tihoachau_4:
+    ten: "§2Tị Hỏa Châu [Thượng Phẩm]"
+    vat-lieu: PAPER
+    model: 910074
+    nhom: TUTIEN
+    dong: "Tị Hỏa Châu"
+    kieu: fire_resistance
+    cap: 4
+    gia: 10800
+    chu-thich: "Hạt châu lạnh buốt, lửa không dám gần."
+    cong-dung: "Kháng lửa trong 120 giây"
+    nguyen-lieu: ["linhthuy_4:2", "linhmoc_4:1"]
+  tihoachau_5:
+    ten: "§bTị Hỏa Châu [Cực Phẩm]"
+    vat-lieu: PAPER
+    model: 910075
+    nhom: TUTIEN
+    dong: "Tị Hỏa Châu"
+    kieu: fire_resistance
+    cap: 5
+    gia: 32400
+    chu-thich: "Hạt châu lạnh buốt, lửa không dám gần."
+    cong-dung: "Kháng lửa trong 150 giây"
+    nguyen-lieu: ["linhthuy_5:2", "linhmoc_5:1"]
+  tihoachau_6:
+    ten: "§9Tị Hỏa Châu [Linh Phẩm]"
+    vat-lieu: PAPER
+    model: 910076
+    nhom: TUTIEN
+    dong: "Tị Hỏa Châu"
+    kieu: fire_resistance
+    cap: 6
+    gia: 97200
+    chu-thich: "Hạt châu lạnh buốt, lửa không dám gần."
+    cong-dung: "Kháng lửa trong 180 giây"
+    nguyen-lieu: ["linhthuy_6:2", "linhmoc_6:1"]
+  tihoachau_7:
+    ten: "§dTị Hỏa Châu [Địa Phẩm]"
+    vat-lieu: PAPER
+    model: 910077
+    nhom: TUTIEN
+    dong: "Tị Hỏa Châu"
+    kieu: fire_resistance
+    cap: 7
+    gia: 291600
+    chu-thich: "Hạt châu lạnh buốt, lửa không dám gần."
+    cong-dung: "Kháng lửa trong 210 giây"
+    nguyen-lieu: ["linhthuy_7:2", "linhmoc_7:1"]
+  tihoachau_8:
+    ten: "§6Tị Hỏa Châu [Thiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910078
+    nhom: TUTIEN
+    dong: "Tị Hỏa Châu"
+    kieu: fire_resistance
+    cap: 8
+    gia: 874800
+    chu-thich: "Hạt châu lạnh buốt, lửa không dám gần."
+    cong-dung: "Kháng lửa trong 240 giây"
+    nguyen-lieu: ["linhthuy_8:2", "linhmoc_8:1"]
+  tihoachau_9:
+    ten: "§eTị Hỏa Châu [Thánh Phẩm]"
+    vat-lieu: PAPER
+    model: 910079
+    nhom: TUTIEN
+    dong: "Tị Hỏa Châu"
+    kieu: fire_resistance
+    cap: 9
+    gia: 2624400
+    chu-thich: "Hạt châu lạnh buốt, lửa không dám gần."
+    cong-dung: "Kháng lửa trong 270 giây"
+    nguyen-lieu: ["linhthuy_9:2", "linhmoc_9:1"]
+  tihoachau_10:
+    ten: "§cTị Hỏa Châu [Tiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910080
+    nhom: TUTIEN
+    dong: "Tị Hỏa Châu"
+    kieu: fire_resistance
+    cap: 10
+    gia: 7873200
+    chu-thich: "Hạt châu lạnh buốt, lửa không dám gần."
+    cong-dung: "Kháng lửa trong 300 giây"
+    nguyen-lieu: ["linhthuy_10:2", "linhmoc_10:1"]
+  thuytucdan_1:
+    ten: "§fThủy Tức Đan [Phàm Phẩm]"
+    vat-lieu: PAPER
+    model: 910081
+    nhom: TUTIEN
+    dong: "Thủy Tức Đan"
+    kieu: water_breathing
+    cap: 1
+    gia: 400
+    chu-thich: "Đan của tộc giao nhân."
+    cong-dung: "Thở dưới nước trong 30 giây"
+    nguyen-lieu: ["hoatinh_1:2", "huyenthiet_1:1"]
+  thuytucdan_2:
+    ten: "§7Thủy Tức Đan [Hạ Phẩm]"
+    vat-lieu: PAPER
+    model: 910082
+    nhom: TUTIEN
+    dong: "Thủy Tức Đan"
+    kieu: water_breathing
+    cap: 2
+    gia: 1200
+    chu-thich: "Đan của tộc giao nhân."
+    cong-dung: "Thở dưới nước trong 60 giây"
+    nguyen-lieu: ["hoatinh_2:2", "huyenthiet_2:1"]
+  thuytucdan_3:
+    ten: "§aThủy Tức Đan [Trung Phẩm]"
+    vat-lieu: PAPER
+    model: 910083
+    nhom: TUTIEN
+    dong: "Thủy Tức Đan"
+    kieu: water_breathing
+    cap: 3
+    gia: 3600
+    chu-thich: "Đan của tộc giao nhân."
+    cong-dung: "Thở dưới nước trong 90 giây"
+    nguyen-lieu: ["hoatinh_3:2", "huyenthiet_3:1"]
+  thuytucdan_4:
+    ten: "§2Thủy Tức Đan [Thượng Phẩm]"
+    vat-lieu: PAPER
+    model: 910084
+    nhom: TUTIEN
+    dong: "Thủy Tức Đan"
+    kieu: water_breathing
+    cap: 4
+    gia: 10800
+    chu-thich: "Đan của tộc giao nhân."
+    cong-dung: "Thở dưới nước trong 120 giây"
+    nguyen-lieu: ["hoatinh_4:2", "huyenthiet_4:1"]
+  thuytucdan_5:
+    ten: "§bThủy Tức Đan [Cực Phẩm]"
+    vat-lieu: PAPER
+    model: 910085
+    nhom: TUTIEN
+    dong: "Thủy Tức Đan"
+    kieu: water_breathing
+    cap: 5
+    gia: 32400
+    chu-thich: "Đan của tộc giao nhân."
+    cong-dung: "Thở dưới nước trong 150 giây"
+    nguyen-lieu: ["hoatinh_5:2", "huyenthiet_5:1"]
+  thuytucdan_6:
+    ten: "§9Thủy Tức Đan [Linh Phẩm]"
+    vat-lieu: PAPER
+    model: 910086
+    nhom: TUTIEN
+    dong: "Thủy Tức Đan"
+    kieu: water_breathing
+    cap: 6
+    gia: 97200
+    chu-thich: "Đan của tộc giao nhân."
+    cong-dung: "Thở dưới nước trong 180 giây"
+    nguyen-lieu: ["hoatinh_6:2", "huyenthiet_6:1"]
+  thuytucdan_7:
+    ten: "§dThủy Tức Đan [Địa Phẩm]"
+    vat-lieu: PAPER
+    model: 910087
+    nhom: TUTIEN
+    dong: "Thủy Tức Đan"
+    kieu: water_breathing
+    cap: 7
+    gia: 291600
+    chu-thich: "Đan của tộc giao nhân."
+    cong-dung: "Thở dưới nước trong 210 giây"
+    nguyen-lieu: ["hoatinh_7:2", "huyenthiet_7:1"]
+  thuytucdan_8:
+    ten: "§6Thủy Tức Đan [Thiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910088
+    nhom: TUTIEN
+    dong: "Thủy Tức Đan"
+    kieu: water_breathing
+    cap: 8
+    gia: 874800
+    chu-thich: "Đan của tộc giao nhân."
+    cong-dung: "Thở dưới nước trong 240 giây"
+    nguyen-lieu: ["hoatinh_8:2", "huyenthiet_8:1"]
+  thuytucdan_9:
+    ten: "§eThủy Tức Đan [Thánh Phẩm]"
+    vat-lieu: PAPER
+    model: 910089
+    nhom: TUTIEN
+    dong: "Thủy Tức Đan"
+    kieu: water_breathing
+    cap: 9
+    gia: 2624400
+    chu-thich: "Đan của tộc giao nhân."
+    cong-dung: "Thở dưới nước trong 270 giây"
+    nguyen-lieu: ["hoatinh_9:2", "huyenthiet_9:1"]
+  thuytucdan_10:
+    ten: "§cThủy Tức Đan [Tiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910090
+    nhom: TUTIEN
+    dong: "Thủy Tức Đan"
+    kieu: water_breathing
+    cap: 10
+    gia: 7873200
+    chu-thich: "Đan của tộc giao nhân."
+    cong-dung: "Thở dưới nước trong 300 giây"
+    nguyen-lieu: ["hoatinh_10:2", "huyenthiet_10:1"]
+  hothephu_1:
+    ten: "§fHộ Thể Phù [Phàm Phẩm]"
+    vat-lieu: PAPER
+    model: 910091
+    nhom: TUTIEN
+    dong: "Hộ Thể Phù"
+    kieu: absorption
+    cap: 1
+    gia: 400
+    chu-thich: "Bùa dựng lớp cương khí quanh người."
+    cong-dung: "Máu ảo I trong 30 giây"
+    nguyen-lieu: ["phuchi_1:2", "linhthach_1:1"]
+  hothephu_2:
+    ten: "§7Hộ Thể Phù [Hạ Phẩm]"
+    vat-lieu: PAPER
+    model: 910092
+    nhom: TUTIEN
+    dong: "Hộ Thể Phù"
+    kieu: absorption
+    cap: 2
+    gia: 1200
+    chu-thich: "Bùa dựng lớp cương khí quanh người."
+    cong-dung: "Máu ảo I trong 60 giây"
+    nguyen-lieu: ["phuchi_2:2", "linhthach_2:1"]
+  hothephu_3:
+    ten: "§aHộ Thể Phù [Trung Phẩm]"
+    vat-lieu: PAPER
+    model: 910093
+    nhom: TUTIEN
+    dong: "Hộ Thể Phù"
+    kieu: absorption
+    cap: 3
+    gia: 3600
+    chu-thich: "Bùa dựng lớp cương khí quanh người."
+    cong-dung: "Máu ảo I trong 90 giây"
+    nguyen-lieu: ["phuchi_3:2", "linhthach_3:1"]
+  hothephu_4:
+    ten: "§2Hộ Thể Phù [Thượng Phẩm]"
+    vat-lieu: PAPER
+    model: 910094
+    nhom: TUTIEN
+    dong: "Hộ Thể Phù"
+    kieu: absorption
+    cap: 4
+    gia: 10800
+    chu-thich: "Bùa dựng lớp cương khí quanh người."
+    cong-dung: "Máu ảo I trong 120 giây"
+    nguyen-lieu: ["phuchi_4:2", "linhthach_4:1"]
+  hothephu_5:
+    ten: "§bHộ Thể Phù [Cực Phẩm]"
+    vat-lieu: PAPER
+    model: 910095
+    nhom: TUTIEN
+    dong: "Hộ Thể Phù"
+    kieu: absorption
+    cap: 5
+    gia: 32400
+    chu-thich: "Bùa dựng lớp cương khí quanh người."
+    cong-dung: "Máu ảo II trong 150 giây"
+    nguyen-lieu: ["phuchi_5:2", "linhthach_5:1"]
+  hothephu_6:
+    ten: "§9Hộ Thể Phù [Linh Phẩm]"
+    vat-lieu: PAPER
+    model: 910096
+    nhom: TUTIEN
+    dong: "Hộ Thể Phù"
+    kieu: absorption
+    cap: 6
+    gia: 97200
+    chu-thich: "Bùa dựng lớp cương khí quanh người."
+    cong-dung: "Máu ảo II trong 180 giây"
+    nguyen-lieu: ["phuchi_6:2", "linhthach_6:1"]
+  hothephu_7:
+    ten: "§dHộ Thể Phù [Địa Phẩm]"
+    vat-lieu: PAPER
+    model: 910097
+    nhom: TUTIEN
+    dong: "Hộ Thể Phù"
+    kieu: absorption
+    cap: 7
+    gia: 291600
+    chu-thich: "Bùa dựng lớp cương khí quanh người."
+    cong-dung: "Máu ảo II trong 210 giây"
+    nguyen-lieu: ["phuchi_7:2", "linhthach_7:1"]
+  hothephu_8:
+    ten: "§6Hộ Thể Phù [Thiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910098
+    nhom: TUTIEN
+    dong: "Hộ Thể Phù"
+    kieu: absorption
+    cap: 8
+    gia: 874800
+    chu-thich: "Bùa dựng lớp cương khí quanh người."
+    cong-dung: "Máu ảo II trong 240 giây"
+    nguyen-lieu: ["phuchi_8:2", "linhthach_8:1"]
+  hothephu_9:
+    ten: "§eHộ Thể Phù [Thánh Phẩm]"
+    vat-lieu: PAPER
+    model: 910099
+    nhom: TUTIEN
+    dong: "Hộ Thể Phù"
+    kieu: absorption
+    cap: 9
+    gia: 2624400
+    chu-thich: "Bùa dựng lớp cương khí quanh người."
+    cong-dung: "Máu ảo III trong 270 giây"
+    nguyen-lieu: ["phuchi_9:2", "linhthach_9:1"]
+  hothephu_10:
+    ten: "§cHộ Thể Phù [Tiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910100
+    nhom: TUTIEN
+    dong: "Hộ Thể Phù"
+    kieu: absorption
+    cap: 10
+    gia: 7873200
+    chu-thich: "Bùa dựng lớp cương khí quanh người."
+    cong-dung: "Máu ảo III trong 300 giây"
+    nguyen-lieu: ["phuchi_10:2", "linhthach_10:1"]
+  thanhtamdan_1:
+    ten: "§fThanh Tâm Đan [Phàm Phẩm]"
+    vat-lieu: PAPER
+    model: 910101
+    nhom: TUTIEN
+    dong: "Thanh Tâm Đan"
+    kieu: thanhtam
+    cap: 1
+    gia: 400
+    chu-thich: "Đan trừ tà, tâm lặng như nước."
+    cong-dung: "Giải độc, khô héo, yếu, chậm, mù; Hồi Phục 3 giây"
+    nguyen-lieu: ["linhmoc_1:2", "yeudan_1:1"]
+  thanhtamdan_2:
+    ten: "§7Thanh Tâm Đan [Hạ Phẩm]"
+    vat-lieu: PAPER
+    model: 910102
+    nhom: TUTIEN
+    dong: "Thanh Tâm Đan"
+    kieu: thanhtam
+    cap: 2
+    gia: 1200
+    chu-thich: "Đan trừ tà, tâm lặng như nước."
+    cong-dung: "Giải độc, khô héo, yếu, chậm, mù; Hồi Phục 6 giây"
+    nguyen-lieu: ["linhmoc_2:2", "yeudan_2:1"]
+  thanhtamdan_3:
+    ten: "§aThanh Tâm Đan [Trung Phẩm]"
+    vat-lieu: PAPER
+    model: 910103
+    nhom: TUTIEN
+    dong: "Thanh Tâm Đan"
+    kieu: thanhtam
+    cap: 3
+    gia: 3600
+    chu-thich: "Đan trừ tà, tâm lặng như nước."
+    cong-dung: "Giải độc, khô héo, yếu, chậm, mù; Hồi Phục 9 giây"
+    nguyen-lieu: ["linhmoc_3:2", "yeudan_3:1"]
+  thanhtamdan_4:
+    ten: "§2Thanh Tâm Đan [Thượng Phẩm]"
+    vat-lieu: PAPER
+    model: 910104
+    nhom: TUTIEN
+    dong: "Thanh Tâm Đan"
+    kieu: thanhtam
+    cap: 4
+    gia: 10800
+    chu-thich: "Đan trừ tà, tâm lặng như nước."
+    cong-dung: "Giải độc, khô héo, yếu, chậm, mù; Hồi Phục 12 giây"
+    nguyen-lieu: ["linhmoc_4:2", "yeudan_4:1"]
+  thanhtamdan_5:
+    ten: "§bThanh Tâm Đan [Cực Phẩm]"
+    vat-lieu: PAPER
+    model: 910105
+    nhom: TUTIEN
+    dong: "Thanh Tâm Đan"
+    kieu: thanhtam
+    cap: 5
+    gia: 32400
+    chu-thich: "Đan trừ tà, tâm lặng như nước."
+    cong-dung: "Giải độc, khô héo, yếu, chậm, mù; Hồi Phục 15 giây"
+    nguyen-lieu: ["linhmoc_5:2", "yeudan_5:1"]
+  thanhtamdan_6:
+    ten: "§9Thanh Tâm Đan [Linh Phẩm]"
+    vat-lieu: PAPER
+    model: 910106
+    nhom: TUTIEN
+    dong: "Thanh Tâm Đan"
+    kieu: thanhtam
+    cap: 6
+    gia: 97200
+    chu-thich: "Đan trừ tà, tâm lặng như nước."
+    cong-dung: "Giải độc, khô héo, yếu, chậm, mù; Hồi Phục 18 giây"
+    nguyen-lieu: ["linhmoc_6:2", "yeudan_6:1"]
+  thanhtamdan_7:
+    ten: "§dThanh Tâm Đan [Địa Phẩm]"
+    vat-lieu: PAPER
+    model: 910107
+    nhom: TUTIEN
+    dong: "Thanh Tâm Đan"
+    kieu: thanhtam
+    cap: 7
+    gia: 291600
+    chu-thich: "Đan trừ tà, tâm lặng như nước."
+    cong-dung: "Giải độc, khô héo, yếu, chậm, mù; Hồi Phục 21 giây"
+    nguyen-lieu: ["linhmoc_7:2", "yeudan_7:1"]
+  thanhtamdan_8:
+    ten: "§6Thanh Tâm Đan [Thiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910108
+    nhom: TUTIEN
+    dong: "Thanh Tâm Đan"
+    kieu: thanhtam
+    cap: 8
+    gia: 874800
+    chu-thich: "Đan trừ tà, tâm lặng như nước."
+    cong-dung: "Giải độc, khô héo, yếu, chậm, mù; Hồi Phục 24 giây"
+    nguyen-lieu: ["linhmoc_8:2", "yeudan_8:1"]
+  thanhtamdan_9:
+    ten: "§eThanh Tâm Đan [Thánh Phẩm]"
+    vat-lieu: PAPER
+    model: 910109
+    nhom: TUTIEN
+    dong: "Thanh Tâm Đan"
+    kieu: thanhtam
+    cap: 9
+    gia: 2624400
+    chu-thich: "Đan trừ tà, tâm lặng như nước."
+    cong-dung: "Giải độc, khô héo, yếu, chậm, mù; Hồi Phục 27 giây"
+    nguyen-lieu: ["linhmoc_9:2", "yeudan_9:1"]
+  thanhtamdan_10:
+    ten: "§cThanh Tâm Đan [Tiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910110
+    nhom: TUTIEN
+    dong: "Thanh Tâm Đan"
+    kieu: thanhtam
+    cap: 10
+    gia: 7873200
+    chu-thich: "Đan trừ tà, tâm lặng như nước."
+    cong-dung: "Giải độc, khô héo, yếu, chậm, mù; Hồi Phục 30 giây"
+    nguyen-lieu: ["linhmoc_10:2", "yeudan_10:1"]
+  tich_coc_1:
+    ten: "§fTích Cốc Đan [Phàm Phẩm]"
+    vat-lieu: PAPER
+    model: 910111
+    nhom: TUTIEN
+    dong: "Tích Cốc Đan"
+    kieu: tichcoc
+    cap: 1
+    gia: 400
+    chu-thich: "Một viên no nhiều ngày."
+    cong-dung: "Hồi 2 điểm đói"
+    nguyen-lieu: ["huyenthiet_1:2", "yeucot_1:1"]
+  tich_coc_2:
+    ten: "§7Tích Cốc Đan [Hạ Phẩm]"
+    vat-lieu: PAPER
+    model: 910112
+    nhom: TUTIEN
+    dong: "Tích Cốc Đan"
+    kieu: tichcoc
+    cap: 2
+    gia: 1200
+    chu-thich: "Một viên no nhiều ngày."
+    cong-dung: "Hồi 4 điểm đói"
+    nguyen-lieu: ["huyenthiet_2:2", "yeucot_2:1"]
+  tich_coc_3:
+    ten: "§aTích Cốc Đan [Trung Phẩm]"
+    vat-lieu: PAPER
+    model: 910113
+    nhom: TUTIEN
+    dong: "Tích Cốc Đan"
+    kieu: tichcoc
+    cap: 3
+    gia: 3600
+    chu-thich: "Một viên no nhiều ngày."
+    cong-dung: "Hồi 6 điểm đói"
+    nguyen-lieu: ["huyenthiet_3:2", "yeucot_3:1"]
+  tich_coc_4:
+    ten: "§2Tích Cốc Đan [Thượng Phẩm]"
+    vat-lieu: PAPER
+    model: 910114
+    nhom: TUTIEN
+    dong: "Tích Cốc Đan"
+    kieu: tichcoc
+    cap: 4
+    gia: 10800
+    chu-thich: "Một viên no nhiều ngày."
+    cong-dung: "Hồi 8 điểm đói"
+    nguyen-lieu: ["huyenthiet_4:2", "yeucot_4:1"]
+  tich_coc_5:
+    ten: "§bTích Cốc Đan [Cực Phẩm]"
+    vat-lieu: PAPER
+    model: 910115
+    nhom: TUTIEN
+    dong: "Tích Cốc Đan"
+    kieu: tichcoc
+    cap: 5
+    gia: 32400
+    chu-thich: "Một viên no nhiều ngày."
+    cong-dung: "Hồi 10 điểm đói"
+    nguyen-lieu: ["huyenthiet_5:2", "yeucot_5:1"]
+  tich_coc_6:
+    ten: "§9Tích Cốc Đan [Linh Phẩm]"
+    vat-lieu: PAPER
+    model: 910116
+    nhom: TUTIEN
+    dong: "Tích Cốc Đan"
+    kieu: tichcoc
+    cap: 6
+    gia: 97200
+    chu-thich: "Một viên no nhiều ngày."
+    cong-dung: "Hồi 12 điểm đói"
+    nguyen-lieu: ["huyenthiet_6:2", "yeucot_6:1"]
+  tich_coc_7:
+    ten: "§dTích Cốc Đan [Địa Phẩm]"
+    vat-lieu: PAPER
+    model: 910117
+    nhom: TUTIEN
+    dong: "Tích Cốc Đan"
+    kieu: tichcoc
+    cap: 7
+    gia: 291600
+    chu-thich: "Một viên no nhiều ngày."
+    cong-dung: "Hồi 14 điểm đói"
+    nguyen-lieu: ["huyenthiet_7:2", "yeucot_7:1"]
+  tich_coc_8:
+    ten: "§6Tích Cốc Đan [Thiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910118
+    nhom: TUTIEN
+    dong: "Tích Cốc Đan"
+    kieu: tichcoc
+    cap: 8
+    gia: 874800
+    chu-thich: "Một viên no nhiều ngày."
+    cong-dung: "Hồi 16 điểm đói"
+    nguyen-lieu: ["huyenthiet_8:2", "yeucot_8:1"]
+  tich_coc_9:
+    ten: "§eTích Cốc Đan [Thánh Phẩm]"
+    vat-lieu: PAPER
+    model: 910119
+    nhom: TUTIEN
+    dong: "Tích Cốc Đan"
+    kieu: tichcoc
+    cap: 9
+    gia: 2624400
+    chu-thich: "Một viên no nhiều ngày."
+    cong-dung: "Hồi 18 điểm đói"
+    nguyen-lieu: ["huyenthiet_9:2", "yeucot_9:1"]
+  tich_coc_10:
+    ten: "§cTích Cốc Đan [Tiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910120
+    nhom: TUTIEN
+    dong: "Tích Cốc Đan"
+    kieu: tichcoc
+    cap: 10
+    gia: 7873200
+    chu-thich: "Một viên no nhiều ngày."
+    cong-dung: "Hồi 20 điểm đói"
+    nguyen-lieu: ["huyenthiet_10:2", "yeucot_10:1"]
+  phatmoc_1:
+    ten: "§fPhạt Mộc Tâm Đắc [Phàm Phẩm]"
+    vat-lieu: PAPER
+    model: 910121
+    nhom: TUTIEN
+    dong: "Phạt Mộc Tâm Đắc"
+    kieu: exp_dongo
+    cap: 1
+    gia: 2500
+    chu-thich: "Ghi chép của một lão tiều phu."
+    cong-dung: "+20 kinh nghiệm thành thạo Đốn Gỗ"
+    nguyen-lieu: ["linhthach_1:10", "linhdiep_1:10"]
+  phatmoc_2:
+    ten: "§7Phạt Mộc Tâm Đắc [Hạ Phẩm]"
+    vat-lieu: PAPER
+    model: 910122
+    nhom: TUTIEN
+    dong: "Phạt Mộc Tâm Đắc"
+    kieu: exp_dongo
+    cap: 2
+    gia: 7500
+    chu-thich: "Ghi chép của một lão tiều phu."
+    cong-dung: "+40 kinh nghiệm thành thạo Đốn Gỗ"
+    nguyen-lieu: ["linhthach_2:10", "linhdiep_2:10"]
+  phatmoc_3:
+    ten: "§aPhạt Mộc Tâm Đắc [Trung Phẩm]"
+    vat-lieu: PAPER
+    model: 910123
+    nhom: TUTIEN
+    dong: "Phạt Mộc Tâm Đắc"
+    kieu: exp_dongo
+    cap: 3
+    gia: 22500
+    chu-thich: "Ghi chép của một lão tiều phu."
+    cong-dung: "+60 kinh nghiệm thành thạo Đốn Gỗ"
+    nguyen-lieu: ["linhthach_3:10", "linhdiep_3:10"]
+  phatmoc_4:
+    ten: "§2Phạt Mộc Tâm Đắc [Thượng Phẩm]"
+    vat-lieu: PAPER
+    model: 910124
+    nhom: TUTIEN
+    dong: "Phạt Mộc Tâm Đắc"
+    kieu: exp_dongo
+    cap: 4
+    gia: 67500
+    chu-thich: "Ghi chép của một lão tiều phu."
+    cong-dung: "+80 kinh nghiệm thành thạo Đốn Gỗ"
+    nguyen-lieu: ["linhthach_4:10", "linhdiep_4:10"]
+  phatmoc_5:
+    ten: "§bPhạt Mộc Tâm Đắc [Cực Phẩm]"
+    vat-lieu: PAPER
+    model: 910125
+    nhom: TUTIEN
+    dong: "Phạt Mộc Tâm Đắc"
+    kieu: exp_dongo
+    cap: 5
+    gia: 202500
+    chu-thich: "Ghi chép của một lão tiều phu."
+    cong-dung: "+100 kinh nghiệm thành thạo Đốn Gỗ"
+    nguyen-lieu: ["linhthach_5:10", "linhdiep_5:10"]
+  phatmoc_6:
+    ten: "§9Phạt Mộc Tâm Đắc [Linh Phẩm]"
+    vat-lieu: PAPER
+    model: 910126
+    nhom: TUTIEN
+    dong: "Phạt Mộc Tâm Đắc"
+    kieu: exp_dongo
+    cap: 6
+    gia: 607500
+    chu-thich: "Ghi chép của một lão tiều phu."
+    cong-dung: "+120 kinh nghiệm thành thạo Đốn Gỗ"
+    nguyen-lieu: ["linhthach_6:10", "linhdiep_6:10"]
+  phatmoc_7:
+    ten: "§dPhạt Mộc Tâm Đắc [Địa Phẩm]"
+    vat-lieu: PAPER
+    model: 910127
+    nhom: TUTIEN
+    dong: "Phạt Mộc Tâm Đắc"
+    kieu: exp_dongo
+    cap: 7
+    gia: 1822500
+    chu-thich: "Ghi chép của một lão tiều phu."
+    cong-dung: "+140 kinh nghiệm thành thạo Đốn Gỗ"
+    nguyen-lieu: ["linhthach_7:10", "linhdiep_7:10"]
+  phatmoc_8:
+    ten: "§6Phạt Mộc Tâm Đắc [Thiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910128
+    nhom: TUTIEN
+    dong: "Phạt Mộc Tâm Đắc"
+    kieu: exp_dongo
+    cap: 8
+    gia: 5467500
+    chu-thich: "Ghi chép của một lão tiều phu."
+    cong-dung: "+160 kinh nghiệm thành thạo Đốn Gỗ"
+    nguyen-lieu: ["linhthach_8:10", "linhdiep_8:10"]
+  phatmoc_9:
+    ten: "§ePhạt Mộc Tâm Đắc [Thánh Phẩm]"
+    vat-lieu: PAPER
+    model: 910129
+    nhom: TUTIEN
+    dong: "Phạt Mộc Tâm Đắc"
+    kieu: exp_dongo
+    cap: 9
+    gia: 16402500
+    chu-thich: "Ghi chép của một lão tiều phu."
+    cong-dung: "+180 kinh nghiệm thành thạo Đốn Gỗ"
+    nguyen-lieu: ["linhthach_9:10", "linhdiep_9:10"]
+  phatmoc_10:
+    ten: "§cPhạt Mộc Tâm Đắc [Tiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910130
+    nhom: TUTIEN
+    dong: "Phạt Mộc Tâm Đắc"
+    kieu: exp_dongo
+    cap: 10
+    gia: 49207500
+    chu-thich: "Ghi chép của một lão tiều phu."
+    cong-dung: "+200 kinh nghiệm thành thạo Đốn Gỗ"
+    nguyen-lieu: ["linhthach_10:10", "linhdiep_10:10"]
+  khaimach_1:
+    ten: "§fKhai Mạch Tâm Đắc [Phàm Phẩm]"
+    vat-lieu: PAPER
+    model: 910131
+    nhom: TUTIEN
+    dong: "Khai Mạch Tâm Đắc"
+    kieu: exp_khoang
+    cap: 1
+    gia: 2500
+    chu-thich: "Sổ tay của thợ mỏ lâu năm."
+    cong-dung: "+20 kinh nghiệm thành thạo Khai Khoáng"
+    nguyen-lieu: ["yeudan_1:10", "linhto_1:10"]
+  khaimach_2:
+    ten: "§7Khai Mạch Tâm Đắc [Hạ Phẩm]"
+    vat-lieu: PAPER
+    model: 910132
+    nhom: TUTIEN
+    dong: "Khai Mạch Tâm Đắc"
+    kieu: exp_khoang
+    cap: 2
+    gia: 7500
+    chu-thich: "Sổ tay của thợ mỏ lâu năm."
+    cong-dung: "+40 kinh nghiệm thành thạo Khai Khoáng"
+    nguyen-lieu: ["yeudan_2:10", "linhto_2:10"]
+  khaimach_3:
+    ten: "§aKhai Mạch Tâm Đắc [Trung Phẩm]"
+    vat-lieu: PAPER
+    model: 910133
+    nhom: TUTIEN
+    dong: "Khai Mạch Tâm Đắc"
+    kieu: exp_khoang
+    cap: 3
+    gia: 22500
+    chu-thich: "Sổ tay của thợ mỏ lâu năm."
+    cong-dung: "+60 kinh nghiệm thành thạo Khai Khoáng"
+    nguyen-lieu: ["yeudan_3:10", "linhto_3:10"]
+  khaimach_4:
+    ten: "§2Khai Mạch Tâm Đắc [Thượng Phẩm]"
+    vat-lieu: PAPER
+    model: 910134
+    nhom: TUTIEN
+    dong: "Khai Mạch Tâm Đắc"
+    kieu: exp_khoang
+    cap: 4
+    gia: 67500
+    chu-thich: "Sổ tay của thợ mỏ lâu năm."
+    cong-dung: "+80 kinh nghiệm thành thạo Khai Khoáng"
+    nguyen-lieu: ["yeudan_4:10", "linhto_4:10"]
+  khaimach_5:
+    ten: "§bKhai Mạch Tâm Đắc [Cực Phẩm]"
+    vat-lieu: PAPER
+    model: 910135
+    nhom: TUTIEN
+    dong: "Khai Mạch Tâm Đắc"
+    kieu: exp_khoang
+    cap: 5
+    gia: 202500
+    chu-thich: "Sổ tay của thợ mỏ lâu năm."
+    cong-dung: "+100 kinh nghiệm thành thạo Khai Khoáng"
+    nguyen-lieu: ["yeudan_5:10", "linhto_5:10"]
+  khaimach_6:
+    ten: "§9Khai Mạch Tâm Đắc [Linh Phẩm]"
+    vat-lieu: PAPER
+    model: 910136
+    nhom: TUTIEN
+    dong: "Khai Mạch Tâm Đắc"
+    kieu: exp_khoang
+    cap: 6
+    gia: 607500
+    chu-thich: "Sổ tay của thợ mỏ lâu năm."
+    cong-dung: "+120 kinh nghiệm thành thạo Khai Khoáng"
+    nguyen-lieu: ["yeudan_6:10", "linhto_6:10"]
+  khaimach_7:
+    ten: "§dKhai Mạch Tâm Đắc [Địa Phẩm]"
+    vat-lieu: PAPER
+    model: 910137
+    nhom: TUTIEN
+    dong: "Khai Mạch Tâm Đắc"
+    kieu: exp_khoang
+    cap: 7
+    gia: 1822500
+    chu-thich: "Sổ tay của thợ mỏ lâu năm."
+    cong-dung: "+140 kinh nghiệm thành thạo Khai Khoáng"
+    nguyen-lieu: ["yeudan_7:10", "linhto_7:10"]
+  khaimach_8:
+    ten: "§6Khai Mạch Tâm Đắc [Thiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910138
+    nhom: TUTIEN
+    dong: "Khai Mạch Tâm Đắc"
+    kieu: exp_khoang
+    cap: 8
+    gia: 5467500
+    chu-thich: "Sổ tay của thợ mỏ lâu năm."
+    cong-dung: "+160 kinh nghiệm thành thạo Khai Khoáng"
+    nguyen-lieu: ["yeudan_8:10", "linhto_8:10"]
+  khaimach_9:
+    ten: "§eKhai Mạch Tâm Đắc [Thánh Phẩm]"
+    vat-lieu: PAPER
+    model: 910139
+    nhom: TUTIEN
+    dong: "Khai Mạch Tâm Đắc"
+    kieu: exp_khoang
+    cap: 9
+    gia: 16402500
+    chu-thich: "Sổ tay của thợ mỏ lâu năm."
+    cong-dung: "+180 kinh nghiệm thành thạo Khai Khoáng"
+    nguyen-lieu: ["yeudan_9:10", "linhto_9:10"]
+  khaimach_10:
+    ten: "§cKhai Mạch Tâm Đắc [Tiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910140
+    nhom: TUTIEN
+    dong: "Khai Mạch Tâm Đắc"
+    kieu: exp_khoang
+    cap: 10
+    gia: 49207500
+    chu-thich: "Sổ tay của thợ mỏ lâu năm."
+    cong-dung: "+200 kinh nghiệm thành thạo Khai Khoáng"
+    nguyen-lieu: ["yeudan_10:10", "linhto_10:10"]
+  linhnong_1:
+    ten: "§fLinh Nông Tâm Đắc [Phàm Phẩm]"
+    vat-lieu: PAPER
+    model: 910141
+    nhom: TUTIEN
+    dong: "Linh Nông Tâm Đắc"
+    kieu: exp_trong
+    cap: 1
+    gia: 2500
+    chu-thich: "Bí quyết gieo trồng của linh nông."
+    cong-dung: "+20 kinh nghiệm thành thạo Trồng Trọt"
+    nguyen-lieu: ["yeucot_1:10", "linhthuy_1:10"]
+  linhnong_2:
+    ten: "§7Linh Nông Tâm Đắc [Hạ Phẩm]"
+    vat-lieu: PAPER
+    model: 910142
+    nhom: TUTIEN
+    dong: "Linh Nông Tâm Đắc"
+    kieu: exp_trong
+    cap: 2
+    gia: 7500
+    chu-thich: "Bí quyết gieo trồng của linh nông."
+    cong-dung: "+40 kinh nghiệm thành thạo Trồng Trọt"
+    nguyen-lieu: ["yeucot_2:10", "linhthuy_2:10"]
+  linhnong_3:
+    ten: "§aLinh Nông Tâm Đắc [Trung Phẩm]"
+    vat-lieu: PAPER
+    model: 910143
+    nhom: TUTIEN
+    dong: "Linh Nông Tâm Đắc"
+    kieu: exp_trong
+    cap: 3
+    gia: 22500
+    chu-thich: "Bí quyết gieo trồng của linh nông."
+    cong-dung: "+60 kinh nghiệm thành thạo Trồng Trọt"
+    nguyen-lieu: ["yeucot_3:10", "linhthuy_3:10"]
+  linhnong_4:
+    ten: "§2Linh Nông Tâm Đắc [Thượng Phẩm]"
+    vat-lieu: PAPER
+    model: 910144
+    nhom: TUTIEN
+    dong: "Linh Nông Tâm Đắc"
+    kieu: exp_trong
+    cap: 4
+    gia: 67500
+    chu-thich: "Bí quyết gieo trồng của linh nông."
+    cong-dung: "+80 kinh nghiệm thành thạo Trồng Trọt"
+    nguyen-lieu: ["yeucot_4:10", "linhthuy_4:10"]
+  linhnong_5:
+    ten: "§bLinh Nông Tâm Đắc [Cực Phẩm]"
+    vat-lieu: PAPER
+    model: 910145
+    nhom: TUTIEN
+    dong: "Linh Nông Tâm Đắc"
+    kieu: exp_trong
+    cap: 5
+    gia: 202500
+    chu-thich: "Bí quyết gieo trồng của linh nông."
+    cong-dung: "+100 kinh nghiệm thành thạo Trồng Trọt"
+    nguyen-lieu: ["yeucot_5:10", "linhthuy_5:10"]
+  linhnong_6:
+    ten: "§9Linh Nông Tâm Đắc [Linh Phẩm]"
+    vat-lieu: PAPER
+    model: 910146
+    nhom: TUTIEN
+    dong: "Linh Nông Tâm Đắc"
+    kieu: exp_trong
+    cap: 6
+    gia: 607500
+    chu-thich: "Bí quyết gieo trồng của linh nông."
+    cong-dung: "+120 kinh nghiệm thành thạo Trồng Trọt"
+    nguyen-lieu: ["yeucot_6:10", "linhthuy_6:10"]
+  linhnong_7:
+    ten: "§dLinh Nông Tâm Đắc [Địa Phẩm]"
+    vat-lieu: PAPER
+    model: 910147
+    nhom: TUTIEN
+    dong: "Linh Nông Tâm Đắc"
+    kieu: exp_trong
+    cap: 7
+    gia: 1822500
+    chu-thich: "Bí quyết gieo trồng của linh nông."
+    cong-dung: "+140 kinh nghiệm thành thạo Trồng Trọt"
+    nguyen-lieu: ["yeucot_7:10", "linhthuy_7:10"]
+  linhnong_8:
+    ten: "§6Linh Nông Tâm Đắc [Thiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910148
+    nhom: TUTIEN
+    dong: "Linh Nông Tâm Đắc"
+    kieu: exp_trong
+    cap: 8
+    gia: 5467500
+    chu-thich: "Bí quyết gieo trồng của linh nông."
+    cong-dung: "+160 kinh nghiệm thành thạo Trồng Trọt"
+    nguyen-lieu: ["yeucot_8:10", "linhthuy_8:10"]
+  linhnong_9:
+    ten: "§eLinh Nông Tâm Đắc [Thánh Phẩm]"
+    vat-lieu: PAPER
+    model: 910149
+    nhom: TUTIEN
+    dong: "Linh Nông Tâm Đắc"
+    kieu: exp_trong
+    cap: 9
+    gia: 16402500
+    chu-thich: "Bí quyết gieo trồng của linh nông."
+    cong-dung: "+180 kinh nghiệm thành thạo Trồng Trọt"
+    nguyen-lieu: ["yeucot_9:10", "linhthuy_9:10"]
+  linhnong_10:
+    ten: "§cLinh Nông Tâm Đắc [Tiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910150
+    nhom: TUTIEN
+    dong: "Linh Nông Tâm Đắc"
+    kieu: exp_trong
+    cap: 10
+    gia: 49207500
+    chu-thich: "Bí quyết gieo trồng của linh nông."
+    cong-dung: "+200 kinh nghiệm thành thạo Trồng Trọt"
+    nguyen-lieu: ["yeucot_10:10", "linhthuy_10:10"]
+  tramyeu_1:
+    ten: "§fTrảm Yêu Tâm Đắc [Phàm Phẩm]"
+    vat-lieu: PAPER
+    model: 910151
+    nhom: TUTIEN
+    dong: "Trảm Yêu Tâm Đắc"
+    kieu: exp_sanquai
+    cap: 1
+    gia: 2500
+    chu-thich: "Kinh nghiệm đổi bằng máu của thợ săn yêu."
+    cong-dung: "+20 kinh nghiệm thành thạo Săn Quái"
+    nguyen-lieu: ["linhdiep_1:10", "hoatinh_1:10"]
+  tramyeu_2:
+    ten: "§7Trảm Yêu Tâm Đắc [Hạ Phẩm]"
+    vat-lieu: PAPER
+    model: 910152
+    nhom: TUTIEN
+    dong: "Trảm Yêu Tâm Đắc"
+    kieu: exp_sanquai
+    cap: 2
+    gia: 7500
+    chu-thich: "Kinh nghiệm đổi bằng máu của thợ săn yêu."
+    cong-dung: "+40 kinh nghiệm thành thạo Săn Quái"
+    nguyen-lieu: ["linhdiep_2:10", "hoatinh_2:10"]
+  tramyeu_3:
+    ten: "§aTrảm Yêu Tâm Đắc [Trung Phẩm]"
+    vat-lieu: PAPER
+    model: 910153
+    nhom: TUTIEN
+    dong: "Trảm Yêu Tâm Đắc"
+    kieu: exp_sanquai
+    cap: 3
+    gia: 22500
+    chu-thich: "Kinh nghiệm đổi bằng máu của thợ săn yêu."
+    cong-dung: "+60 kinh nghiệm thành thạo Săn Quái"
+    nguyen-lieu: ["linhdiep_3:10", "hoatinh_3:10"]
+  tramyeu_4:
+    ten: "§2Trảm Yêu Tâm Đắc [Thượng Phẩm]"
+    vat-lieu: PAPER
+    model: 910154
+    nhom: TUTIEN
+    dong: "Trảm Yêu Tâm Đắc"
+    kieu: exp_sanquai
+    cap: 4
+    gia: 67500
+    chu-thich: "Kinh nghiệm đổi bằng máu của thợ săn yêu."
+    cong-dung: "+80 kinh nghiệm thành thạo Săn Quái"
+    nguyen-lieu: ["linhdiep_4:10", "hoatinh_4:10"]
+  tramyeu_5:
+    ten: "§bTrảm Yêu Tâm Đắc [Cực Phẩm]"
+    vat-lieu: PAPER
+    model: 910155
+    nhom: TUTIEN
+    dong: "Trảm Yêu Tâm Đắc"
+    kieu: exp_sanquai
+    cap: 5
+    gia: 202500
+    chu-thich: "Kinh nghiệm đổi bằng máu của thợ săn yêu."
+    cong-dung: "+100 kinh nghiệm thành thạo Săn Quái"
+    nguyen-lieu: ["linhdiep_5:10", "hoatinh_5:10"]
+  tramyeu_6:
+    ten: "§9Trảm Yêu Tâm Đắc [Linh Phẩm]"
+    vat-lieu: PAPER
+    model: 910156
+    nhom: TUTIEN
+    dong: "Trảm Yêu Tâm Đắc"
+    kieu: exp_sanquai
+    cap: 6
+    gia: 607500
+    chu-thich: "Kinh nghiệm đổi bằng máu của thợ săn yêu."
+    cong-dung: "+120 kinh nghiệm thành thạo Săn Quái"
+    nguyen-lieu: ["linhdiep_6:10", "hoatinh_6:10"]
+  tramyeu_7:
+    ten: "§dTrảm Yêu Tâm Đắc [Địa Phẩm]"
+    vat-lieu: PAPER
+    model: 910157
+    nhom: TUTIEN
+    dong: "Trảm Yêu Tâm Đắc"
+    kieu: exp_sanquai
+    cap: 7
+    gia: 1822500
+    chu-thich: "Kinh nghiệm đổi bằng máu của thợ săn yêu."
+    cong-dung: "+140 kinh nghiệm thành thạo Săn Quái"
+    nguyen-lieu: ["linhdiep_7:10", "hoatinh_7:10"]
+  tramyeu_8:
+    ten: "§6Trảm Yêu Tâm Đắc [Thiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910158
+    nhom: TUTIEN
+    dong: "Trảm Yêu Tâm Đắc"
+    kieu: exp_sanquai
+    cap: 8
+    gia: 5467500
+    chu-thich: "Kinh nghiệm đổi bằng máu của thợ săn yêu."
+    cong-dung: "+160 kinh nghiệm thành thạo Săn Quái"
+    nguyen-lieu: ["linhdiep_8:10", "hoatinh_8:10"]
+  tramyeu_9:
+    ten: "§eTrảm Yêu Tâm Đắc [Thánh Phẩm]"
+    vat-lieu: PAPER
+    model: 910159
+    nhom: TUTIEN
+    dong: "Trảm Yêu Tâm Đắc"
+    kieu: exp_sanquai
+    cap: 9
+    gia: 16402500
+    chu-thich: "Kinh nghiệm đổi bằng máu của thợ săn yêu."
+    cong-dung: "+180 kinh nghiệm thành thạo Săn Quái"
+    nguyen-lieu: ["linhdiep_9:10", "hoatinh_9:10"]
+  tramyeu_10:
+    ten: "§cTrảm Yêu Tâm Đắc [Tiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910160
+    nhom: TUTIEN
+    dong: "Trảm Yêu Tâm Đắc"
+    kieu: exp_sanquai
+    cap: 10
+    gia: 49207500
+    chu-thich: "Kinh nghiệm đổi bằng máu của thợ săn yêu."
+    cong-dung: "+200 kinh nghiệm thành thạo Săn Quái"
+    nguyen-lieu: ["linhdiep_10:10", "hoatinh_10:10"]
+  khikhi_1:
+    ten: "§fKhí Phổ Tâm Đắc [Phàm Phẩm]"
+    vat-lieu: PAPER
+    model: 910161
+    nhom: CHETAO
+    dong: "Khí Phổ Tâm Đắc"
+    kieu: exp_chetao
+    cap: 1
+    gia: 2500
+    chu-thich: "Bản vẽ của một luyện khí sư."
+    cong-dung: "+20 kinh nghiệm thành thạo Chế Tạo"
+    nguyen-lieu: ["linhdiep_1:10", "hoatinh_1:10"]
+  khikhi_2:
+    ten: "§7Khí Phổ Tâm Đắc [Hạ Phẩm]"
+    vat-lieu: PAPER
+    model: 910162
+    nhom: CHETAO
+    dong: "Khí Phổ Tâm Đắc"
+    kieu: exp_chetao
+    cap: 2
+    gia: 7500
+    chu-thich: "Bản vẽ của một luyện khí sư."
+    cong-dung: "+40 kinh nghiệm thành thạo Chế Tạo"
+    nguyen-lieu: ["linhdiep_2:10", "hoatinh_2:10"]
+  khikhi_3:
+    ten: "§aKhí Phổ Tâm Đắc [Trung Phẩm]"
+    vat-lieu: PAPER
+    model: 910163
+    nhom: CHETAO
+    dong: "Khí Phổ Tâm Đắc"
+    kieu: exp_chetao
+    cap: 3
+    gia: 22500
+    chu-thich: "Bản vẽ của một luyện khí sư."
+    cong-dung: "+60 kinh nghiệm thành thạo Chế Tạo"
+    nguyen-lieu: ["linhdiep_3:10", "hoatinh_3:10"]
+  khikhi_4:
+    ten: "§2Khí Phổ Tâm Đắc [Thượng Phẩm]"
+    vat-lieu: PAPER
+    model: 910164
+    nhom: CHETAO
+    dong: "Khí Phổ Tâm Đắc"
+    kieu: exp_chetao
+    cap: 4
+    gia: 67500
+    chu-thich: "Bản vẽ của một luyện khí sư."
+    cong-dung: "+80 kinh nghiệm thành thạo Chế Tạo"
+    nguyen-lieu: ["linhdiep_4:10", "hoatinh_4:10"]
+  khikhi_5:
+    ten: "§bKhí Phổ Tâm Đắc [Cực Phẩm]"
+    vat-lieu: PAPER
+    model: 910165
+    nhom: CHETAO
+    dong: "Khí Phổ Tâm Đắc"
+    kieu: exp_chetao
+    cap: 5
+    gia: 202500
+    chu-thich: "Bản vẽ của một luyện khí sư."
+    cong-dung: "+100 kinh nghiệm thành thạo Chế Tạo"
+    nguyen-lieu: ["linhdiep_5:10", "hoatinh_5:10"]
+  khikhi_6:
+    ten: "§9Khí Phổ Tâm Đắc [Linh Phẩm]"
+    vat-lieu: PAPER
+    model: 910166
+    nhom: CHETAO
+    dong: "Khí Phổ Tâm Đắc"
+    kieu: exp_chetao
+    cap: 6
+    gia: 607500
+    chu-thich: "Bản vẽ của một luyện khí sư."
+    cong-dung: "+120 kinh nghiệm thành thạo Chế Tạo"
+    nguyen-lieu: ["linhdiep_6:10", "hoatinh_6:10"]
+  khikhi_7:
+    ten: "§dKhí Phổ Tâm Đắc [Địa Phẩm]"
+    vat-lieu: PAPER
+    model: 910167
+    nhom: CHETAO
+    dong: "Khí Phổ Tâm Đắc"
+    kieu: exp_chetao
+    cap: 7
+    gia: 1822500
+    chu-thich: "Bản vẽ của một luyện khí sư."
+    cong-dung: "+140 kinh nghiệm thành thạo Chế Tạo"
+    nguyen-lieu: ["linhdiep_7:10", "hoatinh_7:10"]
+  khikhi_8:
+    ten: "§6Khí Phổ Tâm Đắc [Thiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910168
+    nhom: CHETAO
+    dong: "Khí Phổ Tâm Đắc"
+    kieu: exp_chetao
+    cap: 8
+    gia: 5467500
+    chu-thich: "Bản vẽ của một luyện khí sư."
+    cong-dung: "+160 kinh nghiệm thành thạo Chế Tạo"
+    nguyen-lieu: ["linhdiep_8:10", "hoatinh_8:10"]
+  khikhi_9:
+    ten: "§eKhí Phổ Tâm Đắc [Thánh Phẩm]"
+    vat-lieu: PAPER
+    model: 910169
+    nhom: CHETAO
+    dong: "Khí Phổ Tâm Đắc"
+    kieu: exp_chetao
+    cap: 9
+    gia: 16402500
+    chu-thich: "Bản vẽ của một luyện khí sư."
+    cong-dung: "+180 kinh nghiệm thành thạo Chế Tạo"
+    nguyen-lieu: ["linhdiep_9:10", "hoatinh_9:10"]
+  khikhi_10:
+    ten: "§cKhí Phổ Tâm Đắc [Tiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910170
+    nhom: CHETAO
+    dong: "Khí Phổ Tâm Đắc"
+    kieu: exp_chetao
+    cap: 10
+    gia: 49207500
+    chu-thich: "Bản vẽ của một luyện khí sư."
+    cong-dung: "+200 kinh nghiệm thành thạo Chế Tạo"
+    nguyen-lieu: ["linhdiep_10:10", "hoatinh_10:10"]
+  tubo_1:
+    ten: "§fTu Bổ Thạch [Phàm Phẩm]"
+    vat-lieu: PAPER
+    model: 910171
+    nhom: CHETAO
+    dong: "Tu Bổ Thạch"
+    kieu: sua
+    cap: 1
+    gia: 400
+    chu-thich: "Đá mềm lấp kín vết nứt trên pháp khí."
+    cong-dung: "Sửa 10% độ bền đồ ở tay phụ"
+    nguyen-lieu: ["linhto_1:2", "phuchi_1:1"]
+  tubo_2:
+    ten: "§7Tu Bổ Thạch [Hạ Phẩm]"
+    vat-lieu: PAPER
+    model: 910172
+    nhom: CHETAO
+    dong: "Tu Bổ Thạch"
+    kieu: sua
+    cap: 2
+    gia: 1200
+    chu-thich: "Đá mềm lấp kín vết nứt trên pháp khí."
+    cong-dung: "Sửa 20% độ bền đồ ở tay phụ"
+    nguyen-lieu: ["linhto_2:2", "phuchi_2:1"]
+  tubo_3:
+    ten: "§aTu Bổ Thạch [Trung Phẩm]"
+    vat-lieu: PAPER
+    model: 910173
+    nhom: CHETAO
+    dong: "Tu Bổ Thạch"
+    kieu: sua
+    cap: 3
+    gia: 3600
+    chu-thich: "Đá mềm lấp kín vết nứt trên pháp khí."
+    cong-dung: "Sửa 30% độ bền đồ ở tay phụ"
+    nguyen-lieu: ["linhto_3:2", "phuchi_3:1"]
+  tubo_4:
+    ten: "§2Tu Bổ Thạch [Thượng Phẩm]"
+    vat-lieu: PAPER
+    model: 910174
+    nhom: CHETAO
+    dong: "Tu Bổ Thạch"
+    kieu: sua
+    cap: 4
+    gia: 10800
+    chu-thich: "Đá mềm lấp kín vết nứt trên pháp khí."
+    cong-dung: "Sửa 40% độ bền đồ ở tay phụ"
+    nguyen-lieu: ["linhto_4:2", "phuchi_4:1"]
+  tubo_5:
+    ten: "§bTu Bổ Thạch [Cực Phẩm]"
+    vat-lieu: PAPER
+    model: 910175
+    nhom: CHETAO
+    dong: "Tu Bổ Thạch"
+    kieu: sua
+    cap: 5
+    gia: 32400
+    chu-thich: "Đá mềm lấp kín vết nứt trên pháp khí."
+    cong-dung: "Sửa 50% độ bền đồ ở tay phụ"
+    nguyen-lieu: ["linhto_5:2", "phuchi_5:1"]
+  tubo_6:
+    ten: "§9Tu Bổ Thạch [Linh Phẩm]"
+    vat-lieu: PAPER
+    model: 910176
+    nhom: CHETAO
+    dong: "Tu Bổ Thạch"
+    kieu: sua
+    cap: 6
+    gia: 97200
+    chu-thich: "Đá mềm lấp kín vết nứt trên pháp khí."
+    cong-dung: "Sửa 60% độ bền đồ ở tay phụ"
+    nguyen-lieu: ["linhto_6:2", "phuchi_6:1"]
+  tubo_7:
+    ten: "§dTu Bổ Thạch [Địa Phẩm]"
+    vat-lieu: PAPER
+    model: 910177
+    nhom: CHETAO
+    dong: "Tu Bổ Thạch"
+    kieu: sua
+    cap: 7
+    gia: 291600
+    chu-thich: "Đá mềm lấp kín vết nứt trên pháp khí."
+    cong-dung: "Sửa 70% độ bền đồ ở tay phụ"
+    nguyen-lieu: ["linhto_7:2", "phuchi_7:1"]
+  tubo_8:
+    ten: "§6Tu Bổ Thạch [Thiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910178
+    nhom: CHETAO
+    dong: "Tu Bổ Thạch"
+    kieu: sua
+    cap: 8
+    gia: 874800
+    chu-thich: "Đá mềm lấp kín vết nứt trên pháp khí."
+    cong-dung: "Sửa 80% độ bền đồ ở tay phụ"
+    nguyen-lieu: ["linhto_8:2", "phuchi_8:1"]
+  tubo_9:
+    ten: "§eTu Bổ Thạch [Thánh Phẩm]"
+    vat-lieu: PAPER
+    model: 910179
+    nhom: CHETAO
+    dong: "Tu Bổ Thạch"
+    kieu: sua
+    cap: 9
+    gia: 2624400
+    chu-thich: "Đá mềm lấp kín vết nứt trên pháp khí."
+    cong-dung: "Sửa 90% độ bền đồ ở tay phụ"
+    nguyen-lieu: ["linhto_9:2", "phuchi_9:1"]
+  tubo_10:
+    ten: "§cTu Bổ Thạch [Tiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910180
+    nhom: CHETAO
+    dong: "Tu Bổ Thạch"
+    kieu: sua
+    cap: 10
+    gia: 7873200
+    chu-thich: "Đá mềm lấp kín vết nứt trên pháp khí."
+    cong-dung: "Sửa 100% độ bền đồ ở tay phụ"
+    nguyen-lieu: ["linhto_10:2", "phuchi_10:1"]
+  sacben_1:
+    ten: "§fSắc Bén Phù [Phàm Phẩm]"
+    vat-lieu: PAPER
+    model: 910181
+    nhom: CHETAO
+    dong: "Sắc Bén Phù"
+    kieu: ec_sharpness
+    cap: 1
+    gia: 400
+    chu-thich: "Bùa mài lưỡi kiếm."
+    cong-dung: "Sắc Bén +1 cho đồ ở tay phụ, tối đa cấp 1"
+    nguyen-lieu: ["linhthuy_1:2", "linhmoc_1:1"]
+  sacben_2:
+    ten: "§7Sắc Bén Phù [Hạ Phẩm]"
+    vat-lieu: PAPER
+    model: 910182
+    nhom: CHETAO
+    dong: "Sắc Bén Phù"
+    kieu: ec_sharpness
+    cap: 2
+    gia: 1200
+    chu-thich: "Bùa mài lưỡi kiếm."
+    cong-dung: "Sắc Bén +1 cho đồ ở tay phụ, tối đa cấp 2"
+    nguyen-lieu: ["linhthuy_2:2", "linhmoc_2:1"]
+  sacben_3:
+    ten: "§aSắc Bén Phù [Trung Phẩm]"
+    vat-lieu: PAPER
+    model: 910183
+    nhom: CHETAO
+    dong: "Sắc Bén Phù"
+    kieu: ec_sharpness
+    cap: 3
+    gia: 3600
+    chu-thich: "Bùa mài lưỡi kiếm."
+    cong-dung: "Sắc Bén +1 cho đồ ở tay phụ, tối đa cấp 3"
+    nguyen-lieu: ["linhthuy_3:2", "linhmoc_3:1"]
+  sacben_4:
+    ten: "§2Sắc Bén Phù [Thượng Phẩm]"
+    vat-lieu: PAPER
+    model: 910184
+    nhom: CHETAO
+    dong: "Sắc Bén Phù"
+    kieu: ec_sharpness
+    cap: 4
+    gia: 10800
+    chu-thich: "Bùa mài lưỡi kiếm."
+    cong-dung: "Sắc Bén +1 cho đồ ở tay phụ, tối đa cấp 4"
+    nguyen-lieu: ["linhthuy_4:2", "linhmoc_4:1"]
+  sacben_5:
+    ten: "§bSắc Bén Phù [Cực Phẩm]"
+    vat-lieu: PAPER
+    model: 910185
+    nhom: CHETAO
+    dong: "Sắc Bén Phù"
+    kieu: ec_sharpness
+    cap: 5
+    gia: 32400
+    chu-thich: "Bùa mài lưỡi kiếm."
+    cong-dung: "Sắc Bén +1 cho đồ ở tay phụ, tối đa cấp 5"
+    nguyen-lieu: ["linhthuy_5:2", "linhmoc_5:1"]
+  sacben_6:
+    ten: "§9Sắc Bén Phù [Linh Phẩm]"
+    vat-lieu: PAPER
+    model: 910186
+    nhom: CHETAO
+    dong: "Sắc Bén Phù"
+    kieu: ec_sharpness
+    cap: 6
+    gia: 97200
+    chu-thich: "Bùa mài lưỡi kiếm."
+    cong-dung: "Sắc Bén +1 cho đồ ở tay phụ, tối đa cấp 6"
+    nguyen-lieu: ["linhthuy_6:2", "linhmoc_6:1"]
+  sacben_7:
+    ten: "§dSắc Bén Phù [Địa Phẩm]"
+    vat-lieu: PAPER
+    model: 910187
+    nhom: CHETAO
+    dong: "Sắc Bén Phù"
+    kieu: ec_sharpness
+    cap: 7
+    gia: 291600
+    chu-thich: "Bùa mài lưỡi kiếm."
+    cong-dung: "Sắc Bén +1 cho đồ ở tay phụ, tối đa cấp 7"
+    nguyen-lieu: ["linhthuy_7:2", "linhmoc_7:1"]
+  sacben_8:
+    ten: "§6Sắc Bén Phù [Thiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910188
+    nhom: CHETAO
+    dong: "Sắc Bén Phù"
+    kieu: ec_sharpness
+    cap: 8
+    gia: 874800
+    chu-thich: "Bùa mài lưỡi kiếm."
+    cong-dung: "Sắc Bén +1 cho đồ ở tay phụ, tối đa cấp 8"
+    nguyen-lieu: ["linhthuy_8:2", "linhmoc_8:1"]
+  sacben_9:
+    ten: "§eSắc Bén Phù [Thánh Phẩm]"
+    vat-lieu: PAPER
+    model: 910189
+    nhom: CHETAO
+    dong: "Sắc Bén Phù"
+    kieu: ec_sharpness
+    cap: 9
+    gia: 2624400
+    chu-thich: "Bùa mài lưỡi kiếm."
+    cong-dung: "Sắc Bén +1 cho đồ ở tay phụ, tối đa cấp 9"
+    nguyen-lieu: ["linhthuy_9:2", "linhmoc_9:1"]
+  sacben_10:
+    ten: "§cSắc Bén Phù [Tiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910190
+    nhom: CHETAO
+    dong: "Sắc Bén Phù"
+    kieu: ec_sharpness
+    cap: 10
+    gia: 7873200
+    chu-thich: "Bùa mài lưỡi kiếm."
+    cong-dung: "Sắc Bén +1 cho đồ ở tay phụ, tối đa cấp 10"
+    nguyen-lieu: ["linhthuy_10:2", "linhmoc_10:1"]
+  hieusuat_1:
+    ten: "§fHiệu Suất Phù [Phàm Phẩm]"
+    vat-lieu: PAPER
+    model: 910191
+    nhom: CHETAO
+    dong: "Hiệu Suất Phù"
+    kieu: ec_efficiency
+    cap: 1
+    gia: 400
+    chu-thich: "Bùa giúp dụng cụ nhẹ tay."
+    cong-dung: "Hiệu Suất +1 cho đồ ở tay phụ, tối đa cấp 1"
+    nguyen-lieu: ["hoatinh_1:2", "huyenthiet_1:1"]
+  hieusuat_2:
+    ten: "§7Hiệu Suất Phù [Hạ Phẩm]"
+    vat-lieu: PAPER
+    model: 910192
+    nhom: CHETAO
+    dong: "Hiệu Suất Phù"
+    kieu: ec_efficiency
+    cap: 2
+    gia: 1200
+    chu-thich: "Bùa giúp dụng cụ nhẹ tay."
+    cong-dung: "Hiệu Suất +1 cho đồ ở tay phụ, tối đa cấp 2"
+    nguyen-lieu: ["hoatinh_2:2", "huyenthiet_2:1"]
+  hieusuat_3:
+    ten: "§aHiệu Suất Phù [Trung Phẩm]"
+    vat-lieu: PAPER
+    model: 910193
+    nhom: CHETAO
+    dong: "Hiệu Suất Phù"
+    kieu: ec_efficiency
+    cap: 3
+    gia: 3600
+    chu-thich: "Bùa giúp dụng cụ nhẹ tay."
+    cong-dung: "Hiệu Suất +1 cho đồ ở tay phụ, tối đa cấp 3"
+    nguyen-lieu: ["hoatinh_3:2", "huyenthiet_3:1"]
+  hieusuat_4:
+    ten: "§2Hiệu Suất Phù [Thượng Phẩm]"
+    vat-lieu: PAPER
+    model: 910194
+    nhom: CHETAO
+    dong: "Hiệu Suất Phù"
+    kieu: ec_efficiency
+    cap: 4
+    gia: 10800
+    chu-thich: "Bùa giúp dụng cụ nhẹ tay."
+    cong-dung: "Hiệu Suất +1 cho đồ ở tay phụ, tối đa cấp 4"
+    nguyen-lieu: ["hoatinh_4:2", "huyenthiet_4:1"]
+  hieusuat_5:
+    ten: "§bHiệu Suất Phù [Cực Phẩm]"
+    vat-lieu: PAPER
+    model: 910195
+    nhom: CHETAO
+    dong: "Hiệu Suất Phù"
+    kieu: ec_efficiency
+    cap: 5
+    gia: 32400
+    chu-thich: "Bùa giúp dụng cụ nhẹ tay."
+    cong-dung: "Hiệu Suất +1 cho đồ ở tay phụ, tối đa cấp 5"
+    nguyen-lieu: ["hoatinh_5:2", "huyenthiet_5:1"]
+  hieusuat_6:
+    ten: "§9Hiệu Suất Phù [Linh Phẩm]"
+    vat-lieu: PAPER
+    model: 910196
+    nhom: CHETAO
+    dong: "Hiệu Suất Phù"
+    kieu: ec_efficiency
+    cap: 6
+    gia: 97200
+    chu-thich: "Bùa giúp dụng cụ nhẹ tay."
+    cong-dung: "Hiệu Suất +1 cho đồ ở tay phụ, tối đa cấp 6"
+    nguyen-lieu: ["hoatinh_6:2", "huyenthiet_6:1"]
+  hieusuat_7:
+    ten: "§dHiệu Suất Phù [Địa Phẩm]"
+    vat-lieu: PAPER
+    model: 910197
+    nhom: CHETAO
+    dong: "Hiệu Suất Phù"
+    kieu: ec_efficiency
+    cap: 7
+    gia: 291600
+    chu-thich: "Bùa giúp dụng cụ nhẹ tay."
+    cong-dung: "Hiệu Suất +1 cho đồ ở tay phụ, tối đa cấp 7"
+    nguyen-lieu: ["hoatinh_7:2", "huyenthiet_7:1"]
+  hieusuat_8:
+    ten: "§6Hiệu Suất Phù [Thiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910198
+    nhom: CHETAO
+    dong: "Hiệu Suất Phù"
+    kieu: ec_efficiency
+    cap: 8
+    gia: 874800
+    chu-thich: "Bùa giúp dụng cụ nhẹ tay."
+    cong-dung: "Hiệu Suất +1 cho đồ ở tay phụ, tối đa cấp 8"
+    nguyen-lieu: ["hoatinh_8:2", "huyenthiet_8:1"]
+  hieusuat_9:
+    ten: "§eHiệu Suất Phù [Thánh Phẩm]"
+    vat-lieu: PAPER
+    model: 910199
+    nhom: CHETAO
+    dong: "Hiệu Suất Phù"
+    kieu: ec_efficiency
+    cap: 9
+    gia: 2624400
+    chu-thich: "Bùa giúp dụng cụ nhẹ tay."
+    cong-dung: "Hiệu Suất +1 cho đồ ở tay phụ, tối đa cấp 9"
+    nguyen-lieu: ["hoatinh_9:2", "huyenthiet_9:1"]
+  hieusuat_10:
+    ten: "§cHiệu Suất Phù [Tiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910200
+    nhom: CHETAO
+    dong: "Hiệu Suất Phù"
+    kieu: ec_efficiency
+    cap: 10
+    gia: 7873200
+    chu-thich: "Bùa giúp dụng cụ nhẹ tay."
+    cong-dung: "Hiệu Suất +1 cho đồ ở tay phụ, tối đa cấp 10"
+    nguyen-lieu: ["hoatinh_10:2", "huyenthiet_10:1"]
+  baoho_1:
+    ten: "§fBảo Hộ Phù [Phàm Phẩm]"
+    vat-lieu: PAPER
+    model: 910201
+    nhom: CHETAO
+    dong: "Bảo Hộ Phù"
+    kieu: ec_protection
+    cap: 1
+    gia: 400
+    chu-thich: "Bùa khắc lên giáp."
+    cong-dung: "Bảo Vệ +1 cho giáp ở tay phụ, tối đa cấp 1"
+    nguyen-lieu: ["phuchi_1:2", "linhthach_1:1"]
+  baoho_2:
+    ten: "§7Bảo Hộ Phù [Hạ Phẩm]"
+    vat-lieu: PAPER
+    model: 910202
+    nhom: CHETAO
+    dong: "Bảo Hộ Phù"
+    kieu: ec_protection
+    cap: 2
+    gia: 1200
+    chu-thich: "Bùa khắc lên giáp."
+    cong-dung: "Bảo Vệ +1 cho giáp ở tay phụ, tối đa cấp 2"
+    nguyen-lieu: ["phuchi_2:2", "linhthach_2:1"]
+  baoho_3:
+    ten: "§aBảo Hộ Phù [Trung Phẩm]"
+    vat-lieu: PAPER
+    model: 910203
+    nhom: CHETAO
+    dong: "Bảo Hộ Phù"
+    kieu: ec_protection
+    cap: 3
+    gia: 3600
+    chu-thich: "Bùa khắc lên giáp."
+    cong-dung: "Bảo Vệ +1 cho giáp ở tay phụ, tối đa cấp 3"
+    nguyen-lieu: ["phuchi_3:2", "linhthach_3:1"]
+  baoho_4:
+    ten: "§2Bảo Hộ Phù [Thượng Phẩm]"
+    vat-lieu: PAPER
+    model: 910204
+    nhom: CHETAO
+    dong: "Bảo Hộ Phù"
+    kieu: ec_protection
+    cap: 4
+    gia: 10800
+    chu-thich: "Bùa khắc lên giáp."
+    cong-dung: "Bảo Vệ +1 cho giáp ở tay phụ, tối đa cấp 4"
+    nguyen-lieu: ["phuchi_4:2", "linhthach_4:1"]
+  baoho_5:
+    ten: "§bBảo Hộ Phù [Cực Phẩm]"
+    vat-lieu: PAPER
+    model: 910205
+    nhom: CHETAO
+    dong: "Bảo Hộ Phù"
+    kieu: ec_protection
+    cap: 5
+    gia: 32400
+    chu-thich: "Bùa khắc lên giáp."
+    cong-dung: "Bảo Vệ +1 cho giáp ở tay phụ, tối đa cấp 5"
+    nguyen-lieu: ["phuchi_5:2", "linhthach_5:1"]
+  baoho_6:
+    ten: "§9Bảo Hộ Phù [Linh Phẩm]"
+    vat-lieu: PAPER
+    model: 910206
+    nhom: CHETAO
+    dong: "Bảo Hộ Phù"
+    kieu: ec_protection
+    cap: 6
+    gia: 97200
+    chu-thich: "Bùa khắc lên giáp."
+    cong-dung: "Bảo Vệ +1 cho giáp ở tay phụ, tối đa cấp 6"
+    nguyen-lieu: ["phuchi_6:2", "linhthach_6:1"]
+  baoho_7:
+    ten: "§dBảo Hộ Phù [Địa Phẩm]"
+    vat-lieu: PAPER
+    model: 910207
+    nhom: CHETAO
+    dong: "Bảo Hộ Phù"
+    kieu: ec_protection
+    cap: 7
+    gia: 291600
+    chu-thich: "Bùa khắc lên giáp."
+    cong-dung: "Bảo Vệ +1 cho giáp ở tay phụ, tối đa cấp 7"
+    nguyen-lieu: ["phuchi_7:2", "linhthach_7:1"]
+  baoho_8:
+    ten: "§6Bảo Hộ Phù [Thiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910208
+    nhom: CHETAO
+    dong: "Bảo Hộ Phù"
+    kieu: ec_protection
+    cap: 8
+    gia: 874800
+    chu-thich: "Bùa khắc lên giáp."
+    cong-dung: "Bảo Vệ +1 cho giáp ở tay phụ, tối đa cấp 8"
+    nguyen-lieu: ["phuchi_8:2", "linhthach_8:1"]
+  baoho_9:
+    ten: "§eBảo Hộ Phù [Thánh Phẩm]"
+    vat-lieu: PAPER
+    model: 910209
+    nhom: CHETAO
+    dong: "Bảo Hộ Phù"
+    kieu: ec_protection
+    cap: 9
+    gia: 2624400
+    chu-thich: "Bùa khắc lên giáp."
+    cong-dung: "Bảo Vệ +1 cho giáp ở tay phụ, tối đa cấp 9"
+    nguyen-lieu: ["phuchi_9:2", "linhthach_9:1"]
+  baoho_10:
+    ten: "§cBảo Hộ Phù [Tiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910210
+    nhom: CHETAO
+    dong: "Bảo Hộ Phù"
+    kieu: ec_protection
+    cap: 10
+    gia: 7873200
+    chu-thich: "Bùa khắc lên giáp."
+    cong-dung: "Bảo Vệ +1 cho giáp ở tay phụ, tối đa cấp 10"
+    nguyen-lieu: ["phuchi_10:2", "linhthach_10:1"]
+  truongton_1:
+    ten: "§fTrường Tồn Phù [Phàm Phẩm]"
+    vat-lieu: PAPER
+    model: 910211
+    nhom: CHETAO
+    dong: "Trường Tồn Phù"
+    kieu: ec_unbreaking
+    cap: 1
+    gia: 400
+    chu-thich: "Bùa giữ pháp khí bền lâu."
+    cong-dung: "Không Phá Vỡ +1 cho đồ ở tay phụ, tối đa cấp 1"
+    nguyen-lieu: ["linhmoc_1:2", "yeudan_1:1"]
+  truongton_2:
+    ten: "§7Trường Tồn Phù [Hạ Phẩm]"
+    vat-lieu: PAPER
+    model: 910212
+    nhom: CHETAO
+    dong: "Trường Tồn Phù"
+    kieu: ec_unbreaking
+    cap: 2
+    gia: 1200
+    chu-thich: "Bùa giữ pháp khí bền lâu."
+    cong-dung: "Không Phá Vỡ +1 cho đồ ở tay phụ, tối đa cấp 2"
+    nguyen-lieu: ["linhmoc_2:2", "yeudan_2:1"]
+  truongton_3:
+    ten: "§aTrường Tồn Phù [Trung Phẩm]"
+    vat-lieu: PAPER
+    model: 910213
+    nhom: CHETAO
+    dong: "Trường Tồn Phù"
+    kieu: ec_unbreaking
+    cap: 3
+    gia: 3600
+    chu-thich: "Bùa giữ pháp khí bền lâu."
+    cong-dung: "Không Phá Vỡ +1 cho đồ ở tay phụ, tối đa cấp 3"
+    nguyen-lieu: ["linhmoc_3:2", "yeudan_3:1"]
+  truongton_4:
+    ten: "§2Trường Tồn Phù [Thượng Phẩm]"
+    vat-lieu: PAPER
+    model: 910214
+    nhom: CHETAO
+    dong: "Trường Tồn Phù"
+    kieu: ec_unbreaking
+    cap: 4
+    gia: 10800
+    chu-thich: "Bùa giữ pháp khí bền lâu."
+    cong-dung: "Không Phá Vỡ +1 cho đồ ở tay phụ, tối đa cấp 4"
+    nguyen-lieu: ["linhmoc_4:2", "yeudan_4:1"]
+  truongton_5:
+    ten: "§bTrường Tồn Phù [Cực Phẩm]"
+    vat-lieu: PAPER
+    model: 910215
+    nhom: CHETAO
+    dong: "Trường Tồn Phù"
+    kieu: ec_unbreaking
+    cap: 5
+    gia: 32400
+    chu-thich: "Bùa giữ pháp khí bền lâu."
+    cong-dung: "Không Phá Vỡ +1 cho đồ ở tay phụ, tối đa cấp 5"
+    nguyen-lieu: ["linhmoc_5:2", "yeudan_5:1"]
+  truongton_6:
+    ten: "§9Trường Tồn Phù [Linh Phẩm]"
+    vat-lieu: PAPER
+    model: 910216
+    nhom: CHETAO
+    dong: "Trường Tồn Phù"
+    kieu: ec_unbreaking
+    cap: 6
+    gia: 97200
+    chu-thich: "Bùa giữ pháp khí bền lâu."
+    cong-dung: "Không Phá Vỡ +1 cho đồ ở tay phụ, tối đa cấp 6"
+    nguyen-lieu: ["linhmoc_6:2", "yeudan_6:1"]
+  truongton_7:
+    ten: "§dTrường Tồn Phù [Địa Phẩm]"
+    vat-lieu: PAPER
+    model: 910217
+    nhom: CHETAO
+    dong: "Trường Tồn Phù"
+    kieu: ec_unbreaking
+    cap: 7
+    gia: 291600
+    chu-thich: "Bùa giữ pháp khí bền lâu."
+    cong-dung: "Không Phá Vỡ +1 cho đồ ở tay phụ, tối đa cấp 7"
+    nguyen-lieu: ["linhmoc_7:2", "yeudan_7:1"]
+  truongton_8:
+    ten: "§6Trường Tồn Phù [Thiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910218
+    nhom: CHETAO
+    dong: "Trường Tồn Phù"
+    kieu: ec_unbreaking
+    cap: 8
+    gia: 874800
+    chu-thich: "Bùa giữ pháp khí bền lâu."
+    cong-dung: "Không Phá Vỡ +1 cho đồ ở tay phụ, tối đa cấp 8"
+    nguyen-lieu: ["linhmoc_8:2", "yeudan_8:1"]
+  truongton_9:
+    ten: "§eTrường Tồn Phù [Thánh Phẩm]"
+    vat-lieu: PAPER
+    model: 910219
+    nhom: CHETAO
+    dong: "Trường Tồn Phù"
+    kieu: ec_unbreaking
+    cap: 9
+    gia: 2624400
+    chu-thich: "Bùa giữ pháp khí bền lâu."
+    cong-dung: "Không Phá Vỡ +1 cho đồ ở tay phụ, tối đa cấp 9"
+    nguyen-lieu: ["linhmoc_9:2", "yeudan_9:1"]
+  truongton_10:
+    ten: "§cTrường Tồn Phù [Tiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910220
+    nhom: CHETAO
+    dong: "Trường Tồn Phù"
+    kieu: ec_unbreaking
+    cap: 10
+    gia: 7873200
+    chu-thich: "Bùa giữ pháp khí bền lâu."
+    cong-dung: "Không Phá Vỡ +1 cho đồ ở tay phụ, tối đa cấp 10"
+    nguyen-lieu: ["linhmoc_10:2", "yeudan_10:1"]
+  linhmoc_1:
+    ten: "§fLinh Mộc [Phàm Phẩm]"
+    vat-lieu: PAPER
+    model: 910221
+    nhom: CHETAO
+    dong: "Linh Mộc"
+    kieu: nguyenlieu
+    cap: 1
+    gia: 100
+    chu-thich: "Gỗ cây cổ thụ đã thấm linh khí lâu năm."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+  linhmoc_2:
+    ten: "§7Linh Mộc [Hạ Phẩm]"
+    vat-lieu: PAPER
+    model: 910222
+    nhom: CHETAO
+    dong: "Linh Mộc"
+    kieu: nguyenlieu
+    cap: 2
+    gia: 300
+    chu-thich: "Gỗ cây cổ thụ đã thấm linh khí lâu năm."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["linhmoc_1:3"]
+  linhmoc_3:
+    ten: "§aLinh Mộc [Trung Phẩm]"
+    vat-lieu: PAPER
+    model: 910223
+    nhom: CHETAO
+    dong: "Linh Mộc"
+    kieu: nguyenlieu
+    cap: 3
+    gia: 900
+    chu-thich: "Gỗ cây cổ thụ đã thấm linh khí lâu năm."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["linhmoc_2:3"]
+  linhmoc_4:
+    ten: "§2Linh Mộc [Thượng Phẩm]"
+    vat-lieu: PAPER
+    model: 910224
+    nhom: CHETAO
+    dong: "Linh Mộc"
+    kieu: nguyenlieu
+    cap: 4
+    gia: 2700
+    chu-thich: "Gỗ cây cổ thụ đã thấm linh khí lâu năm."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["linhmoc_3:3"]
+  linhmoc_5:
+    ten: "§bLinh Mộc [Cực Phẩm]"
+    vat-lieu: PAPER
+    model: 910225
+    nhom: CHETAO
+    dong: "Linh Mộc"
+    kieu: nguyenlieu
+    cap: 5
+    gia: 8100
+    chu-thich: "Gỗ cây cổ thụ đã thấm linh khí lâu năm."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["linhmoc_4:3"]
+  linhmoc_6:
+    ten: "§9Linh Mộc [Linh Phẩm]"
+    vat-lieu: PAPER
+    model: 910226
+    nhom: CHETAO
+    dong: "Linh Mộc"
+    kieu: nguyenlieu
+    cap: 6
+    gia: 24300
+    chu-thich: "Gỗ cây cổ thụ đã thấm linh khí lâu năm."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["linhmoc_5:3"]
+  linhmoc_7:
+    ten: "§dLinh Mộc [Địa Phẩm]"
+    vat-lieu: PAPER
+    model: 910227
+    nhom: CHETAO
+    dong: "Linh Mộc"
+    kieu: nguyenlieu
+    cap: 7
+    gia: 72900
+    chu-thich: "Gỗ cây cổ thụ đã thấm linh khí lâu năm."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["linhmoc_6:3"]
+  linhmoc_8:
+    ten: "§6Linh Mộc [Thiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910228
+    nhom: CHETAO
+    dong: "Linh Mộc"
+    kieu: nguyenlieu
+    cap: 8
+    gia: 218700
+    chu-thich: "Gỗ cây cổ thụ đã thấm linh khí lâu năm."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["linhmoc_7:3"]
+  linhmoc_9:
+    ten: "§eLinh Mộc [Thánh Phẩm]"
+    vat-lieu: PAPER
+    model: 910229
+    nhom: CHETAO
+    dong: "Linh Mộc"
+    kieu: nguyenlieu
+    cap: 9
+    gia: 656100
+    chu-thich: "Gỗ cây cổ thụ đã thấm linh khí lâu năm."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["linhmoc_8:3"]
+  linhmoc_10:
+    ten: "§cLinh Mộc [Tiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910230
+    nhom: CHETAO
+    dong: "Linh Mộc"
+    kieu: nguyenlieu
+    cap: 10
+    gia: 1968300
+    chu-thich: "Gỗ cây cổ thụ đã thấm linh khí lâu năm."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm"
+    nguyen-lieu: ["linhmoc_9:3"]
+  huyenthiet_1:
+    ten: "§fHuyền Thiết [Phàm Phẩm]"
+    vat-lieu: PAPER
+    model: 910231
+    nhom: CHETAO
+    dong: "Huyền Thiết"
+    kieu: nguyenlieu
+    cap: 1
+    gia: 100
+    chu-thich: "Sắt đen nặng trịch, xương sống của mọi pháp khí."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+  huyenthiet_2:
+    ten: "§7Huyền Thiết [Hạ Phẩm]"
+    vat-lieu: PAPER
+    model: 910232
+    nhom: CHETAO
+    dong: "Huyền Thiết"
+    kieu: nguyenlieu
+    cap: 2
+    gia: 300
+    chu-thich: "Sắt đen nặng trịch, xương sống của mọi pháp khí."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["huyenthiet_1:3"]
+  huyenthiet_3:
+    ten: "§aHuyền Thiết [Trung Phẩm]"
+    vat-lieu: PAPER
+    model: 910233
+    nhom: CHETAO
+    dong: "Huyền Thiết"
+    kieu: nguyenlieu
+    cap: 3
+    gia: 900
+    chu-thich: "Sắt đen nặng trịch, xương sống của mọi pháp khí."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["huyenthiet_2:3"]
+  huyenthiet_4:
+    ten: "§2Huyền Thiết [Thượng Phẩm]"
+    vat-lieu: PAPER
+    model: 910234
+    nhom: CHETAO
+    dong: "Huyền Thiết"
+    kieu: nguyenlieu
+    cap: 4
+    gia: 2700
+    chu-thich: "Sắt đen nặng trịch, xương sống của mọi pháp khí."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["huyenthiet_3:3"]
+  huyenthiet_5:
+    ten: "§bHuyền Thiết [Cực Phẩm]"
+    vat-lieu: PAPER
+    model: 910235
+    nhom: CHETAO
+    dong: "Huyền Thiết"
+    kieu: nguyenlieu
+    cap: 5
+    gia: 8100
+    chu-thich: "Sắt đen nặng trịch, xương sống của mọi pháp khí."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["huyenthiet_4:3"]
+  huyenthiet_6:
+    ten: "§9Huyền Thiết [Linh Phẩm]"
+    vat-lieu: PAPER
+    model: 910236
+    nhom: CHETAO
+    dong: "Huyền Thiết"
+    kieu: nguyenlieu
+    cap: 6
+    gia: 24300
+    chu-thich: "Sắt đen nặng trịch, xương sống của mọi pháp khí."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["huyenthiet_5:3"]
+  huyenthiet_7:
+    ten: "§dHuyền Thiết [Địa Phẩm]"
+    vat-lieu: PAPER
+    model: 910237
+    nhom: CHETAO
+    dong: "Huyền Thiết"
+    kieu: nguyenlieu
+    cap: 7
+    gia: 72900
+    chu-thich: "Sắt đen nặng trịch, xương sống của mọi pháp khí."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["huyenthiet_6:3"]
+  huyenthiet_8:
+    ten: "§6Huyền Thiết [Thiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910238
+    nhom: CHETAO
+    dong: "Huyền Thiết"
+    kieu: nguyenlieu
+    cap: 8
+    gia: 218700
+    chu-thich: "Sắt đen nặng trịch, xương sống của mọi pháp khí."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["huyenthiet_7:3"]
+  huyenthiet_9:
+    ten: "§eHuyền Thiết [Thánh Phẩm]"
+    vat-lieu: PAPER
+    model: 910239
+    nhom: CHETAO
+    dong: "Huyền Thiết"
+    kieu: nguyenlieu
+    cap: 9
+    gia: 656100
+    chu-thich: "Sắt đen nặng trịch, xương sống của mọi pháp khí."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["huyenthiet_8:3"]
+  huyenthiet_10:
+    ten: "§cHuyền Thiết [Tiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910240
+    nhom: CHETAO
+    dong: "Huyền Thiết"
+    kieu: nguyenlieu
+    cap: 10
+    gia: 1968300
+    chu-thich: "Sắt đen nặng trịch, xương sống của mọi pháp khí."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm"
+    nguyen-lieu: ["huyenthiet_9:3"]
+  linhthach_1:
+    ten: "§fLinh Thạch [Phàm Phẩm]"
+    vat-lieu: PAPER
+    model: 910241
+    nhom: CHETAO
+    dong: "Linh Thạch"
+    kieu: nguyenlieu
+    cap: 1
+    gia: 100
+    chu-thich: "Đá kết tinh từ linh mạch dưới lòng đất."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+  linhthach_2:
+    ten: "§7Linh Thạch [Hạ Phẩm]"
+    vat-lieu: PAPER
+    model: 910242
+    nhom: CHETAO
+    dong: "Linh Thạch"
+    kieu: nguyenlieu
+    cap: 2
+    gia: 300
+    chu-thich: "Đá kết tinh từ linh mạch dưới lòng đất."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["linhthach_1:3"]
+  linhthach_3:
+    ten: "§aLinh Thạch [Trung Phẩm]"
+    vat-lieu: PAPER
+    model: 910243
+    nhom: CHETAO
+    dong: "Linh Thạch"
+    kieu: nguyenlieu
+    cap: 3
+    gia: 900
+    chu-thich: "Đá kết tinh từ linh mạch dưới lòng đất."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["linhthach_2:3"]
+  linhthach_4:
+    ten: "§2Linh Thạch [Thượng Phẩm]"
+    vat-lieu: PAPER
+    model: 910244
+    nhom: CHETAO
+    dong: "Linh Thạch"
+    kieu: nguyenlieu
+    cap: 4
+    gia: 2700
+    chu-thich: "Đá kết tinh từ linh mạch dưới lòng đất."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["linhthach_3:3"]
+  linhthach_5:
+    ten: "§bLinh Thạch [Cực Phẩm]"
+    vat-lieu: PAPER
+    model: 910245
+    nhom: CHETAO
+    dong: "Linh Thạch"
+    kieu: nguyenlieu
+    cap: 5
+    gia: 8100
+    chu-thich: "Đá kết tinh từ linh mạch dưới lòng đất."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["linhthach_4:3"]
+  linhthach_6:
+    ten: "§9Linh Thạch [Linh Phẩm]"
+    vat-lieu: PAPER
+    model: 910246
+    nhom: CHETAO
+    dong: "Linh Thạch"
+    kieu: nguyenlieu
+    cap: 6
+    gia: 24300
+    chu-thich: "Đá kết tinh từ linh mạch dưới lòng đất."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["linhthach_5:3"]
+  linhthach_7:
+    ten: "§dLinh Thạch [Địa Phẩm]"
+    vat-lieu: PAPER
+    model: 910247
+    nhom: CHETAO
+    dong: "Linh Thạch"
+    kieu: nguyenlieu
+    cap: 7
+    gia: 72900
+    chu-thich: "Đá kết tinh từ linh mạch dưới lòng đất."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["linhthach_6:3"]
+  linhthach_8:
+    ten: "§6Linh Thạch [Thiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910248
+    nhom: CHETAO
+    dong: "Linh Thạch"
+    kieu: nguyenlieu
+    cap: 8
+    gia: 218700
+    chu-thich: "Đá kết tinh từ linh mạch dưới lòng đất."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["linhthach_7:3"]
+  linhthach_9:
+    ten: "§eLinh Thạch [Thánh Phẩm]"
+    vat-lieu: PAPER
+    model: 910249
+    nhom: CHETAO
+    dong: "Linh Thạch"
+    kieu: nguyenlieu
+    cap: 9
+    gia: 656100
+    chu-thich: "Đá kết tinh từ linh mạch dưới lòng đất."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["linhthach_8:3"]
+  linhthach_10:
+    ten: "§cLinh Thạch [Tiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910250
+    nhom: CHETAO
+    dong: "Linh Thạch"
+    kieu: nguyenlieu
+    cap: 10
+    gia: 1968300
+    chu-thich: "Đá kết tinh từ linh mạch dưới lòng đất."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm"
+    nguyen-lieu: ["linhthach_9:3"]
+  yeudan_1:
+    ten: "§fYêu Đan [Phàm Phẩm]"
+    vat-lieu: PAPER
+    model: 910251
+    nhom: CHETAO
+    dong: "Yêu Đan"
+    kieu: nguyenlieu
+    cap: 1
+    gia: 100
+    chu-thich: "Nội đan ngưng tụ trong thân yêu thú."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+  yeudan_2:
+    ten: "§7Yêu Đan [Hạ Phẩm]"
+    vat-lieu: PAPER
+    model: 910252
+    nhom: CHETAO
+    dong: "Yêu Đan"
+    kieu: nguyenlieu
+    cap: 2
+    gia: 300
+    chu-thich: "Nội đan ngưng tụ trong thân yêu thú."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["yeudan_1:3"]
+  yeudan_3:
+    ten: "§aYêu Đan [Trung Phẩm]"
+    vat-lieu: PAPER
+    model: 910253
+    nhom: CHETAO
+    dong: "Yêu Đan"
+    kieu: nguyenlieu
+    cap: 3
+    gia: 900
+    chu-thich: "Nội đan ngưng tụ trong thân yêu thú."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["yeudan_2:3"]
+  yeudan_4:
+    ten: "§2Yêu Đan [Thượng Phẩm]"
+    vat-lieu: PAPER
+    model: 910254
+    nhom: CHETAO
+    dong: "Yêu Đan"
+    kieu: nguyenlieu
+    cap: 4
+    gia: 2700
+    chu-thich: "Nội đan ngưng tụ trong thân yêu thú."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["yeudan_3:3"]
+  yeudan_5:
+    ten: "§bYêu Đan [Cực Phẩm]"
+    vat-lieu: PAPER
+    model: 910255
+    nhom: CHETAO
+    dong: "Yêu Đan"
+    kieu: nguyenlieu
+    cap: 5
+    gia: 8100
+    chu-thich: "Nội đan ngưng tụ trong thân yêu thú."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["yeudan_4:3"]
+  yeudan_6:
+    ten: "§9Yêu Đan [Linh Phẩm]"
+    vat-lieu: PAPER
+    model: 910256
+    nhom: CHETAO
+    dong: "Yêu Đan"
+    kieu: nguyenlieu
+    cap: 6
+    gia: 24300
+    chu-thich: "Nội đan ngưng tụ trong thân yêu thú."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["yeudan_5:3"]
+  yeudan_7:
+    ten: "§dYêu Đan [Địa Phẩm]"
+    vat-lieu: PAPER
+    model: 910257
+    nhom: CHETAO
+    dong: "Yêu Đan"
+    kieu: nguyenlieu
+    cap: 7
+    gia: 72900
+    chu-thich: "Nội đan ngưng tụ trong thân yêu thú."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["yeudan_6:3"]
+  yeudan_8:
+    ten: "§6Yêu Đan [Thiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910258
+    nhom: CHETAO
+    dong: "Yêu Đan"
+    kieu: nguyenlieu
+    cap: 8
+    gia: 218700
+    chu-thich: "Nội đan ngưng tụ trong thân yêu thú."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["yeudan_7:3"]
+  yeudan_9:
+    ten: "§eYêu Đan [Thánh Phẩm]"
+    vat-lieu: PAPER
+    model: 910259
+    nhom: CHETAO
+    dong: "Yêu Đan"
+    kieu: nguyenlieu
+    cap: 9
+    gia: 656100
+    chu-thich: "Nội đan ngưng tụ trong thân yêu thú."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["yeudan_8:3"]
+  yeudan_10:
+    ten: "§cYêu Đan [Tiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910260
+    nhom: CHETAO
+    dong: "Yêu Đan"
+    kieu: nguyenlieu
+    cap: 10
+    gia: 1968300
+    chu-thich: "Nội đan ngưng tụ trong thân yêu thú."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm"
+    nguyen-lieu: ["yeudan_9:3"]
+  yeucot_1:
+    ten: "§fYêu Cốt [Phàm Phẩm]"
+    vat-lieu: PAPER
+    model: 910261
+    nhom: CHETAO
+    dong: "Yêu Cốt"
+    kieu: nguyenlieu
+    cap: 1
+    gia: 100
+    chu-thich: "Xương yêu thú cứng như tinh thiết."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+  yeucot_2:
+    ten: "§7Yêu Cốt [Hạ Phẩm]"
+    vat-lieu: PAPER
+    model: 910262
+    nhom: CHETAO
+    dong: "Yêu Cốt"
+    kieu: nguyenlieu
+    cap: 2
+    gia: 300
+    chu-thich: "Xương yêu thú cứng như tinh thiết."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["yeucot_1:3"]
+  yeucot_3:
+    ten: "§aYêu Cốt [Trung Phẩm]"
+    vat-lieu: PAPER
+    model: 910263
+    nhom: CHETAO
+    dong: "Yêu Cốt"
+    kieu: nguyenlieu
+    cap: 3
+    gia: 900
+    chu-thich: "Xương yêu thú cứng như tinh thiết."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["yeucot_2:3"]
+  yeucot_4:
+    ten: "§2Yêu Cốt [Thượng Phẩm]"
+    vat-lieu: PAPER
+    model: 910264
+    nhom: CHETAO
+    dong: "Yêu Cốt"
+    kieu: nguyenlieu
+    cap: 4
+    gia: 2700
+    chu-thich: "Xương yêu thú cứng như tinh thiết."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["yeucot_3:3"]
+  yeucot_5:
+    ten: "§bYêu Cốt [Cực Phẩm]"
+    vat-lieu: PAPER
+    model: 910265
+    nhom: CHETAO
+    dong: "Yêu Cốt"
+    kieu: nguyenlieu
+    cap: 5
+    gia: 8100
+    chu-thich: "Xương yêu thú cứng như tinh thiết."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["yeucot_4:3"]
+  yeucot_6:
+    ten: "§9Yêu Cốt [Linh Phẩm]"
+    vat-lieu: PAPER
+    model: 910266
+    nhom: CHETAO
+    dong: "Yêu Cốt"
+    kieu: nguyenlieu
+    cap: 6
+    gia: 24300
+    chu-thich: "Xương yêu thú cứng như tinh thiết."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["yeucot_5:3"]
+  yeucot_7:
+    ten: "§dYêu Cốt [Địa Phẩm]"
+    vat-lieu: PAPER
+    model: 910267
+    nhom: CHETAO
+    dong: "Yêu Cốt"
+    kieu: nguyenlieu
+    cap: 7
+    gia: 72900
+    chu-thich: "Xương yêu thú cứng như tinh thiết."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["yeucot_6:3"]
+  yeucot_8:
+    ten: "§6Yêu Cốt [Thiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910268
+    nhom: CHETAO
+    dong: "Yêu Cốt"
+    kieu: nguyenlieu
+    cap: 8
+    gia: 218700
+    chu-thich: "Xương yêu thú cứng như tinh thiết."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["yeucot_7:3"]
+  yeucot_9:
+    ten: "§eYêu Cốt [Thánh Phẩm]"
+    vat-lieu: PAPER
+    model: 910269
+    nhom: CHETAO
+    dong: "Yêu Cốt"
+    kieu: nguyenlieu
+    cap: 9
+    gia: 656100
+    chu-thich: "Xương yêu thú cứng như tinh thiết."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["yeucot_8:3"]
+  yeucot_10:
+    ten: "§cYêu Cốt [Tiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910270
+    nhom: CHETAO
+    dong: "Yêu Cốt"
+    kieu: nguyenlieu
+    cap: 10
+    gia: 1968300
+    chu-thich: "Xương yêu thú cứng như tinh thiết."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm"
+    nguyen-lieu: ["yeucot_9:3"]
+  linhdiep_1:
+    ten: "§fLinh Diệp [Phàm Phẩm]"
+    vat-lieu: PAPER
+    model: 910271
+    nhom: CHETAO
+    dong: "Linh Diệp"
+    kieu: nguyenlieu
+    cap: 1
+    gia: 100
+    chu-thich: "Phiến lá ngậm sương trên đỉnh tiên sơn."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+  linhdiep_2:
+    ten: "§7Linh Diệp [Hạ Phẩm]"
+    vat-lieu: PAPER
+    model: 910272
+    nhom: CHETAO
+    dong: "Linh Diệp"
+    kieu: nguyenlieu
+    cap: 2
+    gia: 300
+    chu-thich: "Phiến lá ngậm sương trên đỉnh tiên sơn."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["linhdiep_1:3"]
+  linhdiep_3:
+    ten: "§aLinh Diệp [Trung Phẩm]"
+    vat-lieu: PAPER
+    model: 910273
+    nhom: CHETAO
+    dong: "Linh Diệp"
+    kieu: nguyenlieu
+    cap: 3
+    gia: 900
+    chu-thich: "Phiến lá ngậm sương trên đỉnh tiên sơn."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["linhdiep_2:3"]
+  linhdiep_4:
+    ten: "§2Linh Diệp [Thượng Phẩm]"
+    vat-lieu: PAPER
+    model: 910274
+    nhom: CHETAO
+    dong: "Linh Diệp"
+    kieu: nguyenlieu
+    cap: 4
+    gia: 2700
+    chu-thich: "Phiến lá ngậm sương trên đỉnh tiên sơn."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["linhdiep_3:3"]
+  linhdiep_5:
+    ten: "§bLinh Diệp [Cực Phẩm]"
+    vat-lieu: PAPER
+    model: 910275
+    nhom: CHETAO
+    dong: "Linh Diệp"
+    kieu: nguyenlieu
+    cap: 5
+    gia: 8100
+    chu-thich: "Phiến lá ngậm sương trên đỉnh tiên sơn."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["linhdiep_4:3"]
+  linhdiep_6:
+    ten: "§9Linh Diệp [Linh Phẩm]"
+    vat-lieu: PAPER
+    model: 910276
+    nhom: CHETAO
+    dong: "Linh Diệp"
+    kieu: nguyenlieu
+    cap: 6
+    gia: 24300
+    chu-thich: "Phiến lá ngậm sương trên đỉnh tiên sơn."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["linhdiep_5:3"]
+  linhdiep_7:
+    ten: "§dLinh Diệp [Địa Phẩm]"
+    vat-lieu: PAPER
+    model: 910277
+    nhom: CHETAO
+    dong: "Linh Diệp"
+    kieu: nguyenlieu
+    cap: 7
+    gia: 72900
+    chu-thich: "Phiến lá ngậm sương trên đỉnh tiên sơn."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["linhdiep_6:3"]
+  linhdiep_8:
+    ten: "§6Linh Diệp [Thiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910278
+    nhom: CHETAO
+    dong: "Linh Diệp"
+    kieu: nguyenlieu
+    cap: 8
+    gia: 218700
+    chu-thich: "Phiến lá ngậm sương trên đỉnh tiên sơn."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["linhdiep_7:3"]
+  linhdiep_9:
+    ten: "§eLinh Diệp [Thánh Phẩm]"
+    vat-lieu: PAPER
+    model: 910279
+    nhom: CHETAO
+    dong: "Linh Diệp"
+    kieu: nguyenlieu
+    cap: 9
+    gia: 656100
+    chu-thich: "Phiến lá ngậm sương trên đỉnh tiên sơn."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["linhdiep_8:3"]
+  linhdiep_10:
+    ten: "§cLinh Diệp [Tiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910280
+    nhom: CHETAO
+    dong: "Linh Diệp"
+    kieu: nguyenlieu
+    cap: 10
+    gia: 1968300
+    chu-thich: "Phiến lá ngậm sương trên đỉnh tiên sơn."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm"
+    nguyen-lieu: ["linhdiep_9:3"]
+  linhto_1:
+    ten: "§fLinh Tơ [Phàm Phẩm]"
+    vat-lieu: PAPER
+    model: 910281
+    nhom: CHETAO
+    dong: "Linh Tơ"
+    kieu: nguyenlieu
+    cap: 1
+    gia: 100
+    chu-thich: "Tơ của linh tằm, dai mà nhẹ."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+  linhto_2:
+    ten: "§7Linh Tơ [Hạ Phẩm]"
+    vat-lieu: PAPER
+    model: 910282
+    nhom: CHETAO
+    dong: "Linh Tơ"
+    kieu: nguyenlieu
+    cap: 2
+    gia: 300
+    chu-thich: "Tơ của linh tằm, dai mà nhẹ."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["linhto_1:3"]
+  linhto_3:
+    ten: "§aLinh Tơ [Trung Phẩm]"
+    vat-lieu: PAPER
+    model: 910283
+    nhom: CHETAO
+    dong: "Linh Tơ"
+    kieu: nguyenlieu
+    cap: 3
+    gia: 900
+    chu-thich: "Tơ của linh tằm, dai mà nhẹ."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["linhto_2:3"]
+  linhto_4:
+    ten: "§2Linh Tơ [Thượng Phẩm]"
+    vat-lieu: PAPER
+    model: 910284
+    nhom: CHETAO
+    dong: "Linh Tơ"
+    kieu: nguyenlieu
+    cap: 4
+    gia: 2700
+    chu-thich: "Tơ của linh tằm, dai mà nhẹ."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["linhto_3:3"]
+  linhto_5:
+    ten: "§bLinh Tơ [Cực Phẩm]"
+    vat-lieu: PAPER
+    model: 910285
+    nhom: CHETAO
+    dong: "Linh Tơ"
+    kieu: nguyenlieu
+    cap: 5
+    gia: 8100
+    chu-thich: "Tơ của linh tằm, dai mà nhẹ."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["linhto_4:3"]
+  linhto_6:
+    ten: "§9Linh Tơ [Linh Phẩm]"
+    vat-lieu: PAPER
+    model: 910286
+    nhom: CHETAO
+    dong: "Linh Tơ"
+    kieu: nguyenlieu
+    cap: 6
+    gia: 24300
+    chu-thich: "Tơ của linh tằm, dai mà nhẹ."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["linhto_5:3"]
+  linhto_7:
+    ten: "§dLinh Tơ [Địa Phẩm]"
+    vat-lieu: PAPER
+    model: 910287
+    nhom: CHETAO
+    dong: "Linh Tơ"
+    kieu: nguyenlieu
+    cap: 7
+    gia: 72900
+    chu-thich: "Tơ của linh tằm, dai mà nhẹ."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["linhto_6:3"]
+  linhto_8:
+    ten: "§6Linh Tơ [Thiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910288
+    nhom: CHETAO
+    dong: "Linh Tơ"
+    kieu: nguyenlieu
+    cap: 8
+    gia: 218700
+    chu-thich: "Tơ của linh tằm, dai mà nhẹ."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["linhto_7:3"]
+  linhto_9:
+    ten: "§eLinh Tơ [Thánh Phẩm]"
+    vat-lieu: PAPER
+    model: 910289
+    nhom: CHETAO
+    dong: "Linh Tơ"
+    kieu: nguyenlieu
+    cap: 9
+    gia: 656100
+    chu-thich: "Tơ của linh tằm, dai mà nhẹ."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["linhto_8:3"]
+  linhto_10:
+    ten: "§cLinh Tơ [Tiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910290
+    nhom: CHETAO
+    dong: "Linh Tơ"
+    kieu: nguyenlieu
+    cap: 10
+    gia: 1968300
+    chu-thich: "Tơ của linh tằm, dai mà nhẹ."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm"
+    nguyen-lieu: ["linhto_9:3"]
+  linhthuy_1:
+    ten: "§fLinh Thủy [Phàm Phẩm]"
+    vat-lieu: PAPER
+    model: 910291
+    nhom: CHETAO
+    dong: "Linh Thủy"
+    kieu: nguyenlieu
+    cap: 1
+    gia: 100
+    chu-thich: "Giọt nước đông lại từ suối linh."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+  linhthuy_2:
+    ten: "§7Linh Thủy [Hạ Phẩm]"
+    vat-lieu: PAPER
+    model: 910292
+    nhom: CHETAO
+    dong: "Linh Thủy"
+    kieu: nguyenlieu
+    cap: 2
+    gia: 300
+    chu-thich: "Giọt nước đông lại từ suối linh."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["linhthuy_1:3"]
+  linhthuy_3:
+    ten: "§aLinh Thủy [Trung Phẩm]"
+    vat-lieu: PAPER
+    model: 910293
+    nhom: CHETAO
+    dong: "Linh Thủy"
+    kieu: nguyenlieu
+    cap: 3
+    gia: 900
+    chu-thich: "Giọt nước đông lại từ suối linh."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["linhthuy_2:3"]
+  linhthuy_4:
+    ten: "§2Linh Thủy [Thượng Phẩm]"
+    vat-lieu: PAPER
+    model: 910294
+    nhom: CHETAO
+    dong: "Linh Thủy"
+    kieu: nguyenlieu
+    cap: 4
+    gia: 2700
+    chu-thich: "Giọt nước đông lại từ suối linh."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["linhthuy_3:3"]
+  linhthuy_5:
+    ten: "§bLinh Thủy [Cực Phẩm]"
+    vat-lieu: PAPER
+    model: 910295
+    nhom: CHETAO
+    dong: "Linh Thủy"
+    kieu: nguyenlieu
+    cap: 5
+    gia: 8100
+    chu-thich: "Giọt nước đông lại từ suối linh."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["linhthuy_4:3"]
+  linhthuy_6:
+    ten: "§9Linh Thủy [Linh Phẩm]"
+    vat-lieu: PAPER
+    model: 910296
+    nhom: CHETAO
+    dong: "Linh Thủy"
+    kieu: nguyenlieu
+    cap: 6
+    gia: 24300
+    chu-thich: "Giọt nước đông lại từ suối linh."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["linhthuy_5:3"]
+  linhthuy_7:
+    ten: "§dLinh Thủy [Địa Phẩm]"
+    vat-lieu: PAPER
+    model: 910297
+    nhom: CHETAO
+    dong: "Linh Thủy"
+    kieu: nguyenlieu
+    cap: 7
+    gia: 72900
+    chu-thich: "Giọt nước đông lại từ suối linh."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["linhthuy_6:3"]
+  linhthuy_8:
+    ten: "§6Linh Thủy [Thiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910298
+    nhom: CHETAO
+    dong: "Linh Thủy"
+    kieu: nguyenlieu
+    cap: 8
+    gia: 218700
+    chu-thich: "Giọt nước đông lại từ suối linh."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["linhthuy_7:3"]
+  linhthuy_9:
+    ten: "§eLinh Thủy [Thánh Phẩm]"
+    vat-lieu: PAPER
+    model: 910299
+    nhom: CHETAO
+    dong: "Linh Thủy"
+    kieu: nguyenlieu
+    cap: 9
+    gia: 656100
+    chu-thich: "Giọt nước đông lại từ suối linh."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["linhthuy_8:3"]
+  linhthuy_10:
+    ten: "§cLinh Thủy [Tiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910300
+    nhom: CHETAO
+    dong: "Linh Thủy"
+    kieu: nguyenlieu
+    cap: 10
+    gia: 1968300
+    chu-thich: "Giọt nước đông lại từ suối linh."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm"
+    nguyen-lieu: ["linhthuy_9:3"]
+  hoatinh_1:
+    ten: "§fHỏa Tinh [Phàm Phẩm]"
+    vat-lieu: PAPER
+    model: 910301
+    nhom: CHETAO
+    dong: "Hỏa Tinh"
+    kieu: nguyenlieu
+    cap: 1
+    gia: 100
+    chu-thich: "Tinh hoa của địa hỏa."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+  hoatinh_2:
+    ten: "§7Hỏa Tinh [Hạ Phẩm]"
+    vat-lieu: PAPER
+    model: 910302
+    nhom: CHETAO
+    dong: "Hỏa Tinh"
+    kieu: nguyenlieu
+    cap: 2
+    gia: 300
+    chu-thich: "Tinh hoa của địa hỏa."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["hoatinh_1:3"]
+  hoatinh_3:
+    ten: "§aHỏa Tinh [Trung Phẩm]"
+    vat-lieu: PAPER
+    model: 910303
+    nhom: CHETAO
+    dong: "Hỏa Tinh"
+    kieu: nguyenlieu
+    cap: 3
+    gia: 900
+    chu-thich: "Tinh hoa của địa hỏa."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["hoatinh_2:3"]
+  hoatinh_4:
+    ten: "§2Hỏa Tinh [Thượng Phẩm]"
+    vat-lieu: PAPER
+    model: 910304
+    nhom: CHETAO
+    dong: "Hỏa Tinh"
+    kieu: nguyenlieu
+    cap: 4
+    gia: 2700
+    chu-thich: "Tinh hoa của địa hỏa."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["hoatinh_3:3"]
+  hoatinh_5:
+    ten: "§bHỏa Tinh [Cực Phẩm]"
+    vat-lieu: PAPER
+    model: 910305
+    nhom: CHETAO
+    dong: "Hỏa Tinh"
+    kieu: nguyenlieu
+    cap: 5
+    gia: 8100
+    chu-thich: "Tinh hoa của địa hỏa."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["hoatinh_4:3"]
+  hoatinh_6:
+    ten: "§9Hỏa Tinh [Linh Phẩm]"
+    vat-lieu: PAPER
+    model: 910306
+    nhom: CHETAO
+    dong: "Hỏa Tinh"
+    kieu: nguyenlieu
+    cap: 6
+    gia: 24300
+    chu-thich: "Tinh hoa của địa hỏa."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["hoatinh_5:3"]
+  hoatinh_7:
+    ten: "§dHỏa Tinh [Địa Phẩm]"
+    vat-lieu: PAPER
+    model: 910307
+    nhom: CHETAO
+    dong: "Hỏa Tinh"
+    kieu: nguyenlieu
+    cap: 7
+    gia: 72900
+    chu-thich: "Tinh hoa của địa hỏa."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["hoatinh_6:3"]
+  hoatinh_8:
+    ten: "§6Hỏa Tinh [Thiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910308
+    nhom: CHETAO
+    dong: "Hỏa Tinh"
+    kieu: nguyenlieu
+    cap: 8
+    gia: 218700
+    chu-thich: "Tinh hoa của địa hỏa."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["hoatinh_7:3"]
+  hoatinh_9:
+    ten: "§eHỏa Tinh [Thánh Phẩm]"
+    vat-lieu: PAPER
+    model: 910309
+    nhom: CHETAO
+    dong: "Hỏa Tinh"
+    kieu: nguyenlieu
+    cap: 9
+    gia: 656100
+    chu-thich: "Tinh hoa của địa hỏa."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["hoatinh_8:3"]
+  hoatinh_10:
+    ten: "§cHỏa Tinh [Tiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910310
+    nhom: CHETAO
+    dong: "Hỏa Tinh"
+    kieu: nguyenlieu
+    cap: 10
+    gia: 1968300
+    chu-thich: "Tinh hoa của địa hỏa."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm"
+    nguyen-lieu: ["hoatinh_9:3"]
+  phuchi_1:
+    ten: "§fPhù Chỉ [Phàm Phẩm]"
+    vat-lieu: PAPER
+    model: 910311
+    nhom: CHETAO
+    dong: "Phù Chỉ"
+    kieu: nguyenlieu
+    cap: 1
+    gia: 100
+    chu-thich: "Giấy vàng chuyên dùng để vẽ bùa."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+  phuchi_2:
+    ten: "§7Phù Chỉ [Hạ Phẩm]"
+    vat-lieu: PAPER
+    model: 910312
+    nhom: CHETAO
+    dong: "Phù Chỉ"
+    kieu: nguyenlieu
+    cap: 2
+    gia: 300
+    chu-thich: "Giấy vàng chuyên dùng để vẽ bùa."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["phuchi_1:3"]
+  phuchi_3:
+    ten: "§aPhù Chỉ [Trung Phẩm]"
+    vat-lieu: PAPER
+    model: 910313
+    nhom: CHETAO
+    dong: "Phù Chỉ"
+    kieu: nguyenlieu
+    cap: 3
+    gia: 900
+    chu-thich: "Giấy vàng chuyên dùng để vẽ bùa."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["phuchi_2:3"]
+  phuchi_4:
+    ten: "§2Phù Chỉ [Thượng Phẩm]"
+    vat-lieu: PAPER
+    model: 910314
+    nhom: CHETAO
+    dong: "Phù Chỉ"
+    kieu: nguyenlieu
+    cap: 4
+    gia: 2700
+    chu-thich: "Giấy vàng chuyên dùng để vẽ bùa."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["phuchi_3:3"]
+  phuchi_5:
+    ten: "§bPhù Chỉ [Cực Phẩm]"
+    vat-lieu: PAPER
+    model: 910315
+    nhom: CHETAO
+    dong: "Phù Chỉ"
+    kieu: nguyenlieu
+    cap: 5
+    gia: 8100
+    chu-thich: "Giấy vàng chuyên dùng để vẽ bùa."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["phuchi_4:3"]
+  phuchi_6:
+    ten: "§9Phù Chỉ [Linh Phẩm]"
+    vat-lieu: PAPER
+    model: 910316
+    nhom: CHETAO
+    dong: "Phù Chỉ"
+    kieu: nguyenlieu
+    cap: 6
+    gia: 24300
+    chu-thich: "Giấy vàng chuyên dùng để vẽ bùa."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["phuchi_5:3"]
+  phuchi_7:
+    ten: "§dPhù Chỉ [Địa Phẩm]"
+    vat-lieu: PAPER
+    model: 910317
+    nhom: CHETAO
+    dong: "Phù Chỉ"
+    kieu: nguyenlieu
+    cap: 7
+    gia: 72900
+    chu-thich: "Giấy vàng chuyên dùng để vẽ bùa."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["phuchi_6:3"]
+  phuchi_8:
+    ten: "§6Phù Chỉ [Thiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910318
+    nhom: CHETAO
+    dong: "Phù Chỉ"
+    kieu: nguyenlieu
+    cap: 8
+    gia: 218700
+    chu-thich: "Giấy vàng chuyên dùng để vẽ bùa."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["phuchi_7:3"]
+  phuchi_9:
+    ten: "§ePhù Chỉ [Thánh Phẩm]"
+    vat-lieu: PAPER
+    model: 910319
+    nhom: CHETAO
+    dong: "Phù Chỉ"
+    kieu: nguyenlieu
+    cap: 9
+    gia: 656100
+    chu-thich: "Giấy vàng chuyên dùng để vẽ bùa."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm; 3 cái ghép thành 1 phẩm cao hơn"
+    nguyen-lieu: ["phuchi_8:3"]
+  phuchi_10:
+    ten: "§cPhù Chỉ [Tiên Phẩm]"
+    vat-lieu: PAPER
+    model: 910320
+    nhom: CHETAO
+    dong: "Phù Chỉ"
+    kieu: nguyenlieu
+    cap: 10
+    gia: 1968300
+    chu-thich: "Giấy vàng chuyên dùng để vẽ bùa."
+    cong-dung: "Nguyên liệu chế đan, phù cùng phẩm"
+    nguyen-lieu: ["phuchi_9:3"]
