@@ -383,7 +383,7 @@ for ten,src in icons:
     ghi(f"{MOD}/icon_{ten}.json",{"parent":"minecraft:item/generated","textures":{"layer0":f"tutienvfx:item/icon_{ten}"}})
 
 # Dùng đá lửa (flint) làm vật phẩm nền để không đè lên paper.json của pack TuTien
-muc=[(940001+i,f"tutienvfx:item/{t}") for i,t in enumerate(ds)]+[(940101+i,f"tutienvfx:item/icon_{t}") for i,(t,_) in enumerate(icons)]
+muc=[(940001+i,f"tutienvfx:item/{t}") for i,t in enumerate(ds)]+[(940101+i,f"tutienvfx:item/icon_{t}") for i,(t,_) in enumerate(icons) if not t.startswith("kg")]
 goc={"parent":"minecraft:item/generated","textures":{"layer0":"minecraft:item/flint"}}
 ghi(ROOT+"/assets/minecraft/models/item/flint.json",{**goc,"overrides":[{"predicate":{"custom_model_data":n},"model":m} for n,m in muc]})
 ghi(ROOT+"/assets/minecraft/models/item/flint_goc.json",goc)

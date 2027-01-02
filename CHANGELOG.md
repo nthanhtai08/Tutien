@@ -3,15 +3,14 @@
 
 ## Ghi chú cho bản phát hành kế tiếp
 <!-- release-notes:start -->
-- Gỡ dòng máu Chi Phối Không Gian và chiêu 5 Băng Tiễn; Băng Giá còn 4 chiêu chủ động.
-- Vẽ lại model 3D thương, gai băng, khiên, mảnh băng, máu, nắm đấm và texture pixel; cần resource pack mới.
-- Thêm lớp hiệu ứng cho 4 chiêu Băng và đòn Adrenaline.
-- Thêm lệnh chẩn đoán `/dongmauadmin testvfx`.
-- Băng Giá làm lại 4 chiêu: Đóng Băng Khung Hình, Mũi Thương Băng Giá, Gai Băng (15 ô), Khiên Băng (đỡ 3 đòn).
+- Cổng lửa, cổng tím, tia sét và mọi hiệu ứng phẳng trong resource pack chuyển thành model khối 3D; chiêu hệ /he vẽ bằng model 3D, mây sấm thay khói, bớt hạt khói. Chạy thêm `python3 models/gen_3d_he.py <thư mục pack>` sau gen_3d_pack.py.
+- Băng Giá làm lại 4 chiêu: Đóng Băng Khung Hình, Mũi Thương Băng Giá, Gai Băng (15 ô), Khiên Băng (đỡ 3 đòn). Băng Tiễn giữ nguyên.
 - Thêm 14 model khối 3D (chạy `python3 models/gen_3d_pack.py <thư mục pack>` sau mỗi lần dựng lại pack VFX); Adrenaline dùng model 3D và mảnh văng.
 - Thêm `rank-icon` trong config.yml và `%tutien_rank_icon%`.
+- Gỡ dòng máu Chi Phối Không Gian; người từng chọn được thức tỉnh lại dòng máu khác.
 - Làm lại 4 chiêu chủ động Băng Giá.
 - VFX tự vẽ bằng ItemDisplay cho 4 chiêu Băng mới; Adrenaline có thêm hình VFX cùng hạt cũ; item chiêu mới dùng đồ gốc của game; skill hệ giữ như cũ.
+- Thêm lại Băng Tiễn làm chiêu Băng thứ 5.
 - Chiêu không còn phá khối: Băng Tiễn chỉ văng mảnh băng, Cú Đấm Nghiêm Túc và cầu lửa không tạo hố.
 - Phàm Nhân được tích linh khí (giết quái, thiền, vật phẩm); đột phá vẫn cần đủ 100 điểm nghề.
 - Giết quái cộng ít nhất đúng số linh khí gốc (zombie +35); tin nhắn báo đúng số thực cộng.

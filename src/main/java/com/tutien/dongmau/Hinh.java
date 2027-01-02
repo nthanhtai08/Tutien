@@ -31,6 +31,8 @@ final class Hinh {
     static final int THUONG_3D = 940040, GAI_A = 940041, GAI_B = 940042, KHIEN_3D = 940043, MANH_3D = 940044,
             DONG_HO = 940045, TUYET_3D = 940046, TIM_3D = 940047, SET_3D = 940048, VONG_3D = 940049,
             MAU_3D = 940050, NUT_3D = 940051, TRAN_3D = 940052, NAM_3D = 940053;
+    // Model khối 3D, sinh bởi models/gen_3d_he.py
+    static final int MAY_LOI = 940054, DAN_TIM = 940055, CANH_3D = 940056, VONG_LUA = 940057, VONG_LOI = 940058;
 
     static final Vector LEN = new Vector(0, 1, 0);
 
@@ -47,7 +49,9 @@ final class Hinh {
                 w.spawnParticle(Particle.SNOWFLAKE, l, sl, 0.35, 0.35, 0.35, 0.04);
                 w.spawnParticle(Particle.END_ROD, l, Math.max(1, sl / 4), 0.2, 0.2, 0.2, 0.05);
             }
-            case KHIEN_3D, MANH_3D, MAU_3D -> { } // nhiều mảnh cùng lúc, không kèm hạt
+            case KHIEN_3D, MANH_3D, MAU_3D, MAY_LOI, CANH_3D, DAN_TIM, COT_SANG -> { } // model 3D đủ đẹp, không kèm hạt
+            case CONG_DO, CAU_LUA, VONG_LUA -> w.spawnParticle(Particle.SMALL_FLAME, l, sl, 0.4, 0.4, 0.4, 0.05);
+            case SET_VANG, SET_XANH, SET_DO, VONG_LOI -> w.spawnParticle(Particle.ELECTRIC_SPARK, l, sl, 0.3, 0.3, 0.3, 0.3);
             case TIM_3D, SET_3D, TRAN_3D, NUT_3D -> w.spawnParticle(Particle.DUST, l, sl, 0.4, 0.4, 0.4, 0,
                     new Particle.DustOptions(Color.fromRGB(220, 20, 35), 0.7f));
             case CAT_THE_GIOI, CAT_NHO, VONG_KO, CHOP_KO, TAM_CHAN, NUT_KO, TAY_MO, TAY_NAM, CONG_TIM,
@@ -61,22 +65,6 @@ final class Hinh {
                 w.spawnParticle(Particle.ELECTRIC_SPARK, l, Math.max(1, sl / 3), 0.25, 0.25, 0.25, 0.15);
             }
         }
-    }
-
-    /** Chẩn đoán: dựng cả 14 model 3D trước mặt 20 giây và phát một viên đá lửa mẫu. */
-    static void thu(Plugin pl, Player p) {
-        Vector h = p.getLocation().getDirection().setY(0);
-        if (h.lengthSquared() < 0.01) h = new Vector(0, 0, 1);
-        h.normalize();
-        Vector ngang = vuongGoc(h);
-        for (int i = 0; i <= NAM_3D - THUONG_3D; i++) {
-            Location l = p.getLocation().add(h.clone().multiply(i < 7 ? 5 : 8))
-                    .add(ngang.clone().multiply((i % 7 - 3) * 2.2)).add(0, i < 7 ? 1.5 : 3.5, 0);
-            bo(pl, tao(l, THUONG_3D + i, doiMat(h), 1f), 400);
-        }
-        p.getInventory().addItem(vat(THUONG_3D));
-        p.sendMessage("§eĐá lửa vừa nhận phải hiện thành CÂY THƯƠNG. Nếu vẫn là đá lửa: resource pack chưa áp dụng.");
-        p.sendMessage("§eNếu cầm thấy thương mà phía trước trống: có plugin đang xóa/ẩn ItemDisplay.");
     }
 
     static ItemStack vat(int model) {
@@ -196,12 +184,6 @@ final class Hinh {
         no(pl, l, chop, doiMat(vuongGoc(ngau)), co * 0.3f, co, 7);
         no(pl, l, vong, nam(Vfx.ngau(3)), co * 0.2f, co * 2f, 9);
         no(pl, l, vong, doiMat(ngau), co * 0.2f, co * 1.3f, 7);
-        if (vong == VONG_3D) { // đòn Adrenaline: máu văng + ấn đỏ dưới chân
-            vo(pl, l, MAU_3D, (int) Math.min(18, 4 + co * 2), co * 0.8, 0.45f);
-            tran(pl, l.clone().add(0, -0.9, 0), TRAN_3D, co * 1.5f, 16);
-            l.getWorld().spawnParticle(Particle.DUST_COLOR_TRANSITION, l, 40, co * 0.4, co * 0.3, co * 0.4, 0,
-                    new Particle.DustTransition(Color.fromRGB(255, 70, 50), Color.fromRGB(40, 0, 5), 1.4f));
-        }
         if (nut > 0) {
             var dat = l.getWorld().rayTraceBlocks(l, new Vector(0, -1, 0), 4, FluidCollisionMode.NEVER, true);
             if (dat != null) {

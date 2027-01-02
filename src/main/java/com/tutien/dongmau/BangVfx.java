@@ -25,6 +25,20 @@ final class BangVfx {
 
     private BangVfx() {}
 
+    /** Vệt xoắn quanh đường bay của Băng Tiễn; dạng càng cao càng nhiều sợi. */
+    static void xoan(Location at, Vector huong, double d, int form) {
+        Vector u = huong.clone().crossProduct(new Vector(0, 1, 0));
+        if (u.lengthSquared() < 0.001) u = new Vector(1, 0, 0);
+        u.normalize();
+        Vector v = huong.clone().crossProduct(u).normalize();
+        int soi = 2 + form / 2;
+        for (int i = 0; i < soi; i++) {
+            double a = d * 1.4 + i * Math.PI * 2 / soi;
+            Vector o = u.clone().multiply(Math.cos(a) * 0.45).add(v.clone().multiply(Math.sin(a) * 0.45));
+            dust(at.clone().add(o), i % 2 == 0 ? NHAT : DAM);
+        }
+    }
+
     private static void canhBang(Player p, Vector nhin, int form, int t) {
         Vector ngang = new Vector(-nhin.getZ(), 0, nhin.getX());
         Location lung = p.getLocation().add(0, 1.3, 0).subtract(nhin.clone().multiply(0.45));
@@ -36,6 +50,44 @@ final class BangVfx {
                         .add(0, 1.1 - long_ * 0.42 + vay, 0);
                 Vfx.duong(lung, dau, 0.22, long_ % 2 == 0 ? NHAT : DAM);
             }
+    }
+
+    /** Lúc tụ và bắn Băng Tiễn: cổng lớn sau lưng, trận đồ dưới chân, hạt hút vào tay. */
+    static void tuTien(Plugin plugin, Player p, int form) {
+        chay(plugin, p, 15, t -> {
+            Vector h = p.getLocation().getDirection().normalize();
+            Location sau = p.getEyeLocation().subtract(h.clone().multiply(1.6));
+            Vfx.cong(sau, h, 1.2 + form * 0.45 + t * 0.04, t * 0.35, DAM, NHAT);
+            for (int i = 0; i < 2 + form; i++) { // cổng phụ bay quanh
+                double g = t * 0.2 + i * Math.PI * 2 / (2 + form);
+                Location o = sau.clone().add(Math.cos(g) * 2.6, Math.sin(g) * 1.6 + 0.4, Math.sin(g) * 0.4);
+                Vfx.cong(o, h, 0.45, -t * 0.5, NHAT, DAM);
+            }
+            Vfx.tranDo(p.getLocation().add(0, 0.1, 0), 2.4 + form * 0.4, t * 0.15, 6, DAM, NHAT);
+            Location tay = p.getEyeLocation().add(h.clone().multiply(1.3));
+            for (int i = 0; i < 14; i++)
+                Vfx.duong(tay.clone().add(Vfx.ngau(2), Vfx.ngau(2), Vfx.ngau(2)), tay, 0.9, NHAT);
+        });
+    }
+
+    /** Điểm Băng Tiễn nổ: cầu băng giãn nở, tinh thể sáu cánh và cổng hút. */
+    static void noTien(Plugin plugin, Location tam, double r, int form) {
+        Hinh.no(plugin, tam, Hinh.SAO_BANG, Hinh.doiMat(Vfx.LEN), 0.2f, (float) (r * 1.6), 8);
+        Khoi.no(plugin, tam, r * 1.1, 0.3f + form * 0.08f, 14 + form * 5, Material.PACKED_ICE, Color.AQUA, 14);
+        Khoi.vong(plugin, tam, Vfx.LEN, 0.3, r * 1.5, 0.25f, Material.SEA_LANTERN, Color.AQUA, 12);
+        Khoi.gai(plugin, tam.clone().add(0, -1, 0), r * 0.7, 8 + form * 2, 1.8 + form * 0.5, 0.4f, Material.BLUE_ICE, null, 24);
+        Vfx.chay(plugin, 1, 14, t -> {
+            double rr = r * (t + 1) / 14.0;
+            Vfx.cau(tam, rr, t * 0.4, 90 + form * 30, t % 2 == 0 ? NHAT : DAM);
+            Vfx.tranDo(tam, rr * 1.3, t * 0.2, 6, DAM, NHAT);
+            for (int i = 0; i < 6; i++) {
+                double g = i * Math.PI / 3;
+                Vfx.duong(tam, tam.clone().add(Math.cos(g) * rr * 1.5, Math.sin(t * 0.3) * 0.5, Math.sin(g) * rr * 1.5), 0.3, NHAT);
+            }
+            tam.getWorld().spawnParticle(Particle.SNOWFLAKE, tam, 60, rr / 2, rr / 2, rr / 2, 0.15);
+            tam.getWorld().spawnParticle(Particle.END_ROD, tam, 20, 0.2, 0.2, 0.2, 0.35);
+        });
+        Vfx.chay(plugin, 2, 10, t -> Vfx.cong(tam.clone().add(0, 0.2, 0), Vfx.LEN, r * 0.8, t * 0.5, DAM, NHAT));
     }
 
     /** Kỷ Băng Hà: đại trận bông tuyết, vòng băng quét, cột băng và cổng trời đổ tuyết. */

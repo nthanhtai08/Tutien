@@ -52,7 +52,7 @@ final class AdrenalineVfx {
                 for (int i = 0; i < 16; i++) {
                     double g = Math.PI * i / 8;
                     Location l = nen.clone().add(Math.cos(g) * r, 0, Math.sin(g) * r);
-                    w.spawnParticle(Particle.CLOUD, l, 2, 0.2, 0.1, 0.2, 0.08);
+                    w.spawnParticle(Particle.CRIT, l, 3, 0.2, 0.1, 0.2, 0.08);
                     if (dat.isSolid()) w.spawnParticle(Particle.BLOCK, l, 6, 0.3, 0.3, 0.3, dat.createBlockData());
                 }
                 r += 1.1;
@@ -351,7 +351,7 @@ final class AdrenalineVfx {
             if (t == 0) return;
             Location cuoi = mat.clone().add(huong.clone().multiply(tamXa));
             w.spawnParticle(Particle.EXPLOSION_EMITTER, cuoi, 8, 3 * he, 3 * he, 3 * he);
-            w.spawnParticle(Particle.CLOUD, cuoi, 300, 1, 1, 1, 0.8);
+            w.spawnParticle(Particle.CLOUD, cuoi, 40, 1, 1, 1, 0.8);
             w.playSound(cuoi, Sound.ENTITY_GENERIC_EXPLODE, 4f, 0.5f);
             Vfx.chay(plugin, 1, 10, i -> Vfx.cau(cuoi, 1 + i * he, i * 0.3, 160, i % 2 == 0 ? VANG : TRANG));
         });
@@ -368,11 +368,9 @@ final class AdrenalineVfx {
             double g = Math.PI * i / 18;
             Location l = tam.clone().add(a.clone().multiply(Math.cos(g) * r)).add(b.clone().multiply(Math.sin(g) * r));
             w.spawnParticle(Particle.DUST, l, 2, 0.15, 0.15, 0.15, 0, i % 3 == 0 ? VANG : TRANG);
-            if (i % 3 == 0) w.spawnParticle(Particle.CLOUD, l, 2, 0.2, 0.2, 0.2, 0.1);
         }
         w.spawnParticle(Particle.EXPLOSION, tam, 3, r / 2, r / 2, r / 2);
         w.spawnParticle(Particle.FIREWORK, tam, 30, r / 2, r / 2, r / 2, 0.2);
-        w.spawnParticle(Particle.LARGE_SMOKE, tam, 20, r / 2, r / 2, r / 2, 0.08);
     }
 
     /** Vòm cầu của Kẻ Săn Mồi (vẽ lại liên tục). */
@@ -405,7 +403,7 @@ final class AdrenalineVfx {
         }
         vong(tam.clone().add(0, 0.15, 0), r, MAU);
         vong(tam.clone().add(0, 0.15, 0), r * (0.2 + (t % 30) / 40.0), DO);
-        w.spawnParticle(Particle.SMOKE, tam.clone().add(0, 0.3, 0), 60, r / 2, 0.1, r / 2, 0.01);
+        w.spawnParticle(Particle.SMOKE, tam.clone().add(0, 0.3, 0), 8, r / 2, 0.1, r / 2, 0.01);
         w.spawnParticle(Particle.CRIMSON_SPORE, tam.clone().add(0, 2, 0), 80, r / 2, 1.5, r / 2);
         w.spawnParticle(Particle.SOUL_FIRE_FLAME, tam.clone().add(0, 0.2, 0), 15, r / 2, 0.05, r / 2, 0.02);
     }

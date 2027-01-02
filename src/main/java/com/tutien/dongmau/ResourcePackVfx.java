@@ -56,7 +56,6 @@ public final class ResourcePackVfx {
     private static int skillModel(String skillId) {
         String id = skillId == null ? "" : skillId.toLowerCase(java.util.Locale.ROOT);
         if (id.contains("bang") || id.contains("dong")) return Hinh.SAO_BANG;
-        if (id.contains("khong") || id.contains("khong_gian") || id.contains("khonggian")) return Hinh.NGUYET_THUC;
         if (id.contains("hoa") || id.contains("lua") || id.contains("nghiep")) return Hinh.CAU_LUA;
         if (id.contains("loi") || id.contains("sam")) return Hinh.SET_VANG;
         if (id.contains("kiem") || id.contains("sat")) return Hinh.VUOT_SANG;
