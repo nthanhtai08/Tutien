@@ -499,7 +499,7 @@ public class DongMau implements Listener, org.bukkit.command.TabExecutor {
     }
 
     void lamMoi(Player p) {
-        else if (adrenaline.co(p)) adrenaline.khoiPhuc(p);
+        if (adrenaline.co(p)) adrenaline.khoiPhuc(p);
         else restoreSkillItems(p);
     }
 
